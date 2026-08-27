@@ -1,0 +1,25 @@
+-- ua/064-coffee-faq.sql — Ukrainian seed for faq namespace (items q001-q008)
+
+INSERT OR REPLACE INTO translations (id, module, language, namespace, key, value) VALUES
+  ('cof-ua-faq-001', 'coffee-shop', 'ua', 'faq', 'badge', 'Часті запитання'),
+  ('cof-ua-faq-002', 'coffee-shop', 'ua', 'faq', 'title', 'FAQ'),
+  ('cof-ua-faq-003', 'coffee-shop', 'ua', 'faq', 'subtitle', 'Відповіді на популярні запитання про каву, їжу та доставку.'),
+  ('cof-ua-faq-020', 'coffee-shop', 'ua', 'faq', 'items.q001.q', 'Чи можна до вас з тваринами?'),
+  ('cof-ua-faq-021', 'coffee-shop', 'ua', 'faq', 'items.q001.a', 'Так, ми pet-friendly. Раді гостям з вихованими улюбленцями.'),
+  ('cof-ua-faq-022', 'coffee-shop', 'ua', 'faq', 'items.q002.q', 'Чи є у вас Wi-Fi та розетки?'),
+  ('cof-ua-faq-023', 'coffee-shop', 'ua', 'faq', 'items.q002.a', 'Так. Безкоштовний Wi-Fi та розетки біля багатьох столиків.'),
+  ('cof-ua-faq-024', 'coffee-shop', 'ua', 'faq', 'items.q003.q', 'Чи є веганські або безглютенові опції?'),
+  ('cof-ua-faq-025', 'coffee-shop', 'ua', 'faq', 'items.q003.a', 'Так. Веганські десерти, сендвічі та альтернативне молоко. Безглютенові позиції позначені в меню.'),
+  ('cof-ua-faq-026', 'coffee-shop', 'ua', 'faq', 'items.q004.q', 'Чи потрібно повідомляти про алергії?'),
+  ('cof-ua-faq-027', 'coffee-shop', 'ua', 'faq', 'items.q004.a', 'Обов''язково повідомте бариста або офіціанта перед замовленням.'),
+  ('cof-ua-faq-028', 'coffee-shop', 'ua', 'faq', 'items.q005.q', 'Як швидко ви доставляєте каву з інтернет-магазину?'),
+  ('cof-ua-faq-029', 'coffee-shop', 'ua', 'faq', 'items.q005.a', 'По місту зазвичай 1–2 робочі дні. Ми обсмажуємо під замовлення.'),
+  ('cof-ua-faq-030', 'coffee-shop', 'ua', 'faq', 'items.q006.q', 'Чи можна повернути товар?'),
+  ('cof-ua-faq-031', 'coffee-shop', 'ua', 'faq', 'items.q006.a', 'Кава як харчовий продукт поверненню не підлягає. Якщо виникли питання щодо якості — зв''яжіться з нами.'),
+  ('cof-ua-faq-032', 'coffee-shop', 'ua', 'faq', 'items.q007.q', 'Чи можна замовити доставку через сторонні сервіси?'),
+  ('cof-ua-faq-033', 'coffee-shop', 'ua', 'faq', 'items.q007.a', 'Так, ми доступні в популярних сервісах доставки, наприклад Uber Eats. Знайдіть нас у додатку.'),
+  ('cof-ua-faq-034', 'coffee-shop', 'ua', 'faq', 'items.q008.q', 'Як оплатити замовлення через службу доставки?'),
+  ('cof-ua-faq-035', 'coffee-shop', 'ua', 'faq', 'items.q008.a', 'Оплата здійснюється через ваш акаунт в обраному сервісі доставки.'),
+  ('cof-ua-faq-100', 'coffee-shop', 'ua', 'faq', 'cta.question_prompt', 'Не знайшли відповідь на своє запитання?'),
+  ('cof-ua-faq-101', 'coffee-shop', 'ua', 'faq', 'cta.contact_us', 'Залишилися запитання? Зв''яжіться з нами!'),
+  ('cof-ua-faq-102', 'coffee-shop', 'ua', 'faq', 'cta.contact_btn', 'Зв''язатися');

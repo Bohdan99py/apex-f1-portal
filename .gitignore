@@ -1,0 +1,78 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# 
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env*.local
+
+\[make_summary\].py
+project_summary.md
+*.bat
+Описание.txt
+Промпт.txt
+
+# project-local trash (deleted files moved here instead of rm)
+/.trash/
+
+# embedded python + electron build artifacts
+/python_embeded/
+/dist/
+/dist-node/
+
+# runtime writable databases (USER_DATA_DIR fallback)
+/.data-local/
+
+# SQLite WAL sidecars — run scripts/cleanup-sqlite-wal.py before committing .db
+*.db-shm
+*.db-wal
+*.db-journal
+
+# Временные рабочие папки агента
+temp/
+
+# tool output
+errors.txt
+biome-errors.txt

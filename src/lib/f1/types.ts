@@ -1,0 +1,60 @@
+import type { Lang } from "@/lib/i18n-site/dict";
+
+export type Localized = Record<Lang, string>;
+
+export function loc(value: Localized, lang: Lang): string {
+  return value[lang] ?? value.uk;
+}
+
+export type Team = {
+  id: string;
+  name: string;
+  fullName: string;
+  base: Localized;
+  teamPrincipal: Localized;
+  carModel: string;
+  color: string;
+  accent: string;
+  points: number;
+  position: number;
+  drivers: string[];
+};
+
+export type Driver = {
+  id: string;
+  name: Localized;
+  shortName: string;
+  number: number;
+  country: Localized;
+  flag: string;
+  teamId: string;
+  points: number;
+  position: number;
+};
+
+export type Race = {
+  round: number;
+  country: Localized;
+  flag: string;
+  gp: Localized;
+  circuit: Localized;
+  city: Localized;
+  start: string;
+  end: string;
+  sprint: boolean;
+  image: string;
+};
+
+export type NewsItem = {
+  id: string;
+  title: string;
+  summary: string;
+  url: string;
+  image: string;
+  publishedAt: string;
+  approxDate: boolean;
+  tags: string[];
+  source: string;
+};
+
+export type UserRole = "guest" | "user" | "admin";

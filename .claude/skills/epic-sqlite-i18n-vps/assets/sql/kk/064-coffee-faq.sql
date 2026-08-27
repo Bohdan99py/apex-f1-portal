@@ -1,0 +1,25 @@
+-- kk/064-coffee-faq.sql — Kazakh seed for faq namespace (items q001-q008)
+
+INSERT OR REPLACE INTO translations (id, module, language, namespace, key, value) VALUES
+  ('cof-kk-faq-001', 'coffee-shop', 'kk', 'faq', 'badge', 'Жиі қойылатын сұрақтар'),
+  ('cof-kk-faq-002', 'coffee-shop', 'kk', 'faq', 'title', 'FAQ'),
+  ('cof-kk-faq-003', 'coffee-shop', 'kk', 'faq', 'subtitle', 'Кофе, тағам және жеткізу туралы танымал сұрақтарға жауаптар.'),
+  ('cof-kk-faq-020', 'coffee-shop', 'kk', 'faq', 'items.q001.q', 'Сізге үй жануарларымен келуге бола ма?'),
+  ('cof-kk-faq-021', 'coffee-shop', 'kk', 'faq', 'items.q001.a', 'Иә, біз pet-friendly мекемеміз. Тәрбиелі үй жануарлары бар қонақтарды қуана қарсы аламыз.'),
+  ('cof-kk-faq-022', 'coffee-shop', 'kk', 'faq', 'items.q002.q', 'Wi-Fi және розеткалар бар ма?'),
+  ('cof-kk-faq-023', 'coffee-shop', 'kk', 'faq', 'items.q002.a', 'Иә. Тегін Wi-Fi және көптеген үстелдерде розеткалар бар.'),
+  ('cof-kk-faq-024', 'coffee-shop', 'kk', 'faq', 'items.q003.q', 'Вегандық немесе глютенсіз опциялар бар ма?'),
+  ('cof-kk-faq-025', 'coffee-shop', 'kk', 'faq', 'items.q003.a', 'Иә. Вегандық десерттер, сэндвичтер және балама сүт. Глютенсіз тағамдар мәзірде белгіленген.'),
+  ('cof-kk-faq-026', 'coffee-shop', 'kk', 'faq', 'items.q004.q', 'Аллергия туралы хабарлау керек пе?'),
+  ('cof-kk-faq-027', 'coffee-shop', 'kk', 'faq', 'items.q004.a', 'Тапсырыс бермес бұрын баристаға немесе даяшыға міндетті түрде хабарлаңыз.'),
+  ('cof-kk-faq-028', 'coffee-shop', 'kk', 'faq', 'items.q005.q', 'Интернет-дүкеннен кофені қаншалықты тез жеткізесіз?'),
+  ('cof-kk-faq-029', 'coffee-shop', 'kk', 'faq', 'items.q005.a', 'Қала ішінде әдетте 1-2 жұмыс күні. Біз тапсырыс бойынша қуыру жасаймыз.'),
+  ('cof-kk-faq-030', 'coffee-shop', 'kk', 'faq', 'items.q006.q', 'Тауарды қайтаруға бола ма?'),
+  ('cof-kk-faq-031', 'coffee-shop', 'kk', 'faq', 'items.q006.a', 'Кофе азық-түлік өнімі ретінде қайтарылмайды. Сапасына қатысты сұрақтар туындаған жағдайда — бізбен хабарласыңыз.'),
+  ('cof-kk-faq-032', 'coffee-shop', 'kk', 'faq', 'items.q007.q', 'Басқа қызметтер арқылы жеткізуге тапсырыс беруге бола ма?'),
+  ('cof-kk-faq-033', 'coffee-shop', 'kk', 'faq', 'items.q007.a', 'Иә, Uber Eats сияқты танымал жеткізу қызметтері қолжетімді. Бізді қосымшадан табыңыз.'),
+  ('cof-kk-faq-034', 'coffee-shop', 'kk', 'faq', 'items.q008.q', 'Жеткізу қызметі арқылы тапсырысты қалай төлеуге болады?'),
+  ('cof-kk-faq-035', 'coffee-shop', 'kk', 'faq', 'items.q008.a', 'Төлем таңдалған қызметтің аккаунты арқылы жүргізіледі.'),
+  ('cof-kk-faq-100', 'coffee-shop', 'kk', 'faq', 'cta.question_prompt', 'Сұрағыңызға жауап таппадыңыз ба?'),
+  ('cof-kk-faq-101', 'coffee-shop', 'kk', 'faq', 'cta.contact_us', 'Сұрақтар қалды ма? Бізбен хабарласыңыз!'),
+  ('cof-kk-faq-102', 'coffee-shop', 'kk', 'faq', 'cta.contact_btn', 'Хабарласу');

@@ -1,0 +1,90 @@
+# Сайт «Апекс» — портал про Формулу 1
+
+Двомовний фан-портал на цьому шаблоні. **Основна мова — українська (`uk`, схована з URL),
+друга — англійська (`/en/...`)**. Система SQLite-i18n шаблону тут НЕ використовується
+(лишається доступною) — переклади живуть у власному словнику.
+
+## Локалізація (власна, не SQLite)
+
+- `src/lib/i18n-site/dict.ts` — словник `DICT` (ключ → `{uk, en}`), `t(lang, key, vars)`,
+  `LANGS`, `DEFAULT_LANG = "uk"`, `normalizeLang()`. Підстановка `{name}` у рядках.
+- `src/lib/i18n-site/path.ts` — `localePath(lang, path)` (uk без префікса, en з `/en`),
+  `stripLocale()`, `langFromPath()`.
+- `src/contexts/lang-context.tsx` — `LangProvider` + `useLang()` → `{ lang, t }` для клієнтських
+  компонентів. Серверні сторінки викликають `t(lang, key)` напряму.
+- Перемикач — `src/components/site/LangSwitcher.tsx` (звичайні `<Link>`, cookie ставить middleware).
+- `src/middleware.ts`: `LOCALES = ["uk", "en"]`, rewrite `/` → `/uk`, захищені префікси
+  `/profile`, `/admin`, `/dashboard`.
+- Дані сезону двомовні: тип `Localized = { uk, en }` + хелпер `loc(value, lang)` у
+  `src/lib/f1/types.ts`. Дати — через `Intl` у `src/lib/f1/format.ts` (`uk-UA` / `en-GB`).
+
+## Фото — реальні, з Wikimedia Commons
+
+- `src/lib/f1/media.ts` — мапи `TEAM_PHOTOS` і `DRIVER_PHOTOS`: шлях у `public/f1/...`,
+  автор, ліцензія (CC BY / CC BY-SA) і посилання на сторінку файлу.
+- Файли лежать **локально** в `public/f1/teams/*.jpg` і `public/f1/drivers/*.jpg`
+  (по 10 штук, ~150-320 КБ). Це боліди сезону 2026 (SF-26, W17, MCL40, RB22, A526, VF-26,
+  R26, FW48, AMR26, VCARB Lindblad) і портрети 10 пілотів топ-10 заліку.
+- **Чому локально:** `upload.wikimedia.org` віддає 429 «robot policy» при серверному
+  гарячому лінкуванні (перевірено). Качати повторно — скриптом із `.trash/temp/media/`
+  (пауза 2.5 с між запитами, UA з контактом).
+- Атрибуція показується в поп-апі команди (`TeamsGrid`) і в футері.
+- Обкладинки етапів календаря лишились із Pexels (`px(id)` у `data.ts`) — це загальні
+  гоночні фото, не прив'язані до конкретних трас.
+
+## Новини — жива стрічка (5 джерел)
+
+`src/lib/f1/news.ts`, `revalidate = 900`:
+
+| Джерело | Особливість |
+|---|---|
+| Sky Sports F1 (`/rss/12433`) | дати з зоною `BST` — нормалізуються таблицею `TZ_FIX` |
+| Formula1.com (`/en/latest/all.xml`) | **немає `pubDate` і картинок** → `approxDate: true`, час = момент завантаження мінус 45 хв × позиція, картинка з Pexels-пулу |
+| Motorsport.com | `enclosure` з картинкою |
+| Autosport | те саме |
+| RaceFans | повнотекстовий WordPress-фід |
+
+Дедуплікація за нормалізованим заголовком, теги — за ключовими словами (`KEYWORD_TAGS`),
+фолбек `FALLBACK_NEWS` якщо всі стрічки впали. У картці/поп-апі для `approxDate`
+показується мітка «свіже» замість точного часу.
+
+## Supabase: префікс + ролі
+
+Префікс таблиць — **`apxf1_`** (одна БД тримає 10-20+ тестових проєктів). Єдине джерело
+правди в коді — `src/lib/supabase/tables.ts` (`TABLES.profiles` тощо); у запитах
+`.from(TABLES.comments)` і вбудовування `${TABLES.profiles}(...)`.
+
+Ролі в `apxf1_profiles.role`: `guest` / `user` / `admin`.
+- Політики використовують `apxf1_is_admin()`, `apxf1_can_write()`, `apxf1_my_role()`
+  (усі `security definer` — інакше RLS рекурсує сам по собі).
+- Свій профіль редагується, але **роль собі підняти не можна** (перевірка в `with check`).
+- Адмін видаляє будь-які коментарі/повідомлення і роздає ролі на `/admin`.
+- Порядок SQL: `01` … `05`, потім реєстрація на сайті, і лише потім `06-make-admin.sql`.
+  Помилка `relation "public.apxf1_profiles" does not exist` = 01 ще не виконано.
+
+UI-стан ролі — `useAuth()` з `src/contexts/auth-context.tsx`: `role`, `isAdmin`, `canWrite`.
+
+## Сторінки (`src/app/[locale]/`)
+
+`/` (герой + бігуча стрічка + новини + залік + календар + CTA), `/news`, `/standings`,
+`/calendar`, `/teams`, `/community` (чат), `/login`, `/register`, `/profile`,
+`/admin` (лише для ролі admin, `robots: noindex`).
+
+## Анімації
+
+CSS-кейфрейми в `src/app/globals.css` (framer-motion не використовується — на Android
+Chrome CSS плавніше): `car-drive-in`, `wheel-spin`, `tyre-smoke`, `speed-line`,
+`track-scroll`, `marquee-x`, `light-sweep`, `rise-in`, `slide-in-left`, `modal-pop`,
+`dropdown-in`, `pulse-red`. `prefers-reduced-motion` глушить усе.
+
+Болід — inline-SVG `src/components/f1/RaceCar.tsx`: реалістичні пропорції (носовий конус,
+переднє й заднє антикрило з ендплейтами, halo, бічний понтон, підвіска, спиці дисків,
+градієнтний лак). **Проп `idSuffix` обов'язковий, якщо на сторінці кілька болідів** —
+інакше збігаються id градієнтів у `<defs>` і фарбування ламається.
+
+## Граблі
+
+- Картинки з CDN стрічок працюють завдяки `remotePatterns: hostname "**"` у `next.config.ts`.
+- Правки регулярок у `news.ts` через python-однорядковики в Git Bash ламають `\b`
+  (стає 0x08) — писати через `chr(92)` або Edit.
+- Heredoc у Git Bash із бектіками/лапками рветься — великі TSX-файли писати Write-інструментом.

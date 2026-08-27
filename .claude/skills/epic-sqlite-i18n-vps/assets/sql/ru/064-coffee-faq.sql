@@ -1,0 +1,25 @@
+-- ru/064-coffee-faq.sql — Russian seed for faq namespace (items q001-q008 used by cafe-0000003)
+
+INSERT OR REPLACE INTO translations (id, module, language, namespace, key, value) VALUES
+  ('cof-ru-faq-001', 'coffee-shop', 'ru', 'faq', 'badge', 'Частые вопросы'),
+  ('cof-ru-faq-002', 'coffee-shop', 'ru', 'faq', 'title', 'FAQ'),
+  ('cof-ru-faq-003', 'coffee-shop', 'ru', 'faq', 'subtitle', 'Ответы на популярные вопросы о кофе, еде и доставке.'),
+  ('cof-ru-faq-020', 'coffee-shop', 'ru', 'faq', 'items.q001.q', 'Можно ли к вам с животными?'),
+  ('cof-ru-faq-021', 'coffee-shop', 'ru', 'faq', 'items.q001.a', 'Да, мы pet-friendly. Рады гостям с воспитанными питомцами.'),
+  ('cof-ru-faq-022', 'coffee-shop', 'ru', 'faq', 'items.q002.q', 'Есть ли Wi-Fi и розетки?'),
+  ('cof-ru-faq-023', 'coffee-shop', 'ru', 'faq', 'items.q002.a', 'Да. Бесплатный Wi-Fi и розетки у многих столиков.'),
+  ('cof-ru-faq-024', 'coffee-shop', 'ru', 'faq', 'items.q003.q', 'Есть ли веганские или безглютеновые опции?'),
+  ('cof-ru-faq-025', 'coffee-shop', 'ru', 'faq', 'items.q003.a', 'Да. Веганские десерты, сэндвичи и альтернативное молоко. Безглютеновые позиции отмечены в меню.'),
+  ('cof-ru-faq-026', 'coffee-shop', 'ru', 'faq', 'items.q004.q', 'Нужно ли сообщать об аллергиях?'),
+  ('cof-ru-faq-027', 'coffee-shop', 'ru', 'faq', 'items.q004.a', 'Обязательно сообщите бариста или официанту перед заказом.'),
+  ('cof-ru-faq-028', 'coffee-shop', 'ru', 'faq', 'items.q005.q', 'Как быстро доставляете кофе из интернет-магазина?'),
+  ('cof-ru-faq-029', 'coffee-shop', 'ru', 'faq', 'items.q005.a', 'По городу обычно 1–2 рабочих дня. Мы обжариваем под заказ.'),
+  ('cof-ru-faq-030', 'coffee-shop', 'ru', 'faq', 'items.q006.q', 'Можно ли вернуть товар?'),
+  ('cof-ru-faq-031', 'coffee-shop', 'ru', 'faq', 'items.q006.a', 'Кофе как пищевой продукт возврату не подлежит. При вопросах по качеству — свяжитесь с нами.'),
+  ('cof-ru-faq-032', 'coffee-shop', 'ru', 'faq', 'items.q007.q', 'Можно ли заказать доставку через сторонние сервисы?'),
+  ('cof-ru-faq-033', 'coffee-shop', 'ru', 'faq', 'items.q007.a', 'Да, доступны популярные сервисы доставки, например Uber Eats. Найдите нас в приложении.'),
+  ('cof-ru-faq-034', 'coffee-shop', 'ru', 'faq', 'items.q008.q', 'Как оплатить заказ через сервис доставки?'),
+  ('cof-ru-faq-035', 'coffee-shop', 'ru', 'faq', 'items.q008.a', 'Оплата производится через аккаунт выбранного сервиса.'),
+  ('cof-ru-faq-100', 'coffee-shop', 'ru', 'faq', 'cta.question_prompt', 'Не нашли ответ на свой вопрос?'),
+  ('cof-ru-faq-101', 'coffee-shop', 'ru', 'faq', 'cta.contact_us', 'Остались вопросы? Свяжитесь с нами!'),
+  ('cof-ru-faq-102', 'coffee-shop', 'ru', 'faq', 'cta.contact_btn', 'Связаться');

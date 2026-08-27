@@ -1,0 +1,335 @@
+@import "tailwindcss";
+
+:root {
+  --header-h: clamp(3.75rem, 3.2rem + 1vw, 4.5rem);
+  --f1-red: #e10600;
+  --f1-carbon: #0b0b0f;
+  --f1-ink: #12121a;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-[#0b0b0f] text-white;
+    font-feature-settings:
+      "rlig" 1,
+      "calt" 1;
+  }
+  ::selection {
+    background: var(--f1-red);
+    color: #fff;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0b0b0f;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2a2a35;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--f1-red);
+  }
+}
+
+@layer utilities {
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.3s ease-out forwards;
+    opacity: 0;
+  }
+
+  @keyframes car-drive-in {
+    0% {
+      transform: translate3d(-130%, 0, 0) skewX(-14deg) scale(0.9);
+      opacity: 0;
+      filter: blur(14px);
+    }
+    45% {
+      opacity: 1;
+      filter: blur(3px);
+    }
+    72% {
+      transform: translate3d(6%, 0, 0) skewX(-3deg) scale(1.02);
+      filter: blur(0);
+    }
+    88% {
+      transform: translate3d(-2%, 0, 0) skewX(0deg) scale(1);
+    }
+    100% {
+      transform: translate3d(0, 0, 0) skewX(0deg) scale(1);
+      opacity: 1;
+      filter: blur(0);
+    }
+  }
+
+  .animate-car-drive-in {
+    animation: car-drive-in 1.5s cubic-bezier(0.16, 0.9, 0.24, 1) forwards;
+  }
+
+  @keyframes speed-line {
+    0% {
+      transform: translate3d(-20%, 0, 0) scaleX(0.2);
+      opacity: 0;
+    }
+    35% {
+      opacity: 1;
+    }
+    100% {
+      transform: translate3d(130%, 0, 0) scaleX(1.4);
+      opacity: 0;
+    }
+  }
+
+  .animate-speed-line {
+    animation: speed-line 2.2s linear infinite;
+  }
+
+  @keyframes track-scroll {
+    from {
+      background-position: 0 0;
+    }
+    to {
+      background-position: -240px 0;
+    }
+  }
+
+  .animate-track-scroll {
+    animation: track-scroll 2.4s linear infinite;
+  }
+
+  @keyframes marquee-x {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  .animate-marquee {
+    animation: marquee-x 38s linear infinite;
+  }
+
+  @keyframes pulse-red {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgba(225, 6, 0, 0.55);
+    }
+    70% {
+      box-shadow: 0 0 0 14px rgba(225, 6, 0, 0);
+    }
+  }
+
+  .animate-pulse-red {
+    animation: pulse-red 2s ease-out infinite;
+  }
+
+  @keyframes light-sweep {
+    0% {
+      transform: translate3d(-120%, 0, 0) rotate(12deg);
+    }
+    100% {
+      transform: translate3d(220%, 0, 0) rotate(12deg);
+    }
+  }
+
+  .animate-light-sweep {
+    animation: light-sweep 3.6s ease-in-out infinite;
+  }
+
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 22px, 0) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+
+  .animate-rise-in {
+    animation: rise-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    opacity: 0;
+  }
+
+  @keyframes slide-in-left {
+    from {
+      opacity: 0;
+      transform: translate3d(-42px, 0, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  .animate-slide-in-left {
+    animation: slide-in-left 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    opacity: 0;
+  }
+
+  @keyframes modal-pop {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 26px, 0) scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+
+  .animate-modal-pop {
+    animation: modal-pop 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @keyframes backdrop-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  .animate-backdrop-in {
+    animation: backdrop-in 0.25s ease-out forwards;
+  }
+
+  @keyframes dropdown-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, -8px, 0) scaleY(0.94);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scaleY(1);
+    }
+  }
+
+  .animate-dropdown-in {
+    animation: dropdown-in 0.18s ease-out forwards;
+    transform-origin: top center;
+  }
+
+  @keyframes tyre-smoke {
+    0% {
+      opacity: 0.55;
+      transform: translate3d(0, 0, 0) scale(0.6);
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(-70px, -26px, 0) scale(1.9);
+    }
+  }
+
+  .animate-tyre-smoke {
+    animation: tyre-smoke 1.6s ease-out infinite;
+  }
+
+  @keyframes wheel-spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .animate-wheel-spin {
+    animation: wheel-spin 0.5s linear infinite;
+  }
+
+  @keyframes flag-wave {
+    0%,
+    100% {
+      transform: skewY(0deg) translate3d(0, 0, 0);
+    }
+    50% {
+      transform: skewY(-2.5deg) translate3d(0, -4px, 0);
+    }
+  }
+
+  .animate-flag-wave {
+    animation: flag-wave 2.8s ease-in-out infinite;
+  }
+
+  .checkered {
+    background-image:
+      linear-gradient(45deg, #fff 25%, transparent 25%),
+      linear-gradient(-45deg, #fff 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #fff 75%),
+      linear-gradient(-45deg, transparent 75%, #fff 75%);
+    background-size: 18px 18px;
+    background-position:
+      0 0,
+      0 9px,
+      9px -9px,
+      -9px 0;
+  }
+
+  .asphalt {
+    background-image:
+      repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.16) 0 60px,
+        transparent 60px 120px
+      );
+  }
+
+  .glass {
+    background: linear-gradient(
+      160deg,
+      rgba(255, 255, 255, 0.08),
+      rgba(255, 255, 255, 0.02)
+    );
+    backdrop-filter: blur(14px);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-car-drive-in,
+    .animate-speed-line,
+    .animate-track-scroll,
+    .animate-marquee,
+    .animate-pulse-red,
+    .animate-light-sweep,
+    .animate-rise-in,
+    .animate-slide-in-left,
+    .animate-modal-pop,
+    .animate-tyre-smoke,
+    .animate-wheel-spin,
+    .animate-flag-wave {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+  }
+}

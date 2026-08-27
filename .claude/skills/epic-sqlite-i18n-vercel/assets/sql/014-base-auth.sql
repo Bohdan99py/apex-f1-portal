@@ -1,0 +1,71 @@
+-- ============================================================
+-- 014-base-auth.sql
+-- Base module: auth namespace (login, register, password, 2FA)
+-- Target: modules/base-translations.db
+-- ============================================================
+
+-- ==================== AUTH (EN) ====================
+INSERT OR REPLACE INTO translations (id, module, language, namespace, key, value) VALUES
+  ('base-en-aut-001', 'base', 'en', 'auth', 'login.title', 'Welcome back'),
+  ('base-en-aut-002', 'base', 'en', 'auth', 'login.subtitle', 'Sign in to your account'),
+  ('base-en-aut-003', 'base', 'en', 'auth', 'login.btn', 'Sign in'),
+  ('base-en-aut-004', 'base', 'en', 'auth', 'login.no_account', 'Don''t have an account?'),
+  ('base-en-aut-005', 'base', 'en', 'auth', 'login.remember_me', 'Remember me'),
+  ('base-en-aut-006', 'base', 'en', 'auth', 'register.title', 'Create an account'),
+  ('base-en-aut-007', 'base', 'en', 'auth', 'register.subtitle', 'Join us today'),
+  ('base-en-aut-008', 'base', 'en', 'auth', 'register.btn', 'Create account'),
+  ('base-en-aut-009', 'base', 'en', 'auth', 'register.has_account', 'Already have an account?'),
+  ('base-en-aut-010', 'base', 'en', 'auth', 'logout.btn', 'Log out'),
+  ('base-en-aut-011', 'base', 'en', 'auth', 'logout.confirm', 'Are you sure you want to log out?'),
+  ('base-en-aut-012', 'base', 'en', 'auth', 'forgot_password.link', 'Forgot password?'),
+  ('base-en-aut-013', 'base', 'en', 'auth', 'forgot_password.title', 'Reset your password'),
+  ('base-en-aut-014', 'base', 'en', 'auth', 'forgot_password.description', 'Enter your email and we''ll send you a reset link.'),
+  ('base-en-aut-015', 'base', 'en', 'auth', 'forgot_password.btn', 'Send reset link'),
+  ('base-en-aut-016', 'base', 'en', 'auth', 'forgot_password.success', 'Check your email for a reset link.'),
+  ('base-en-aut-017', 'base', 'en', 'auth', 'reset_password.title', 'Create new password'),
+  ('base-en-aut-018', 'base', 'en', 'auth', 'reset_password.btn', 'Update password'),
+  ('base-en-aut-019', 'base', 'en', 'auth', 'reset_password.success', 'Password updated. Please sign in.'),
+  ('base-en-aut-020', 'base', 'en', 'auth', 'verify_email.title', 'Verify your email'),
+  ('base-en-aut-021', 'base', 'en', 'auth', 'verify_email.description', 'We sent a confirmation link to {email}.'),
+  ('base-en-aut-022', 'base', 'en', 'auth', 'verify_email.resend', 'Resend confirmation email'),
+  ('base-en-aut-023', 'base', 'en', 'auth', 'two_factor.title', 'Two-factor authentication'),
+  ('base-en-aut-024', 'base', 'en', 'auth', 'two_factor.description', 'Enter the 6-digit code from your authenticator app.'),
+  ('base-en-aut-025', 'base', 'en', 'auth', 'two_factor.btn', 'Verify'),
+  ('base-en-aut-026', 'base', 'en', 'auth', 'social.google', 'Continue with Google'),
+  ('base-en-aut-027', 'base', 'en', 'auth', 'social.github', 'Continue with GitHub'),
+  ('base-en-aut-028', 'base', 'en', 'auth', 'or_divider', 'or'),
+  ('base-en-aut-029', 'base', 'en', 'auth', 'agree_terms', 'By continuing you agree to our {terms} and {privacy}.'),
+  ('base-en-aut-030', 'base', 'en', 'auth', 'session_expired', 'Your session has expired. Please sign in again.');
+
+-- ==================== AUTH (RU) ====================
+INSERT OR REPLACE INTO translations (id, module, language, namespace, key, value) VALUES
+  ('base-ru-aut-001', 'base', 'ru', 'auth', 'login.title', 'С возвращением'),
+  ('base-ru-aut-002', 'base', 'ru', 'auth', 'login.subtitle', 'Войдите в свой аккаунт'),
+  ('base-ru-aut-003', 'base', 'ru', 'auth', 'login.btn', 'Войти'),
+  ('base-ru-aut-004', 'base', 'ru', 'auth', 'login.no_account', 'Нет аккаунта?'),
+  ('base-ru-aut-005', 'base', 'ru', 'auth', 'login.remember_me', 'Запомнить меня'),
+  ('base-ru-aut-006', 'base', 'ru', 'auth', 'register.title', 'Создать аккаунт'),
+  ('base-ru-aut-007', 'base', 'ru', 'auth', 'register.subtitle', 'Присоединяйтесь'),
+  ('base-ru-aut-008', 'base', 'ru', 'auth', 'register.btn', 'Создать аккаунт'),
+  ('base-ru-aut-009', 'base', 'ru', 'auth', 'register.has_account', 'Уже есть аккаунт?'),
+  ('base-ru-aut-010', 'base', 'ru', 'auth', 'logout.btn', 'Выйти'),
+  ('base-ru-aut-011', 'base', 'ru', 'auth', 'logout.confirm', 'Вы уверены, что хотите выйти?'),
+  ('base-ru-aut-012', 'base', 'ru', 'auth', 'forgot_password.link', 'Забыли пароль?'),
+  ('base-ru-aut-013', 'base', 'ru', 'auth', 'forgot_password.title', 'Сброс пароля'),
+  ('base-ru-aut-014', 'base', 'ru', 'auth', 'forgot_password.description', 'Введите email и мы отправим ссылку для сброса пароля.'),
+  ('base-ru-aut-015', 'base', 'ru', 'auth', 'forgot_password.btn', 'Отправить ссылку'),
+  ('base-ru-aut-016', 'base', 'ru', 'auth', 'forgot_password.success', 'Проверьте почту — мы отправили ссылку для сброса.'),
+  ('base-ru-aut-017', 'base', 'ru', 'auth', 'reset_password.title', 'Новый пароль'),
+  ('base-ru-aut-018', 'base', 'ru', 'auth', 'reset_password.btn', 'Обновить пароль'),
+  ('base-ru-aut-019', 'base', 'ru', 'auth', 'reset_password.success', 'Пароль обновлён. Войдите заново.'),
+  ('base-ru-aut-020', 'base', 'ru', 'auth', 'verify_email.title', 'Подтвердите email'),
+  ('base-ru-aut-021', 'base', 'ru', 'auth', 'verify_email.description', 'Мы отправили ссылку подтверждения на {email}.'),
+  ('base-ru-aut-022', 'base', 'ru', 'auth', 'verify_email.resend', 'Отправить повторно'),
+  ('base-ru-aut-023', 'base', 'ru', 'auth', 'two_factor.title', 'Двухфакторная аутентификация'),
+  ('base-ru-aut-024', 'base', 'ru', 'auth', 'two_factor.description', 'Введите 6-значный код из приложения-аутентификатора.'),
+  ('base-ru-aut-025', 'base', 'ru', 'auth', 'two_factor.btn', 'Подтвердить'),
+  ('base-ru-aut-026', 'base', 'ru', 'auth', 'social.google', 'Войти через Google'),
+  ('base-ru-aut-027', 'base', 'ru', 'auth', 'social.github', 'Войти через GitHub'),
+  ('base-ru-aut-028', 'base', 'ru', 'auth', 'or_divider', 'или'),
+  ('base-ru-aut-029', 'base', 'ru', 'auth', 'agree_terms', 'Продолжая, вы соглашаетесь с {terms} и {privacy}.'),
+  ('base-ru-aut-030', 'base', 'ru', 'auth', 'session_expired', 'Сессия истекла. Войдите снова.');

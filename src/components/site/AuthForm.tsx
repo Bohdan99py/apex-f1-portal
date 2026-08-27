@@ -1,0 +1,233 @@
+"use client";
+
+import { Loader2, LockKeyhole, Mail, UserRound } from "lucide-react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useMemo, useState } from "react";
+import { RaceCar } from "@/components/f1/RaceCar";
+import { CustomSelect, type SelectOption } from "@/components/ui/CustomSelect";
+import { useLang } from "@/contexts/lang-context";
+import { TEAMS } from "@/lib/f1/data";
+import { localePath } from "@/lib/i18n-site/path";
+import { getBrowserSupabase } from "@/lib/supabase/client";
+
+type Mode = "login" | "register";
+
+export function AuthForm({ mode }: { mode: Mode }) {
+  const supabase = getBrowserSupabase();
+  const router = useRouter();
+  const { lang, t } = useLang();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [displayName, setDisplayName] = useState("");
+  const [team, setTeam] = useState(TEAMS[0].name);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+
+  const teamOptions: SelectOption[] = useMemo(
+    () =>
+      TEAMS.map((item) => ({
+        value: item.name,
+        label: item.name,
+        hint: String(item.points),
+        color: item.color,
+      })),
+    [],
+  );
+
+  const submit = async (event: React.FormEvent) => {
+    event.preventDefault();
+    setError(null);
+    setNotice(null);
+
+    if (!supabase) {
+      setError(t("auth.notConfigured"));
+      return;
+    }
+
+    setBusy(true);
+
+    if (mode === "register") {
+      const { data, error: signUpError } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          data: {
+            display_name: displayName || email.split("@")[0],
+            username: (displayName || email.split("@")[0])
+              .toLowerCase()
+              .replace(/[^a-z0-9_]/g, ""),
+            favorite_team: team,
+          },
+        },
+      });
+      setBusy(false);
+
+      if (signUpError) {
+        setError(signUpError.message);
+        return;
+      }
+      if (!data.session) {
+        setNotice(t("auth.confirmEmail"));
+        return;
+      }
+      router.push(localePath(lang, "/community"));
+      router.refresh();
+      return;
+    }
+
+    const { error: signInError } = await supabase.auth.signInWithPassword({
+      email,
+      password,
+    });
+    setBusy(false);
+
+    if (signInError) {
+      setError(t("auth.loginFailed"));
+      return;
+    }
+    router.push(localePath(lang, "/community"));
+    router.refresh();
+  };
+
+  return (
+    <div className="mx-auto grid max-w-5xl gap-10 lg:grid-cols-[1fr_0.95fr] lg:items-center">
+      <div className="hidden lg:block">
+        <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-white/[0.07] to-transparent p-8">
+          <span className="animate-light-sweep pointer-events-none absolute -inset-y-10 left-0 w-28 bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+          <p className="text-[11px] uppercase tracking-[0.28em] text-white/40">
+            {t("auth.sideKicker")}
+          </p>
+          <h2 className="text-balance mt-3 text-3xl font-black leading-tight">
+            {t("auth.sideTitle")}
+          </h2>
+          <div className="animate-car-drive-in mt-10">
+            <RaceCar idSuffix="auth" />
+          </div>
+          <div className="asphalt mt-1 h-[6px] w-full animate-track-scroll rounded-full bg-white/10" />
+        </div>
+      </div>
+
+      <form
+        onSubmit={submit}
+        className="rounded-3xl border border-white/10 bg-white/[0.03] p-6 sm:p-8"
+      >
+        <h1 className="text-2xl font-black">
+          {mode === "login" ? t("auth.loginTitle") : t("auth.registerTitle")}
+        </h1>
+        <p className="mt-2 text-sm text-white/45">
+          {mode === "login" ? t("auth.loginLead") : t("auth.registerLead")}
+        </p>
+
+        <div className="mt-6 space-y-4">
+          {mode === "register" ? (
+            <label className="block">
+              <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.18em] text-white/40">
+                {t("auth.name")}
+              </span>
+              <span className="relative block">
+                <UserRound className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-white/30" />
+                <input
+                  value={displayName}
+                  onChange={(event) => setDisplayName(event.target.value)}
+                  maxLength={40}
+                  placeholder={t("auth.namePlaceholder")}
+                  className="w-full rounded-xl border border-white/10 bg-white/[0.04] py-2.5 pl-10 pr-4 text-sm outline-none transition-colors placeholder:text-white/25 focus:border-[#e10600]/60"
+                />
+              </span>
+            </label>
+          ) : null}
+
+          <label className="block">
+            <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.18em] text-white/40">
+              {t("auth.email")}
+            </span>
+            <span className="relative block">
+              <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-white/30" />
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                placeholder="racer@example.com"
+                className="w-full rounded-xl border border-white/10 bg-white/[0.04] py-2.5 pl-10 pr-4 text-sm outline-none transition-colors placeholder:text-white/25 focus:border-[#e10600]/60"
+              />
+            </span>
+          </label>
+
+          <label className="block">
+            <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.18em] text-white/40">
+              {t("auth.password")}
+            </span>
+            <span className="relative block">
+              <LockKeyhole className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-white/30" />
+              <input
+                type="password"
+                required
+                minLength={6}
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                placeholder={t("auth.passwordHint")}
+                className="w-full rounded-xl border border-white/10 bg-white/[0.04] py-2.5 pl-10 pr-4 text-sm outline-none transition-colors placeholder:text-white/25 focus:border-[#e10600]/60"
+              />
+            </span>
+          </label>
+
+          {mode === "register" ? (
+            <CustomSelect
+              label={t("auth.team")}
+              options={teamOptions}
+              value={team}
+              onChange={setTeam}
+            />
+          ) : null}
+        </div>
+
+        {error ? (
+          <p className="mt-4 rounded-xl border border-red-500/25 bg-red-500/10 p-3 text-sm text-red-300">
+            {error}
+          </p>
+        ) : null}
+        {notice ? (
+          <p className="mt-4 rounded-xl border border-emerald-500/25 bg-emerald-500/10 p-3 text-sm text-emerald-300">
+            {notice}
+          </p>
+        ) : null}
+
+        <button
+          type="submit"
+          disabled={busy}
+          className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#e10600] py-3 text-sm font-bold shadow-lg shadow-[#e10600]/25 transition-transform enabled:hover:scale-[1.02] disabled:opacity-50"
+        >
+          {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+          {mode === "login" ? t("auth.submitLogin") : t("auth.submitRegister")}
+        </button>
+
+        <p className="mt-5 text-center text-sm text-white/45">
+          {mode === "login" ? (
+            <>
+              {t("auth.noAccount")}{" "}
+              <Link
+                href={localePath(lang, "/register")}
+                className="font-semibold text-[#ff5a4d] hover:underline"
+              >
+                {t("nav.register")}
+              </Link>
+            </>
+          ) : (
+            <>
+              {t("auth.hasAccount")}{" "}
+              <Link
+                href={localePath(lang, "/login")}
+                className="font-semibold text-[#ff5a4d] hover:underline"
+              >
+                {t("nav.login")}
+              </Link>
+            </>
+          )}
+        </p>
+      </form>
+    </div>
+  );
+}

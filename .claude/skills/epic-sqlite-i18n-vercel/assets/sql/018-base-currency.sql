@@ -1,0 +1,71 @@
+-- ============================================================
+-- 018-base-currency.sql
+-- Base module: currency namespace (top world currencies)
+-- Target: modules/base-translations.db
+-- ============================================================
+
+-- ==================== CURRENCY (EN) ====================
+INSERT OR REPLACE INTO translations (id, module, language, namespace, key, value) VALUES
+  ('base-en-cur-001', 'base', 'en', 'currency', 'USD.name', 'US Dollar'),
+  ('base-en-cur-002', 'base', 'en', 'currency', 'USD.symbol', '$'),
+  ('base-en-cur-003', 'base', 'en', 'currency', 'EUR.name', 'Euro'),
+  ('base-en-cur-004', 'base', 'en', 'currency', 'EUR.symbol', '€'),
+  ('base-en-cur-005', 'base', 'en', 'currency', 'GBP.name', 'British Pound'),
+  ('base-en-cur-006', 'base', 'en', 'currency', 'GBP.symbol', '£'),
+  ('base-en-cur-007', 'base', 'en', 'currency', 'RUB.name', 'Russian Ruble'),
+  ('base-en-cur-008', 'base', 'en', 'currency', 'RUB.symbol', '₽'),
+  ('base-en-cur-009', 'base', 'en', 'currency', 'UAH.name', 'Ukrainian Hryvnia'),
+  ('base-en-cur-010', 'base', 'en', 'currency', 'UAH.symbol', '₴'),
+  ('base-en-cur-011', 'base', 'en', 'currency', 'JPY.name', 'Japanese Yen'),
+  ('base-en-cur-012', 'base', 'en', 'currency', 'JPY.symbol', '¥'),
+  ('base-en-cur-013', 'base', 'en', 'currency', 'CNY.name', 'Chinese Yuan'),
+  ('base-en-cur-014', 'base', 'en', 'currency', 'CNY.symbol', '¥'),
+  ('base-en-cur-015', 'base', 'en', 'currency', 'INR.name', 'Indian Rupee'),
+  ('base-en-cur-016', 'base', 'en', 'currency', 'INR.symbol', '₹'),
+  ('base-en-cur-017', 'base', 'en', 'currency', 'BRL.name', 'Brazilian Real'),
+  ('base-en-cur-018', 'base', 'en', 'currency', 'BRL.symbol', 'R$'),
+  ('base-en-cur-019', 'base', 'en', 'currency', 'KRW.name', 'South Korean Won'),
+  ('base-en-cur-020', 'base', 'en', 'currency', 'KRW.symbol', '₩'),
+  ('base-en-cur-021', 'base', 'en', 'currency', 'CAD.name', 'Canadian Dollar'),
+  ('base-en-cur-022', 'base', 'en', 'currency', 'CAD.symbol', 'CA$'),
+  ('base-en-cur-023', 'base', 'en', 'currency', 'AUD.name', 'Australian Dollar'),
+  ('base-en-cur-024', 'base', 'en', 'currency', 'AUD.symbol', 'A$'),
+  ('base-en-cur-025', 'base', 'en', 'currency', 'CHF.name', 'Swiss Franc'),
+  ('base-en-cur-026', 'base', 'en', 'currency', 'CHF.symbol', 'CHF'),
+  ('base-en-cur-027', 'base', 'en', 'currency', 'price_format.before', '{symbol}{amount}'),
+  ('base-en-cur-028', 'base', 'en', 'currency', 'price_format.after', '{amount} {symbol}'),
+  ('base-en-cur-029', 'base', 'en', 'currency', 'free', 'Free'),
+  ('base-en-cur-030', 'base', 'en', 'currency', 'from_price', 'From {price}');
+
+-- ==================== CURRENCY (RU) ====================
+INSERT OR REPLACE INTO translations (id, module, language, namespace, key, value) VALUES
+  ('base-ru-cur-001', 'base', 'ru', 'currency', 'USD.name', 'Доллар США'),
+  ('base-ru-cur-002', 'base', 'ru', 'currency', 'USD.symbol', '$'),
+  ('base-ru-cur-003', 'base', 'ru', 'currency', 'EUR.name', 'Евро'),
+  ('base-ru-cur-004', 'base', 'ru', 'currency', 'EUR.symbol', '€'),
+  ('base-ru-cur-005', 'base', 'ru', 'currency', 'GBP.name', 'Британский фунт'),
+  ('base-ru-cur-006', 'base', 'ru', 'currency', 'GBP.symbol', '£'),
+  ('base-ru-cur-007', 'base', 'ru', 'currency', 'RUB.name', 'Российский рубль'),
+  ('base-ru-cur-008', 'base', 'ru', 'currency', 'RUB.symbol', '₽'),
+  ('base-ru-cur-009', 'base', 'ru', 'currency', 'UAH.name', 'Украинская гривна'),
+  ('base-ru-cur-010', 'base', 'ru', 'currency', 'UAH.symbol', '₴'),
+  ('base-ru-cur-011', 'base', 'ru', 'currency', 'JPY.name', 'Японская иена'),
+  ('base-ru-cur-012', 'base', 'ru', 'currency', 'JPY.symbol', '¥'),
+  ('base-ru-cur-013', 'base', 'ru', 'currency', 'CNY.name', 'Китайский юань'),
+  ('base-ru-cur-014', 'base', 'ru', 'currency', 'CNY.symbol', '¥'),
+  ('base-ru-cur-015', 'base', 'ru', 'currency', 'INR.name', 'Индийская рупия'),
+  ('base-ru-cur-016', 'base', 'ru', 'currency', 'INR.symbol', '₹'),
+  ('base-ru-cur-017', 'base', 'ru', 'currency', 'BRL.name', 'Бразильский реал'),
+  ('base-ru-cur-018', 'base', 'ru', 'currency', 'BRL.symbol', 'R$'),
+  ('base-ru-cur-019', 'base', 'ru', 'currency', 'KRW.name', 'Южнокорейская вона'),
+  ('base-ru-cur-020', 'base', 'ru', 'currency', 'KRW.symbol', '₩'),
+  ('base-ru-cur-021', 'base', 'ru', 'currency', 'CAD.name', 'Канадский доллар'),
+  ('base-ru-cur-022', 'base', 'ru', 'currency', 'CAD.symbol', 'CA$'),
+  ('base-ru-cur-023', 'base', 'ru', 'currency', 'AUD.name', 'Австралийский доллар'),
+  ('base-ru-cur-024', 'base', 'ru', 'currency', 'AUD.symbol', 'A$'),
+  ('base-ru-cur-025', 'base', 'ru', 'currency', 'CHF.name', 'Швейцарский франк'),
+  ('base-ru-cur-026', 'base', 'ru', 'currency', 'CHF.symbol', 'CHF'),
+  ('base-ru-cur-027', 'base', 'ru', 'currency', 'price_format.before', '{symbol}{amount}'),
+  ('base-ru-cur-028', 'base', 'ru', 'currency', 'price_format.after', '{amount} {symbol}'),
+  ('base-ru-cur-029', 'base', 'ru', 'currency', 'free', 'Бесплатно'),
+  ('base-ru-cur-030', 'base', 'ru', 'currency', 'from_price', 'От {price}');

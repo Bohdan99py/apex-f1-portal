@@ -1,0 +1,11 @@
+export const TABLE_PREFIX = "apxf1_";
+
+export const TABLES = {
+  profiles: `${TABLE_PREFIX}profiles`,
+  comments: `${TABLE_PREFIX}comments`,
+  commentLikes: `${TABLE_PREFIX}comment_likes`,
+  chatMessages: `${TABLE_PREFIX}chat_messages`,
+  newsReactions: `${TABLE_PREFIX}news_reactions`,
+} as const;
+
+export const PROFILE_RELATION = TABLES.profiles;

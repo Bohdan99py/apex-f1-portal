@@ -1,0 +1,71 @@
+{
+ "schema_version": 1,
+ "id": "154",
+ "slug": "formula1",
+ "kind": "project",
+ "root": "workclaude",
+ "user": "Bohdan",
+ "project_kind": "code",
+ "real_name": "Formula 1",
+ "package_name": "formula1",
+ "name_mismatch": false,
+ "suggested_name": "formula1",
+ "path": "users/Bohdan/projects/nextjs/test/formula1",
+ "group": "nextjs",
+ "category": "test",
+ "tags": [
+  "tech:nextjs",
+  "flag:created-by-hub"
+ ],
+ "stack": [
+  "template:nextjs"
+ ],
+ "status": "active",
+ "tier": "medium",
+ "next_action": null,
+ "git": false,
+ "brain_index": "brain_index",
+ "secrets_present": false,
+ "secrets_files": null,
+ "cluster": null,
+ "members": null,
+ "relations": null,
+ "fleet": {
+  "purpose": "Formula 1",
+  "plain_description": "Создан хабом 2026-08-27 из шаблона _templates/nextjs."
+ },
+ "key_paths": null,
+ "structure": {
+  "src": null,
+  "src_app": null,
+  "src_components": null,
+  "root": null
+ },
+ "maintenance": {
+  "installed": false,
+  "package_manager": "npm",
+  "lockfiles": [],
+  "cache_dirs_present": [],
+  "install_cmd": "npm install",
+  "dev_cmd": "npm run dev",
+  "build_cmd": "npm run build",
+  "bat_launchers": [
+   "[01 - Запустить сайт].bat",
+   "[02 - Найти ошибки].bat",
+   "[03 - Обычный production Start].bat",
+   "[04 - Установить].bat",
+   "[05 - Сайт на телефоне].bat",
+   "[06 - Electron окно (dev)].bat",
+   "[07 - Electron собрать exe].bat"
+  ]
+ },
+ "stats": {},
+ "target_path": null,
+ "links": {
+  "card": "formula1.card.md",
+  "brain_index": "brain_index",
+  "catalog": "_system/catalog/catalog.json"
+ },
+ "updated": "2026-08-27",
+ "inventory_run": "hub-create-2026-08-27"
+}
