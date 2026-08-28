@@ -24,6 +24,8 @@ export function AuthForm({ mode }: { mode: Mode }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const [needsConfirm, setNeedsConfirm] = useState(false);
+  const [resending, setResending] = useState(false);
 
   const teamOptions: SelectOption[] = useMemo(
     () =>
@@ -40,6 +42,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
     event.preventDefault();
     setError(null);
     setNotice(null);
+    setNeedsConfirm(false);
 
     if (!supabase) {
       setError(t("auth.notConfigured"));
@@ -65,7 +68,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
       setBusy(false);
 
       if (signUpError) {
-        setError(signUpError.message);
+        setError(`${t("auth.signUpFailed")} (${signUpError.message})`);
         return;
       }
       if (!data.session) {
@@ -84,7 +87,15 @@ export function AuthForm({ mode }: { mode: Mode }) {
     setBusy(false);
 
     if (signInError) {
-      setError(t("auth.loginFailed"));
+      // Загальний текст ховав справжню причину: найчастіше це непідтверджена пошта
+      // або невірний пароль. Показуємо і те, і те.
+      const raw = signInError.message.toLowerCase();
+      const unconfirmed =
+        raw.includes("not confirmed") || raw.includes("email not confirmed");
+      setNeedsConfirm(unconfirmed);
+      setError(
+        `${t(unconfirmed ? "auth.notConfirmed" : "auth.loginFailed")} (${signInError.message})`,
+      );
       return;
     }
     router.push(localePath(lang, "/community"));
@@ -188,6 +199,31 @@ export function AuthForm({ mode }: { mode: Mode }) {
           <p className="mt-4 rounded-xl border border-red-500/25 bg-red-500/10 p-3 text-sm text-red-300">
             {error}
           </p>
+        ) : null}
+        {needsConfirm ? (
+          <button
+            type="button"
+            disabled={resending || !email}
+            onClick={async () => {
+              if (!supabase || !email) return;
+              setResending(true);
+              const { error: resendError } = await supabase.auth.resend({
+                type: "signup",
+                email,
+              });
+              setResending(false);
+              if (resendError) {
+                setError(`${t("auth.resendFailed")} (${resendError.message})`);
+                return;
+              }
+              setError(null);
+              setNeedsConfirm(false);
+              setNotice(t("auth.resendDone"));
+            }}
+            className="mt-3 w-full rounded-xl border border-white/15 py-2.5 text-sm font-semibold text-white/75 transition-colors hover:border-[var(--f1-red)] hover:text-white disabled:opacity-50"
+          >
+            {resending ? t("common.loading") : t("auth.resend")}
+          </button>
         ) : null}
         {notice ? (
           <p className="mt-4 rounded-xl border border-emerald-500/25 bg-emerald-500/10 p-3 text-sm text-emerald-300">

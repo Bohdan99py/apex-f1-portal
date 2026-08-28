@@ -164,7 +164,7 @@ export const TEAMS: Team[] = [
     fullName: "Cadillac Formula 1 Team",
     base: { uk: "Фішерс, США · Сільверстоун, Велика Британія", en: "Fishers, USA · Silverstone, United Kingdom" },
     teamPrincipal: { uk: "Грем Лоудон", en: "Graeme Lowdon" },
-    carModel: "C26",
+    carModel: "MAC-26",
     color: "#b3995d",
     accent: "#2b2415",
     points: 8,

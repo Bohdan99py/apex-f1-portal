@@ -279,6 +279,17 @@ export const DICT = {
     uk: "Supabase не підключено: заповни NEXT_PUBLIC_SUPABASE_URL і NEXT_PUBLIC_SUPABASE_ANON_KEY у .env.local.",
     en: "Supabase is not connected: fill NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY in .env.local.",
   },
+  "auth.signUpFailed": { uk: "Не вдалося створити акаунт.", en: "The account could not be created." },
+  "auth.notConfirmed": {
+    uk: "Пошту ще не підтверджено — перевір лист від Supabase (і теку «Спам»).",
+    en: "This email is not confirmed yet — check the message from Supabase (and the spam folder).",
+  },
+  "auth.resend": { uk: "Надіслати лист ще раз", en: "Send the confirmation email again" },
+  "auth.resendDone": {
+    uk: "Лист надіслано. Перейди за посиланням із нього і повертайся до входу.",
+    en: "The email is on its way. Follow the link in it and come back to sign in.",
+  },
+  "auth.resendFailed": { uk: "Лист не надіслано.", en: "The email was not sent." },
   "auth.sideKicker": { uk: "Спільнота Апекс", en: "The Apex community" },
   "auth.sideTitle": {
     uk: "Коментуй гонки разом із тими, хто не спить заради кваліфікації",
