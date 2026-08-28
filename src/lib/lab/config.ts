@@ -68,9 +68,15 @@ export const DEFAULT_LAB_CONFIG: LabConfig = {
   images: {},
 };
 
+export type LabPresetGroup = "base" | "team";
+
 export interface LabPreset {
   id: string;
-  labelKey: string;
+  group: LabPresetGroup;
+  // Базові пресети беруть назву зі словника, командні — це власні назви,
+  // які не перекладаються, тому лежать прямо тут.
+  labelKey?: string;
+  label?: string;
   swatch: string[];
   theme: Partial<LabTheme>;
   motion?: Partial<LabMotion>;
@@ -79,6 +85,7 @@ export interface LabPreset {
 export const LAB_PRESETS: LabPreset[] = [
   {
     id: "classic",
+    group: "base",
     labelKey: "lab.presetClassic",
     swatch: ["#0b0b0f", "#e10600", "#ff5a4d"],
     theme: {
@@ -91,46 +98,8 @@ export const LAB_PRESETS: LabPreset[] = [
     },
   },
   {
-    id: "scuderia",
-    labelKey: "lab.presetScuderia",
-    swatch: ["#12070a", "#ff2800", "#ffd45e"],
-    theme: {
-      red: "#ff2800",
-      redDeep: "#4a0500",
-      accent: "#ffd45e",
-      carbon: "#12070a",
-      surface: "#1b0c10",
-      ink: "#200f13",
-    },
-  },
-  {
-    id: "papaya",
-    labelKey: "lab.presetPapaya",
-    swatch: ["#100b06", "#ff8000", "#ffc46b"],
-    theme: {
-      red: "#ff8000",
-      redDeep: "#4a2400",
-      accent: "#ffc46b",
-      carbon: "#100b06",
-      surface: "#180f07",
-      ink: "#1d130a",
-    },
-  },
-  {
-    id: "midnight",
-    labelKey: "lab.presetMidnight",
-    swatch: ["#070a14", "#3671c6", "#64c4ff"],
-    theme: {
-      red: "#3671c6",
-      redDeep: "#0b1e46",
-      accent: "#64c4ff",
-      carbon: "#070a14",
-      surface: "#0d1220",
-      ink: "#111828",
-    },
-  },
-  {
     id: "business",
+    group: "base",
     labelKey: "lab.presetBusiness",
     swatch: ["#0d0f12", "#8f9aa6", "#d7dde4"],
     theme: {
@@ -150,8 +119,9 @@ export const LAB_PRESETS: LabPreset[] = [
     motion: { speed: 1.6 },
   },
   {
-    id: "petronas",
-    labelKey: "lab.presetPetronas",
+    id: "team-mercedes",
+    group: "team",
+    label: "Mercedes",
     swatch: ["#04100e", "#00d7b6", "#7cf5df"],
     theme: {
       red: "#00d7b6",
@@ -160,6 +130,146 @@ export const LAB_PRESETS: LabPreset[] = [
       carbon: "#04100e",
       surface: "#081815",
       ink: "#0b1f1b",
+    },
+  },
+  {
+    id: "team-ferrari",
+    group: "team",
+    label: "Ferrari",
+    swatch: ["#12070a", "#ff2800", "#ffb199"],
+    theme: {
+      red: "#ff2800",
+      redDeep: "#4a0500",
+      accent: "#ffb199",
+      carbon: "#12070a",
+      surface: "#1b0c10",
+      ink: "#200f13",
+    },
+  },
+  {
+    id: "team-mclaren",
+    group: "team",
+    label: "McLaren",
+    swatch: ["#100b06", "#ff8000", "#ffc46b"],
+    theme: {
+      red: "#ff8000",
+      redDeep: "#4a2400",
+      accent: "#ffc46b",
+      carbon: "#100b06",
+      surface: "#180f07",
+      ink: "#1d130a",
+    },
+  },
+  {
+    id: "team-redbull",
+    group: "team",
+    label: "Red Bull",
+    swatch: ["#070a14", "#3671c6", "#7fb0ff"],
+    theme: {
+      red: "#3671c6",
+      redDeep: "#0b1e46",
+      accent: "#7fb0ff",
+      carbon: "#070a14",
+      surface: "#0d1220",
+      ink: "#111828",
+    },
+  },
+  {
+    id: "team-racingbulls",
+    group: "team",
+    label: "Racing Bulls",
+    swatch: ["#080a16", "#6692ff", "#9db6ff"],
+    theme: {
+      red: "#6692ff",
+      redDeep: "#141c3a",
+      accent: "#9db6ff",
+      carbon: "#080a16",
+      surface: "#0e1224",
+      ink: "#12172c",
+    },
+  },
+  {
+    id: "team-alpine",
+    group: "team",
+    label: "Alpine",
+    swatch: ["#140811", "#ff87bc", "#ffb9d6"],
+    theme: {
+      red: "#ff87bc",
+      redDeep: "#3d1226",
+      accent: "#ffb9d6",
+      carbon: "#140811",
+      surface: "#1d0d19",
+      ink: "#22101d",
+    },
+  },
+  {
+    id: "team-williams",
+    group: "team",
+    label: "Williams",
+    swatch: ["#05101a", "#64c4ff", "#a5dcff"],
+    theme: {
+      red: "#64c4ff",
+      redDeep: "#0b2b3d",
+      accent: "#a5dcff",
+      carbon: "#05101a",
+      surface: "#091827",
+      ink: "#0c1e30",
+    },
+  },
+  {
+    id: "team-astonmartin",
+    group: "team",
+    label: "Aston Martin",
+    swatch: ["#04120d", "#229971", "#5fd9a8"],
+    theme: {
+      red: "#229971",
+      redDeep: "#062e21",
+      accent: "#5fd9a8",
+      carbon: "#04120d",
+      surface: "#071c15",
+      ink: "#09231a",
+    },
+  },
+  {
+    id: "team-haas",
+    group: "team",
+    label: "Haas",
+    swatch: ["#0c0d0f", "#b6babd", "#e3e7ea"],
+    theme: {
+      red: "#b6babd",
+      redDeep: "#2a2c2e",
+      accent: "#e3e7ea",
+      carbon: "#0c0d0f",
+      surface: "#131518",
+      ink: "#17191d",
+    },
+  },
+  {
+    id: "team-audi",
+    group: "team",
+    label: "Audi",
+    swatch: ["#11060a", "#c5122e", "#ff7a8f"],
+    theme: {
+      red: "#c5122e",
+      redDeep: "#3a0510",
+      accent: "#ff7a8f",
+      carbon: "#11060a",
+      surface: "#1a0910",
+      ink: "#1f0c14",
+    },
+  },
+  {
+    id: "team-cadillac",
+    group: "team",
+    label: "Cadillac",
+    swatch: ["#100e08", "#b3995d", "#e2cd97"],
+    theme: {
+      red: "#b3995d",
+      redDeep: "#2b2415",
+      accent: "#e2cd97",
+      carbon: "#100e08",
+      surface: "#19160d",
+      ink: "#1e1a11",
     },
   },
 ];

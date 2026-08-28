@@ -414,27 +414,37 @@ export function LabPanel() {
 
         {tab === "presets" ? (
           <div className="space-y-2">
-            <SectionLabel>{t("lab.tabPresets")}</SectionLabel>
-            {LAB_PRESETS.map((preset) => (
-              <button
-                key={preset.id}
-                type="button"
-                onClick={() => lab.applyPreset(preset)}
-                className="flex w-full items-center gap-3 rounded border border-white/12 bg-white/[0.03] p-2.5 text-left transition-colors hover:border-white/35"
-              >
-                <span className="flex shrink-0 overflow-hidden rounded-sm border border-white/10">
-                  {preset.swatch.map((color) => (
-                    <span
-                      key={color}
-                      className="h-7 w-5"
-                      style={{ background: color }}
-                    />
-                  ))}
-                </span>
-                <span className="text-[0.82rem] font-medium">
-                  {t(preset.labelKey as DictKey)}
-                </span>
-              </button>
+            {(["base", "team"] as const).map((group) => (
+              <div key={group} className="space-y-2">
+                <SectionLabel>
+                  {group === "base"
+                    ? t("lab.presetsBase")
+                    : t("lab.presetsTeams")}
+                </SectionLabel>
+                {LAB_PRESETS.filter((preset) => preset.group === group).map(
+                  (preset) => (
+                    <button
+                      key={preset.id}
+                      type="button"
+                      onClick={() => lab.applyPreset(preset)}
+                      className="flex w-full items-center gap-3 rounded border border-white/12 bg-white/[0.03] p-2.5 text-left transition-colors hover:border-white/35"
+                    >
+                      <span className="flex shrink-0 overflow-hidden rounded-sm border border-white/10">
+                        {preset.swatch.map((color) => (
+                          <span
+                            key={color}
+                            className="h-7 w-5"
+                            style={{ background: color }}
+                          />
+                        ))}
+                      </span>
+                      <span className="text-[0.82rem] font-medium">
+                        {preset.label ?? t(preset.labelKey as DictKey)}
+                      </span>
+                    </button>
+                  ),
+                )}
+              </div>
             ))}
           </div>
         ) : null}

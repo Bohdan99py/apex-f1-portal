@@ -374,6 +374,8 @@ export const DICT = {
     uk: "Швидкість — множник тривалості всіх CSS-кейфреймів. Вимкнення глушить і анімації, і переходи (як prefers-reduced-motion).",
     en: "Speed multiplies the duration of every CSS keyframe. Turning motion off kills animations and transitions, like prefers-reduced-motion.",
   },
+  "lab.presetsBase": { uk: "Базові", en: "Base" },
+  "lab.presetsTeams": { uk: "Кольори команд", en: "Team colours" },
   "lab.presetClassic": { uk: "Класика Формули 1", en: "Formula 1 classic" },
   "lab.presetScuderia": { uk: "Скудерія", en: "Scuderia" },
   "lab.presetPapaya": { uk: "Папая", en: "Papaya" },
