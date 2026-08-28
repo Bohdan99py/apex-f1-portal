@@ -48,6 +48,41 @@ export const DICT = {
   "driver.track": { uk: "Позиція в чемпіонаті", en: "Championship position" },
   "driver.fullProfile": { uk: "Повний профіль", en: "Full profile" },
 
+  "nav.history": { uk: "Історія", en: "History" },
+  "nav.wiki": { uk: "Словник", en: "Glossary" },
+
+  "history.kicker": { uk: "Чемпіонат від {from} до {to} року", en: "The championship from {from} to {to}" },
+  "history.title": { uk: "Історія Формули 1", en: "Formula 1 history" },
+  "history.lead": {
+    uk: "Чемпіони кожного сезону, епохи, які змінювали спорт, і гонки, про які досі сперечаються. Дані реальні — на відміну від вигаданого сезону {season} на решті сайту.",
+    en: "Champions of every season, the eras that changed the sport and the races people still argue about. This data is real, unlike the fictional {season} season elsewhere on the site.",
+  },
+  "history.tabEras": { uk: "Епохи", en: "Eras" },
+  "history.tabChampions": { uk: "Чемпіони", en: "Champions" },
+  "history.tabRecords": { uk: "Рекорди", en: "Records" },
+  "history.tabRaces": { uk: "Легендарні гонки", en: "Legendary races" },
+  "history.year": { uk: "Рік", en: "Year" },
+  "history.champion": { uk: "Чемпіон", en: "Champion" },
+  "history.withTeam": { uk: "За кермом", en: "Driving for" },
+  "history.searchSeason": { uk: "Рік, пілот або команда", en: "Year, driver or team" },
+  "history.nothing": { uk: "За цим запитом нічого немає.", en: "Nothing matches this query." },
+  "history.cupNote": {
+    uk: "Кубок конструкторів розігрується з 1958 року — для ранніх сезонів колонка порожня.",
+    en: "The Constructors' Championship began in 1958, so the column is empty for earlier seasons.",
+  },
+  "history.byDriver": { uk: "Найбільше титулів: пілоти", en: "Most titles: drivers" },
+  "history.byTeam": { uk: "Найбільше Кубків: команди", en: "Most Constructors' titles" },
+
+  "wiki.kicker": { uk: "{count} термінів простими словами", en: "{count} terms in plain words" },
+  "wiki.title": { uk: "Словник Формули 1", en: "Formula 1 glossary" },
+  "wiki.lead": {
+    uk: "Що таке андеркат, навіщо парк-ферме і чому кажуть «box, box». Клікни по терміну — розгорнеться пояснення.",
+    en: "What an undercut is, why parc ferme exists and why they say 'box, box'. Click a term to expand the explanation.",
+  },
+  "wiki.search": { uk: "Пошук терміна", en: "Search a term" },
+  "wiki.found": { uk: "знайдено: {count}", en: "found: {count}" },
+  "wiki.empty": { uk: "Нічого не знайшлось. Спробуй інше слово.", en: "Nothing found. Try another word." },
+
   "common.close": { uk: "Закрити", en: "Close" },
   "common.loading": { uk: "Завантажуємо...", en: "Loading..." },
   "common.points": { uk: "очок", en: "points" },

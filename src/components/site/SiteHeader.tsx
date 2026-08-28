@@ -18,6 +18,8 @@ const NAV: { path: string; key: DictKey }[] = [
   { path: "/standings", key: "nav.standings" },
   { path: "/calendar", key: "nav.calendar" },
   { path: "/teams", key: "nav.teams" },
+  { path: "/history", key: "nav.history" },
+  { path: "/wiki", key: "nav.wiki" },
   { path: "/community", key: "nav.community" },
 ];
 
