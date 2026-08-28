@@ -48,6 +48,52 @@ const AuthContext = createContext<AuthState>({
   refreshProfile: async () => undefined,
 });
 
+type SupabaseClient = NonNullable<ReturnType<typeof getBrowserSupabase>>;
+
+const PROFILE_COLUMNS =
+  "id, username, display_name, avatar_url, favorite_team, bio, role";
+
+function usernameFrom(user: User): string {
+  const raw =
+    (user.user_metadata?.username as string | undefined) ??
+    user.email?.split("@")[0] ??
+    "racer";
+  const cleaned = raw.toLowerCase().replace(/[^a-z0-9_]/g, "");
+  return cleaned.length > 0 ? cleaned : "racer";
+}
+
+async function ensureProfile(
+  supabase: SupabaseClient,
+  user: User,
+): Promise<Profile | null> {
+  const base = usernameFrom(user);
+  const displayName =
+    (user.user_metadata?.display_name as string | undefined) ?? base;
+  const favoriteTeam =
+    (user.user_metadata?.favorite_team as string | undefined) ?? null;
+
+  for (const username of [base, `${base}${user.id.replace(/-/g, "").slice(0, 6)}`]) {
+    const { data, error } = await supabase
+      .from(TABLES.profiles)
+      .insert({
+        id: user.id,
+        username,
+        display_name: displayName,
+        favorite_team: favoriteTeam,
+      })
+      .select(PROFILE_COLUMNS)
+      .maybeSingle();
+    if (data) return data as Profile;
+    if (error?.code !== "23505") return null;
+  }
+  const { data } = await supabase
+    .from(TABLES.profiles)
+    .select(PROFILE_COLUMNS)
+    .eq("id", user.id)
+    .maybeSingle();
+  return (data as Profile | null) ?? null;
+}
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const supabase = useMemo(() => getBrowserSupabase(), []);
   const [ready, setReady] = useState(!supabase);
@@ -65,7 +111,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         .select("id, username, display_name, avatar_url, favorite_team, bio, role")
         .eq("id", nextUser.id)
         .maybeSingle();
-      setProfile((data as Profile | null) ?? null);
+      if (data) {
+        setProfile(data as Profile);
+        return;
+      }
+      const healed = await ensureProfile(supabase, nextUser);
+      setProfile(healed);
     },
     [supabase],
   );
