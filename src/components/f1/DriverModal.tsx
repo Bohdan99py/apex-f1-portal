@@ -1,6 +1,7 @@
 "use client";
 
-import { Sparkles } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
+import Link from "next/link";
 import { PhotoSlot } from "@/components/f1/PhotoSlot";
 import { Modal } from "@/components/ui/Modal";
 import { useLang } from "@/contexts/lang-context";
@@ -8,6 +9,7 @@ import { DRIVERS, driverImage, teamById } from "@/lib/f1/data";
 import { driverInfo } from "@/lib/f1/driver-info";
 import { DRIVER_PHOTOS } from "@/lib/f1/media";
 import { type Driver, loc } from "@/lib/f1/types";
+import { localePath } from "@/lib/i18n-site/path";
 
 export function DriverModal({
   driver,
@@ -118,6 +120,14 @@ export function DriverModal({
                 </div>
               </>
             ) : null}
+
+            <Link
+              href={localePath(lang, `/drivers/${driver.id}`)}
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm font-semibold text-white/75 transition-colors hover:border-[var(--f1-red)] hover:text-white"
+            >
+              {t("driver.fullProfile")}
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
 
             {mate ? (
               <p className="rounded-xl border border-white/10 bg-white/[0.03] p-4 text-sm text-white/50">

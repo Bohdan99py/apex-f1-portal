@@ -26,6 +26,28 @@ export const DICT = {
   "nav.logout": { uk: "Вийти", en: "Sign out" },
   "nav.menu": { uk: "Меню", en: "Menu" },
 
+  "nav.drivers": { uk: "Пілоти", en: "Drivers" },
+
+  "drivers.kicker": { uk: "{count} пілотів · {done} етапів позаду", en: "{count} drivers · {done} rounds done" },
+  "drivers.title": { uk: "Пілоти", en: "Drivers" },
+  "drivers.lead": {
+    uk: "Уся решітка сезону. Клікни по картці — відкриється профіль з результатами по кожному етапу і графіком боротьби в чемпіонаті.",
+    en: "The full grid. Click a card for a profile with round-by-round results and a championship progress chart.",
+  },
+  "drivers.backToList": { uk: "Усі пілоти", en: "All drivers" },
+  "driver.wins": { uk: "Перемоги", en: "Wins" },
+  "driver.podiums": { uk: "Подіуми", en: "Podiums" },
+  "driver.fastestLaps": { uk: "Швидкі кола", en: "Fastest laps" },
+  "driver.retirements": { uk: "Сходи", en: "Retirements" },
+  "driver.bestFinish": { uk: "Найкращий фініш", en: "Best finish" },
+  "driver.season": { uk: "Результати по етапах", en: "Round by round" },
+  "driver.seasonHint": {
+    uk: "Цифра — місце у гонці, прочерк — схід. Клік веде на сторінку етапу.",
+    en: "The number is the race finish, a dash means a retirement. Click through to the race page.",
+  },
+  "driver.track": { uk: "Позиція в чемпіонаті", en: "Championship position" },
+  "driver.fullProfile": { uk: "Повний профіль", en: "Full profile" },
+
   "common.close": { uk: "Закрити", en: "Close" },
   "common.loading": { uk: "Завантажуємо...", en: "Loading..." },
   "common.points": { uk: "очок", en: "points" },

@@ -14,6 +14,7 @@ import { cn } from "@/lib/utils";
 const NAV: { path: string; key: DictKey }[] = [
   { path: "/", key: "nav.home" },
   { path: "/news", key: "nav.news" },
+  { path: "/drivers", key: "nav.drivers" },
   { path: "/standings", key: "nav.standings" },
   { path: "/calendar", key: "nav.calendar" },
   { path: "/teams", key: "nav.teams" },
