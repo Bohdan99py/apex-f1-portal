@@ -19,6 +19,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { LangSwitcher } from "@/components/site/LangSwitcher";
+import { NotificationBell } from "@/components/site/NotificationBell";
 import { displayNameOf, useAuth } from "@/contexts/auth-context";
 import { useLang } from "@/contexts/lang-context";
 import type { DictKey } from "@/lib/i18n-site/dict";
@@ -129,6 +130,8 @@ export function SiteHeader() {
           </Link>
 
           <div className="flex items-center gap-2">
+            {ready && user ? <NotificationBell /> : null}
+
             {ready && user ? (
               <Link
                 href={href("/profile")}

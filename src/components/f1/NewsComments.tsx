@@ -1,6 +1,13 @@
 "use client";
 
-import { Heart, Loader2, MessageSquare, Send, ShieldCheck, Trash2 } from "lucide-react";
+import {
+  Heart,
+  Loader2,
+  MessageSquare,
+  Send,
+  ShieldCheck,
+  Trash2,
+} from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { displayNameOf, useAuth } from "@/contexts/auth-context";
@@ -102,7 +109,9 @@ export function NewsComments({ item }: { item: NewsItem }) {
           authorTeam: teamLabel(author.favorite_team),
           authorRole: (author.role as UserRole) ?? "user",
           likes: own.length,
-          likedByMe: user ? own.some((like) => like.user_id === user.id) : false,
+          likedByMe: user
+            ? own.some((like) => like.user_id === user.id)
+            : false,
         };
       }),
     );
@@ -139,31 +148,68 @@ export function NewsComments({ item }: { item: NewsItem }) {
     await load();
   };
 
+  /**
+   * Лічильник лайків завжди перечитується з бази.
+   * Раніше стан лишався оптимістичним: якщо RLS відхиляла запис, серце
+   * світилось, а після перезавантаження показувало нуль — і помилки ніхто не бачив.
+   */
+  const syncLikes = useCallback(
+    async (commentId: string) => {
+      if (!supabase) return;
+      const { data } = await supabase
+        .from(TABLES.commentLikes)
+        .select("user_id")
+        .eq("comment_id", commentId);
+      const rows = (data ?? []) as { user_id: string }[];
+      setComments((prev) =>
+        prev.map((row) =>
+          row.id === commentId
+            ? {
+                ...row,
+                likes: rows.length,
+                likedByMe: user
+                  ? rows.some((like) => like.user_id === user.id)
+                  : false,
+              }
+            : row,
+        ),
+      );
+    },
+    [supabase, user],
+  );
+
   const toggleLike = async (comment: CommentView) => {
     if (!supabase || !user || !canWrite) return;
+    const wasLiked = comment.likedByMe;
+
     setComments((prev) =>
       prev.map((row) =>
         row.id === comment.id
           ? {
               ...row,
-              likedByMe: !row.likedByMe,
-              likes: row.likes + (row.likedByMe ? -1 : 1),
+              likedByMe: !wasLiked,
+              likes: Math.max(row.likes + (wasLiked ? -1 : 1), 0),
             }
           : row,
       ),
     );
 
-    if (comment.likedByMe) {
-      await supabase
-        .from(TABLES.commentLikes)
-        .delete()
-        .eq("comment_id", comment.id)
-        .eq("user_id", user.id);
+    const { error: likeError } = wasLiked
+      ? await supabase
+          .from(TABLES.commentLikes)
+          .delete()
+          .eq("comment_id", comment.id)
+          .eq("user_id", user.id)
+      : await supabase
+          .from(TABLES.commentLikes)
+          .insert({ comment_id: comment.id, user_id: user.id });
+
+    if (likeError) {
+      setError(`${t("comments.likeError")} (${likeError.message})`);
     } else {
-      await supabase
-        .from(TABLES.commentLikes)
-        .insert({ comment_id: comment.id, user_id: user.id });
+      setError(null);
     }
+    await syncLikes(comment.id);
   };
 
   const remove = async (id: string) => {
@@ -203,7 +249,9 @@ export function NewsComments({ item }: { item: NewsItem }) {
                 className="w-full resize-none rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none transition-colors focus:border-[var(--f1-red)]/60"
               />
               <div className="mt-2 flex items-center justify-between">
-                <span className="text-xs text-white/30">{text.length} / 2000</span>
+                <span className="text-xs text-white/30">
+                  {text.length} / 2000
+                </span>
                 <button
                   type="submit"
                   disabled={sending || !text.trim()}
@@ -282,11 +330,17 @@ export function NewsComments({ item }: { item: NewsItem }) {
                   <button
                     type="button"
                     onClick={() => remove(comment.id)}
-                    aria-label={own ? t("common.delete") : t("comments.deletedByAdmin")}
-                    title={own ? t("common.delete") : t("comments.deletedByAdmin")}
+                    aria-label={
+                      own ? t("common.delete") : t("comments.deletedByAdmin")
+                    }
+                    title={
+                      own ? t("common.delete") : t("comments.deletedByAdmin")
+                    }
                     className={cn(
                       "rounded-lg p-1.5 transition-colors hover:bg-white/5",
-                      own ? "text-white/30 hover:text-red-400" : "text-amber-300/70 hover:text-amber-300",
+                      own
+                        ? "text-white/30 hover:text-red-400"
+                        : "text-amber-300/70 hover:text-amber-300",
                     )}
                   >
                     <Trash2 className="h-4 w-4" />
@@ -311,7 +365,10 @@ export function NewsComments({ item }: { item: NewsItem }) {
                 )}
               >
                 <Heart
-                  className={cn("h-3.5 w-3.5", comment.likedByMe && "fill-current")}
+                  className={cn(
+                    "h-3.5 w-3.5",
+                    comment.likedByMe && "fill-current",
+                  )}
                 />
                 {comment.likes}
               </button>

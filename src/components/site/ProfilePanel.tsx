@@ -3,6 +3,7 @@
 import { Loader2, LogOut, Save, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { AchievementsBoard } from "@/components/f1/AchievementsBoard";
 import { CustomSelect, type SelectOption } from "@/components/ui/CustomSelect";
 import { displayNameOf, useAuth } from "@/contexts/auth-context";
 import { useLang } from "@/contexts/lang-context";
@@ -201,12 +202,12 @@ export function ProfilePanel() {
             {t("nav.logout")}
           </button>
           {saved ? (
-            <span className="text-sm text-emerald-400">{t("common.saved")}</span>
+            <span className="text-sm text-emerald-400">
+              {t("common.saved")}
+            </span>
           ) : null}
         </div>
-        {error ? (
-          <p className="mt-3 text-sm text-red-400/90">{error}</p>
-        ) : null}
+        {error ? <p className="mt-3 text-sm text-red-400/90">{error}</p> : null}
       </form>
 
       <section>
@@ -240,6 +241,15 @@ export function ProfilePanel() {
             ))}
           </ul>
         )}
+
+        <div className="mt-8">
+          <h2 className="text-sm font-bold uppercase tracking-[0.18em] text-white/70">
+            {t("ach.title")}
+          </h2>
+          <div className="mt-4">
+            <AchievementsBoard compact />
+          </div>
+        </div>
       </section>
     </div>
   );

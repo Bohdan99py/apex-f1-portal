@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Geist as FontSans } from "next/font/google";
 import type { ReactNode } from "react";
-import '@/app/globals.css';
+import "@/app/globals.css";
 import { DesktopBackButton } from "@/components/desktop/DesktopBackButton";
 import { AuthProvider } from "@/contexts/auth-context";
+import { NotificationsProvider } from "@/contexts/notifications-context";
 import { cn } from "@/lib/utils";
 
 const fontSans = FontSans({
@@ -63,8 +64,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         )}
       >
         <AuthProvider>
-          <DesktopBackButton />
-          {children}
+          <NotificationsProvider>
+            <DesktopBackButton />
+            {children}
+          </NotificationsProvider>
         </AuthProvider>
       </body>
     </html>

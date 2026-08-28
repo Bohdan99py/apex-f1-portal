@@ -35,7 +35,15 @@ function nameOf(row: RawMessage): string {
   return profile?.display_name || profile?.username || "Fan";
 }
 
-export function ChatRoom({ room = "paddock" }: { room?: string }) {
+export function ChatRoom({
+  room = "paddock",
+  title,
+  subtitle,
+}: {
+  room?: string;
+  title?: string;
+  subtitle?: string | null;
+}) {
   const supabase = getBrowserSupabase();
   const { lang, t } = useLang();
   const { user, profile, configured, canWrite, isAdmin } = useAuth();
@@ -138,16 +146,21 @@ export function ChatRoom({ room = "paddock" }: { room?: string }) {
   return (
     <div className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02]">
       <div className="flex items-center justify-between gap-3 border-b border-white/10 px-5 py-4">
-        <div className="flex items-center gap-2.5">
-          <span className="relative flex h-2.5 w-2.5">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <span className="relative flex h-2.5 w-2.5 shrink-0">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--f1-red)] opacity-70" />
             <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[var(--f1-red)]" />
           </span>
-          <h2 className="text-sm font-bold uppercase tracking-[0.18em]">
-            {t("chat.title")}
-          </h2>
+          <div className="min-w-0">
+            <h2 className="truncate text-sm font-bold uppercase tracking-[0.14em]">
+              {title ?? t("chat.title")}
+            </h2>
+            {subtitle ? (
+              <p className="truncate text-[11px] text-white/35">{subtitle}</p>
+            ) : null}
+          </div>
         </div>
-        <span className="inline-flex items-center gap-1.5 text-xs text-white/35">
+        <span className="inline-flex shrink-0 items-center gap-1.5 text-xs text-white/35">
           <Radio className="h-3.5 w-3.5" />
           {messages.length} {t("chat.messages")}
         </span>
@@ -170,7 +183,10 @@ export function ChatRoom({ room = "paddock" }: { room?: string }) {
             <div
               key={message.id}
               style={{ animationDelay: `${Math.min(index, 10) * 30}ms` }}
-              className={cn("animate-rise-in group flex gap-3", own && "flex-row-reverse")}
+              className={cn(
+                "animate-rise-in group flex gap-3",
+                own && "flex-row-reverse",
+              )}
             >
               <span
                 className={cn(

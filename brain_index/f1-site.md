@@ -290,18 +290,50 @@ Chrome CSS плавніше): `car-drive-in`, `wheel-spin`, `tyre-smoke`, `speed
 
 ## Спільнота (`/community`)
 
-`CommunityBoard` — три вкладки:
-- **Чат падока** — `ChatRoom` (Realtime, `apxf1_chat_messages`).
+`CommunityBoard` — двоколонковий розділ: ліворуч навігація, згрупована за
+`community.groupTalk / groupPlay / groupPeople`, праворуч вміст. На телефоні
+колонка перетворюється на рядок чипів. П'ять розділів:
+- **Чат падока** — `ChatSection`: ліворуч список тем, праворуч `ChatRoom`
+  (Realtime, `apxf1_chat_messages`). Тема = рядок `apxf1_chat_topics`
+  (`sql-supabase/12-chat-topics.sql`), а `chat_messages.room` = `topics.slug`.
+  Базові теми приїжджають seed-ом (paddock, favourite-driver, predictions,
+  tech-2026, classics) і мають `pinned = true` — їх не видалити. Свою тему
+  створює будь-хто з правом запису; slug транслітерується з назви на клієнті,
+  при збігу додається суфікс. Якщо SQL ще не виконано, запит падає — тоді
+  показуються `FALLBACK_TOPICS` із того ж файлу і чат працює як раніше.
 - **Прогноз на етап** — `PollBoard` із трьох `PollCard`: переможець наступного Гран-прі
   (`winner-r{round}`), чемпіон сезону (`champion-2026`), найкраща траса (`circuit-2026`).
   Усе в одній таблиці `apxf1_poll_votes` (`sql-supabase/08-poll-votes.sql`),
   `unique (poll_key, user_id)` — голос один, але змінюваний (`upsert` з
   `onConflict: "poll_key,user_id"`). Нове опитування = ще один `PollCard` із новим
   `pollKey`, SQL міняти не треба.
-- **Вікторина** — `F1Quiz`: вісім питань, зібраних із `TEAMS` / `DRIVERS` /
-  `RACE_RESULTS`, тому цифри в питаннях не розходяться з даними сайту. Без бази.
+- **Вікторина** — `F1Quiz`: вісімнадцять питань трьох рівнів (easy / medium / hard),
+  по чотири варіанти. Цифри беруться з `TEAMS` / `DRIVERS` / `driverStats()`, тому
+  не розходяться з даними сайту. Без бази.
+- **Досягнення** — `AchievementsBoard` + `src/lib/f1/achievements.ts`. Окремої
+  таблиці нагород НЕМАЄ: `useFanStats()` (`src/lib/f1/fan-stats.ts`) рахує
+  активність прямими `count`-запитами (`head: true`, з бази приходить лише
+  число) по коментарях, чаті, лайках, голосуваннях і темах, а прогрес та рівень
+  рахуються з цих чисел на клієнті. Накрутити нічого не можна, міграція не потрібна.
 - **Пульс спільноти** — `CommunityPulse`: скільки уболівальників, розподіл за
   улюбленими командами і хто нещодавно приєднався. Читає лише `apxf1_profiles`.
+  Рядок команди — посилання на її фірмовий магазин із `src/lib/f1/team-links.ts`.
+
+## Сповіщення
+
+`apxf1_notifications` (`sql-supabase/13-notifications.sql`) + `NotificationsProvider`
+(в кореневому layout, всередині `AuthProvider`) + `NotificationBell` у шапці.
+
+Рядки створюють ТРИГЕРИ, а не клієнт: інакше довелось би дозволити будь-кому
+писати іншим у стрічку. Чотири тригери — лайк коментаря, новий коментар під
+новиною (усім, хто там уже писав), повідомлення в чужій темі (автору теми),
+нова тема (усім іншим). Усі `security definer` з `exception when others then
+return new` — сповіщення ніколи не має ламати основну дію.
+
+У базі лежить лише `kind` + `subject` + `link`; речення збирає фронтенд зі
+словника (`notif.*`), тому стрічка однакова обома мовами. Дзвіночок слухає
+Realtime по `user_id=eq.<свій>`. Якщо таблиці ще немає — select падає,
+`available` стає false і дзвіночок просто не показується.
 
 ## Граблі
 
@@ -313,6 +345,11 @@ Chrome CSS плавніше): `car-drive-in`, `wheel-spin`, `tyre-smoke`, `speed
   `apxf1_profiles`, вкладений select падає з «more than one relationship was found».
   Лікується підказкою в запиті: `apxf1_profiles!user_id(...)`, а зайвий ключ прибирає
   `sql-supabase/09-fix-comments-and-teams.sql`.
+- **Лайк коментаря показував 0.** Стан був суто оптимістичним, а помилку запису
+  ніхто не перевіряв: якщо RLS відхиляла insert (або спрацьовував PK
+  `comment_id + user_id`), серце світилось, а після перезавантаження лічильник
+  ставав нулем. Тепер `toggleLike` читає `error` і після кожного натискання
+  перечитує лайки цього коментаря (`syncLikes`).
 - **Realtime не має `if not exists`.** Повторний запуск `04-chat-messages.sql` падав з
   42710, тому `alter publication` загорнутий у перевірку `pg_publication_tables`.
 
