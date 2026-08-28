@@ -31,4 +31,17 @@ create policy "apxf1_chat_delete_own_or_admin"
   to authenticated
   using (auth.uid() = user_id or public.apxf1_is_admin());
 
-alter publication supabase_realtime add table public.apxf1_chat_messages;
+-- Realtime. ALTER PUBLICATION не має "if not exists", тому повторний запуск файлу
+-- падав з ERROR 42710 "already member of publication" — звідси перевірка.
+do $$
+begin
+  if not exists (
+    select 1 from pg_publication_tables
+    where pubname = 'supabase_realtime'
+      and schemaname = 'public'
+      and tablename = 'apxf1_chat_messages'
+  ) then
+    alter publication supabase_realtime add table public.apxf1_chat_messages;
+  end if;
+end
+$$;
