@@ -1,17 +1,19 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { DriverModal } from "@/components/f1/DriverModal";
 import { PhotoSlot } from "@/components/f1/PhotoSlot";
 import { CustomSelect, type SelectOption } from "@/components/ui/CustomSelect";
 import { useLang } from "@/contexts/lang-context";
 import { DRIVERS, driverImage, TEAMS, teamById } from "@/lib/f1/data";
-import { loc } from "@/lib/f1/types";
+import { type Driver, loc } from "@/lib/f1/types";
 import { cn } from "@/lib/utils";
 
 export function StandingsBoard() {
   const { lang, t } = useLang();
   const [tab, setTab] = useState<"drivers" | "teams">("drivers");
   const [team, setTeam] = useState("all");
+  const [selected, setSelected] = useState<Driver | null>(null);
 
   const teamOptions: SelectOption[] = useMemo(
     () => [
@@ -68,7 +70,9 @@ export function StandingsBoard() {
       </div>
 
       {tab === "drivers" ? (
-        <ul className="mt-6 space-y-2.5">
+        <>
+        <p className="mt-5 text-xs text-white/30">{t("driver.openHint")}</p>
+        <ul className="mt-3 space-y-2.5">
           {drivers.map((driver, index) => {
             const driverTeam = teamById(driver.teamId);
             return (
@@ -89,7 +93,11 @@ export function StandingsBoard() {
                   }}
                 />
 
-                <div className="relative flex items-center gap-4 p-3 pl-5 sm:gap-5 sm:p-4 sm:pl-6">
+                <button
+                  type="button"
+                  onClick={() => setSelected(driver)}
+                  className="relative flex w-full items-center gap-4 p-3 pl-5 text-left sm:gap-5 sm:p-4 sm:pl-6"
+                >
                   <span className="w-8 shrink-0 text-center font-mono text-xl font-black text-white/80 sm:text-2xl">
                     {driver.position}
                   </span>
@@ -124,11 +132,12 @@ export function StandingsBoard() {
                       {t("common.points")}
                     </p>
                   </div>
-                </div>
+                </button>
               </li>
             );
           })}
         </ul>
+        </>
       ) : (
         <ul className="mt-6 space-y-2.5">
           {TEAMS.map((item, index) => (
@@ -173,6 +182,8 @@ export function StandingsBoard() {
           ))}
         </ul>
       )}
+
+      <DriverModal driver={selected} onClose={() => setSelected(null)} />
     </div>
   );
 }

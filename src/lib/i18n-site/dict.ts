@@ -197,6 +197,21 @@ export const DICT = {
   "teams.roster": { uk: "Склад команди", en: "Line-up" },
   "teams.noRoster": { uk: "Склад команди на цей етап уточнюється.", en: "The line-up for this round is still to be confirmed." },
 
+  "driver.position": { uk: "Позиція", en: "Position" },
+  "driver.born": { uk: "Рік народження", en: "Born" },
+  "driver.debut": { uk: "Дебют у Ф1", en: "F1 debut" },
+  "driver.facts": { uk: "Цікаві факти", en: "Fun facts" },
+  "driver.teammate": { uk: "Напарник", en: "Team-mate" },
+  "driver.openHint": { uk: "Клікни по пілоту — відкриється досьє", en: "Click a driver for the full profile" },
+
+  "teams.founded": { uk: "Заснована", en: "Founded" },
+  "teams.firstEntry": { uk: "Перший сезон", en: "First season" },
+  "teams.driverTitles": { uk: "Титули пілотів", en: "Drivers' titles" },
+  "teams.constructorTitles": { uk: "Кубки конструкторів", en: "Constructors' titles" },
+  "teams.powerUnit": { uk: "Силовий агрегат", en: "Power unit" },
+  "teams.history": { uk: "Історія", en: "History" },
+  "teams.facts": { uk: "Цікаві факти", en: "Fun facts" },
+
   "community.kicker": { uk: "Падок відкрито", en: "The paddock is open" },
   "community.title": { uk: "Спільнота", en: "Community" },
   "community.lead": {

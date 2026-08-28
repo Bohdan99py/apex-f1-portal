@@ -1,20 +1,25 @@
 "use client";
 
+import { Sparkles } from "lucide-react";
 import { useState } from "react";
+import { DriverModal } from "@/components/f1/DriverModal";
 import { PhotoSlot } from "@/components/f1/PhotoSlot";
 import { Modal } from "@/components/ui/Modal";
 import { useLang } from "@/contexts/lang-context";
 import { DRIVERS, driverImage, TEAMS, teamImage } from "@/lib/f1/data";
 import { TEAM_PHOTOS } from "@/lib/f1/media";
-import { loc, type Team } from "@/lib/f1/types";
+import { teamInfo } from "@/lib/f1/team-info";
+import { type Driver, loc, type Team } from "@/lib/f1/types";
 
 export function TeamsGrid() {
   const { lang, t } = useLang();
   const [selected, setSelected] = useState<Team | null>(null);
+  const [driver, setDriver] = useState<Driver | null>(null);
   const roster = selected
     ? DRIVERS.filter((driver) => driver.teamId === selected.id)
     : [];
   const credit = selected ? TEAM_PHOTOS[selected.id] : undefined;
+  const info = selected ? teamInfo(selected.id) : undefined;
 
   return (
     <div>
@@ -113,6 +118,24 @@ export function TeamsGrid() {
                     value: loc(selected.teamPrincipal, lang),
                   },
                   { label: t("common.points"), value: String(selected.points) },
+                  ...(info
+                    ? [
+                        { label: t("teams.powerUnit"), value: info.powerUnit },
+                        { label: t("teams.founded"), value: String(info.founded) },
+                        {
+                          label: t("teams.firstEntry"),
+                          value: String(info.firstEntry),
+                        },
+                        {
+                          label: t("teams.driverTitles"),
+                          value: String(info.driverTitles),
+                        },
+                        {
+                          label: t("teams.constructorTitles"),
+                          value: String(info.constructorTitles),
+                        },
+                      ]
+                    : []),
                 ].map((row) => (
                   <div
                     key={row.label}
@@ -126,17 +149,55 @@ export function TeamsGrid() {
                 ))}
               </dl>
 
+              {info ? (
+                <>
+                  <div>
+                    <h3 className="text-[11px] font-semibold uppercase tracking-[0.24em] text-white/40">
+                      {t("teams.history")}
+                    </h3>
+                    <p className="mt-3 text-sm leading-relaxed text-white/70">
+                      {loc(info.history, lang)}
+                    </p>
+                  </div>
+                  <div>
+                    <h3 className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-white/40">
+                      <Sparkles className="h-3.5 w-3.5 text-[var(--f1-accent)]" />
+                      {t("teams.facts")}
+                    </h3>
+                    <ul className="mt-3 space-y-2">
+                      {info.facts.map((fact) => (
+                        <li
+                          key={loc(fact, "en")}
+                          className="flex gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-3.5 text-sm leading-relaxed text-white/60"
+                        >
+                          <span
+                            className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full"
+                            style={{ background: selected.color }}
+                          />
+                          {loc(fact, lang)}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </>
+              ) : null}
+
               {roster.length ? (
                 <div>
-                  <h3 className="text-[11px] font-semibold uppercase tracking-[0.24em] text-white/40">
+                  <h3 className="flex flex-wrap items-baseline gap-x-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-white/40">
                     {t("teams.roster")}
+                    <span className="text-[10px] normal-case tracking-normal text-white/25">
+                      {t("driver.openHint")}
+                    </span>
                   </h3>
                   <ul className="mt-3 space-y-2">
                     {roster.map((driver) => (
-                      <li
-                        key={driver.id}
-                        className="flex items-center gap-4 rounded-xl border border-white/10 bg-white/[0.03] p-3"
-                      >
+                      <li key={driver.id}>
+                        <button
+                          type="button"
+                          onClick={() => setDriver(driver)}
+                          className="flex w-full items-center gap-4 rounded-xl border border-white/10 bg-white/[0.03] p-3 text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-white/30"
+                        >
                         <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg">
                           <PhotoSlot
                             imageKey={`driver:${driver.id}`}
@@ -158,6 +219,7 @@ export function TeamsGrid() {
                         <span className="font-mono text-lg font-black">
                           {driver.points}
                         </span>
+                        </button>
                       </li>
                     ))}
                   </ul>
@@ -185,6 +247,8 @@ export function TeamsGrid() {
           </div>
         ) : null}
       </Modal>
+
+      <DriverModal driver={driver} onClose={() => setDriver(null)} />
     </div>
   );
 }

@@ -45,6 +45,23 @@ export type Race = {
   image: string;
 };
 
+export type TeamInfo = {
+  founded: number;
+  firstEntry: number;
+  driverTitles: number;
+  constructorTitles: number;
+  powerUnit: string;
+  history: Localized;
+  facts: Localized[];
+};
+
+export type DriverInfo = {
+  born: number;
+  debut: number;
+  history: Localized;
+  facts: Localized[];
+};
+
 export type ResultRow = {
   driverId: string;
   position: number;
