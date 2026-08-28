@@ -40,6 +40,7 @@ export function DriverModal({
               sizes="768px"
               color={team?.color ?? "var(--f1-red)"}
               badge={driver.shortName}
+              className="object-[50%_20%]"
             />
             <div
               className="absolute inset-0"

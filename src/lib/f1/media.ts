@@ -133,9 +133,9 @@ export const DRIVER_PHOTOS: Record<string, MediaAsset> = {
   },
   gasly: {
     url: "/f1/drivers/gasly.jpg",
-    author: "Jen Ross",
+    author: "nabtifal",
     license: "CC BY 2.0",
-    page: "https://commons.wikimedia.org/wiki/File:2024_British_Grand_Prix,_Gasly_(2)_(cropped).jpg",
+    page: "https://commons.wikimedia.org/wiki/File:2022_French_Grand_Prix_(52279066548)_(cropped)_(cropped).png",
   },
   alonso: {
     url: "/f1/drivers/alonso.jpg",

@@ -49,6 +49,7 @@ export function DriversGrid() {
             <Link
               key={driver.id}
               href={localePath(lang, `/drivers/${driver.id}`)}
+              prefetch={false}
               style={{ animationDelay: `${Math.min(index, 12) * 45}ms` }}
               className="animate-rise-in group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] transition-all duration-300 hover:-translate-y-1.5 hover:border-white/25"
             >
@@ -56,7 +57,7 @@ export function DriversGrid() {
                 className="absolute inset-x-0 top-0 z-10 h-1"
                 style={{ background: color }}
               />
-              <span className="relative block h-52 overflow-hidden">
+              <span className="relative block h-[19rem] overflow-hidden sm:h-60 lg:h-56">
                 <PhotoSlot
                   imageKey={`driver:${driver.id}`}
                   src={driverImage(driver.id)}
@@ -64,7 +65,7 @@ export function DriversGrid() {
                   sizes="(max-width: 640px) 100vw, 380px"
                   color={color}
                   badge={driver.shortName}
-                  className="transition-transform duration-700 group-hover:scale-105"
+                  className="object-[50%_18%] transition-transform duration-700 group-hover:scale-105"
                 />
                 <span
                   className="absolute inset-0"

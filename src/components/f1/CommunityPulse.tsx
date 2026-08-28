@@ -1,10 +1,11 @@
 "use client";
 
-import { Loader2, Users } from "lucide-react";
+import { Loader2, ShoppingBag, Users } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { useLang } from "@/contexts/lang-context";
 import { TEAMS, teamById } from "@/lib/f1/data";
 import { timeAgo } from "@/lib/f1/format";
+import { teamLinks } from "@/lib/f1/team-links";
 import { getBrowserSupabase } from "@/lib/supabase/client";
 import { TABLES } from "@/lib/supabase/tables";
 
@@ -83,6 +84,9 @@ export function CommunityPulse() {
           <Users className="h-4 w-4 text-[var(--f1-red)]" />
           {t("pulse.byTeam")}
         </h2>
+        <p className="mt-1.5 text-[11px] normal-case tracking-normal text-white/35">
+          {t("pulse.storeHint")}
+        </p>
 
         {loading ? (
           <p className="mt-4 flex items-center gap-2 text-sm text-white/40">
@@ -93,28 +97,37 @@ export function CommunityPulse() {
           <ul className="mt-4 space-y-2">
             {counted.map(({ team, count }) => {
               const share = max ? Math.round((count / max) * 100) : 0;
+              const links = teamLinks(team.id);
               return (
-                <li
-                  key={team.id}
-                  className="relative overflow-hidden rounded-xl border border-white/10 bg-white/[0.02] p-2.5"
-                >
-                  <span
-                    className="absolute inset-y-0 left-0 transition-all duration-700"
-                    style={{
-                      width: `${share}%`,
-                      background: `linear-gradient(90deg, ${team.color}26, transparent)`,
-                    }}
-                  />
-                  <span className="relative flex items-center gap-3">
+                <li key={team.id}>
+                  <a
+                    href={links?.store ?? "#"}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    title={`${team.name} — ${t("teams.store")}`}
+                    className="relative block overflow-hidden rounded-xl border border-white/10 bg-white/[0.02] p-2.5 transition-colors hover:border-white/30"
+                  >
                     <span
-                      className="h-3 w-3 shrink-0 rounded-full"
-                      style={{ background: team.color }}
+                      className="absolute inset-y-0 left-0 transition-all duration-700"
+                      style={{
+                        width: `${share}%`,
+                        background: `linear-gradient(90deg, ${team.color}26, transparent)`,
+                      }}
                     />
-                    <span className="min-w-0 flex-1 truncate text-sm font-semibold">
-                      {team.name}
+                    <span className="relative flex items-center gap-3">
+                      <span
+                        className="h-3 w-3 shrink-0 rounded-full"
+                        style={{ background: team.color }}
+                      />
+                      <span className="min-w-0 flex-1 truncate text-sm font-semibold">
+                        {team.name}
+                      </span>
+                      <ShoppingBag className="h-3.5 w-3.5 shrink-0 text-white/25" />
+                      <span className="font-mono text-sm font-bold">
+                        {count}
+                      </span>
                     </span>
-                    <span className="font-mono text-sm font-bold">{count}</span>
-                  </span>
+                  </a>
                 </li>
               );
             })}
@@ -132,7 +145,9 @@ export function CommunityPulse() {
         ) : (
           <ul className="mt-4 space-y-2">
             {rows.slice(0, 8).map((row) => {
-              const team = row.favorite_team ? teamById(row.favorite_team) : undefined;
+              const team = row.favorite_team
+                ? teamById(row.favorite_team)
+                : undefined;
               return (
                 <li
                   key={row.username}
@@ -145,7 +160,9 @@ export function CommunityPulse() {
                       color: team?.color ?? "var(--f1-accent)",
                     }}
                   >
-                    {(row.display_name || row.username).slice(0, 1).toUpperCase()}
+                    {(row.display_name || row.username)
+                      .slice(0, 1)
+                      .toUpperCase()}
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-semibold">

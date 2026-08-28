@@ -332,6 +332,8 @@ export const DICT = {
   "teams.powerUnit": { uk: "Силовий агрегат", en: "Power unit" },
   "teams.history": { uk: "Історія", en: "History" },
   "teams.facts": { uk: "Цікаві факти", en: "Fun facts" },
+  "teams.store": { uk: "Фірмовий магазин", en: "Official store" },
+  "teams.site": { uk: "Офіційний сайт", en: "Official site" },
 
   "community.kicker": { uk: "Падок відкрито", en: "The paddock is open" },
   "community.title": { uk: "Спільнота", en: "Community" },
@@ -364,11 +366,23 @@ export const DICT = {
   "quiz.progress": { uk: "Відповідей: {done} з {total}", en: "Answered: {done} of {total}" },
   "quiz.result": { uk: "Готово: {score} правильних із {total}", en: "Done: {score} correct out of {total}" },
   "quiz.restart": { uk: "Пройти ще раз", en: "Play again" },
+  "quiz.levelEasy": { uk: "Легко", en: "Easy" },
+  "quiz.levelMedium": { uk: "Складніше", en: "Tricky" },
+  "quiz.levelHard": { uk: "Для фанатів", en: "Hardcore" },
+  "quiz.hint": {
+    uk: "Питання йдуть від легких до найскладніших. Варіантів чотири, підказка з поясненням зʼявиться після відповіді.",
+    en: "Questions run from easy to hardcore. Four options each, and the explanation appears once you answer.",
+  },
+  "quiz.streak": { uk: "Поспіль правильних: {value}", en: "Best streak: {value}" },
 
   "pulse.members": { uk: "Уболівальників", en: "Fans" },
   "pulse.picked": { uk: "Обрали команду", en: "Picked a team" },
   "pulse.leader": { uk: "Найпопулярніша", en: "Most supported" },
   "pulse.byTeam": { uk: "За кого вболівають", en: "Who supports whom" },
+  "pulse.storeHint": {
+    uk: "Натисни на команду — відкриється її фірмовий магазин",
+    en: "Tap a team to open its official store",
+  },
   "pulse.newest": { uk: "Нещодавно приєднались", en: "Recently joined" },
   "pulse.noTeam": { uk: "команду не обрано", en: "no team picked" },
   "pulse.empty": { uk: "Поки що жодного профілю. Зареєструйся першим.", en: "No profiles yet. Be the first to sign up." },

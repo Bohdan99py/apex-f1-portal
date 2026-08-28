@@ -1,20 +1,21 @@
-"use client";
-
-import { useLang } from "@/contexts/lang-context";
 import { championshipTrack } from "@/lib/f1/standings";
+import { type Lang, t as translate } from "@/lib/i18n-site/dict";
 
 /**
  * Як рухалась позиція пілота в заліку після кожного етапу.
  * Інлайновий SVG: вісь Y перевернута, бо P1 має бути зверху.
+ * Серверний компонент — на клієнт не їде ні код, ні дані сезону.
  */
 export function ChampionshipTrack({
   driverId,
   color,
+  lang,
 }: {
   driverId: string;
   color: string;
+  lang: Lang;
 }) {
-  const { t } = useLang();
+  const t = (key: Parameters<typeof translate>[1]) => translate(lang, key);
   const track = championshipTrack(driverId);
   if (track.length < 2) return null;
 

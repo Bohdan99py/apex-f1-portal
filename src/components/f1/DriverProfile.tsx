@@ -1,20 +1,29 @@
-"use client";
-
 import { ArrowLeft, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { ChampionshipTrack } from "@/components/f1/ChampionshipTrack";
 import { PhotoSlot } from "@/components/f1/PhotoSlot";
-import { useLang } from "@/contexts/lang-context";
 import { CALENDAR, DRIVERS, driverImage, teamById } from "@/lib/f1/data";
 import { driverInfo } from "@/lib/f1/driver-info";
 import { DRIVER_PHOTOS } from "@/lib/f1/media";
 import { driverSeason, driverStats } from "@/lib/f1/standings";
 import { loc } from "@/lib/f1/types";
+import { type DictKey, type Lang, t as translate } from "@/lib/i18n-site/dict";
 import { localePath } from "@/lib/i18n-site/path";
 import { cn } from "@/lib/utils";
 
-export function DriverProfile({ driverId }: { driverId: string }) {
-  const { lang, t } = useLang();
+/**
+ * Серверний компонент: увесь важкий сезонний масив лишається на сервері,
+ * у браузер їде готовий HTML і лише клієнтський PhotoSlot для фото з Лабораторії.
+ */
+export function DriverProfile({
+  driverId,
+  lang,
+}: {
+  driverId: string;
+  lang: Lang;
+}) {
+  const t = (key: DictKey, vars?: Record<string, string | number>) =>
+    translate(lang, key, vars);
   const driver = DRIVERS.find((item) => item.id === driverId);
   if (!driver) return null;
 
@@ -39,14 +48,15 @@ export function DriverProfile({ driverId }: { driverId: string }) {
       </Link>
 
       <header className="mt-5 grid gap-6 sm:grid-cols-[minmax(0,240px)_1fr] sm:items-end">
-        <div className="relative aspect-[3/4] w-full overflow-hidden rounded-3xl border border-white/10">
+        <div className="relative mx-auto aspect-[3/4] w-full max-w-[16rem] overflow-hidden rounded-3xl border border-white/10 sm:mx-0 sm:max-w-none">
           <PhotoSlot
             imageKey={`driver:${driver.id}`}
             src={driverImage(driver.id)}
             alt={loc(driver.name, lang)}
-            sizes="240px"
+            sizes="(max-width: 640px) 256px, 240px"
             color={color}
             badge={driver.shortName}
+            className="object-[50%_18%]"
           />
           <span
             className="absolute bottom-3 right-4 font-mono text-5xl font-black opacity-70"
@@ -102,14 +112,16 @@ export function DriverProfile({ driverId }: { driverId: string }) {
               <dt className="text-[10px] uppercase tracking-[0.16em] text-white/35">
                 {row.label}
               </dt>
-              <dd className="mt-1.5 font-mono text-2xl font-black">{row.value}</dd>
+              <dd className="mt-1.5 font-mono text-2xl font-black">
+                {row.value}
+              </dd>
             </div>
           ))}
         </dl>
       </section>
 
       <section className="mt-6 grid gap-4 lg:grid-cols-2 lg:items-start">
-        <ChampionshipTrack driverId={driver.id} color={color} />
+        <ChampionshipTrack driverId={driver.id} color={color} lang={lang} />
 
         <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-5">
           <h3 className="text-[11px] font-semibold uppercase tracking-[0.24em] text-white/40">
@@ -124,6 +136,7 @@ export function DriverProfile({ driverId }: { driverId: string }) {
                 <li key={entry.round}>
                   <Link
                     href={localePath(lang, `/races/${entry.round}`)}
+                    prefetch={false}
                     title={race ? loc(race.gp, lang) : `R${entry.round}`}
                     className={cn(
                       "flex flex-col items-center gap-1 rounded-lg border py-2 transition-colors",
@@ -135,7 +148,10 @@ export function DriverProfile({ driverId }: { driverId: string }) {
                     )}
                     style={
                       podium && !dnf
-                        ? { background: `${color}1f`, borderColor: `${color}66` }
+                        ? {
+                            background: `${color}1f`,
+                            borderColor: `${color}66`,
+                          }
                         : undefined
                     }
                   >
@@ -150,7 +166,9 @@ export function DriverProfile({ driverId }: { driverId: string }) {
               );
             })}
           </ul>
-          <p className="mt-3 text-[11px] text-white/30">{t("driver.seasonHint")}</p>
+          <p className="mt-3 text-[11px] text-white/30">
+            {t("driver.seasonHint")}
+          </p>
         </div>
       </section>
 
@@ -168,6 +186,7 @@ export function DriverProfile({ driverId }: { driverId: string }) {
                 {t("driver.teammate")}:{" "}
                 <Link
                   href={localePath(lang, `/drivers/${mate.id}`)}
+                  prefetch={false}
                   className="font-semibold text-white/85 hover:underline"
                 >
                   {mate.flag} {loc(mate.name, lang)}

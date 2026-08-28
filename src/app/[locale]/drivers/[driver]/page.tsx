@@ -33,8 +33,8 @@ export default async function DriverPage({
 }: {
   params: Promise<{ locale: string; driver: string }>;
 }) {
-  const { driver } = await params;
+  const { locale, driver } = await params;
   if (!DRIVERS.some((item) => item.id === driver)) notFound();
 
-  return <DriverProfile driverId={driver} />;
+  return <DriverProfile driverId={driver} lang={normalizeLang(locale)} />;
 }

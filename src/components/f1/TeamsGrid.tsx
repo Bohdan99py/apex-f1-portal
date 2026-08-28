@@ -1,6 +1,6 @@
 "use client";
 
-import { Sparkles } from "lucide-react";
+import { ExternalLink, ShoppingBag, Sparkles } from "lucide-react";
 import { useState } from "react";
 import { DriverModal } from "@/components/f1/DriverModal";
 import { PhotoSlot } from "@/components/f1/PhotoSlot";
@@ -9,6 +9,7 @@ import { useLang } from "@/contexts/lang-context";
 import { DRIVERS, driverImage, TEAMS, teamImage } from "@/lib/f1/data";
 import { TEAM_PHOTOS } from "@/lib/f1/media";
 import { teamInfo } from "@/lib/f1/team-info";
+import { teamLinks } from "@/lib/f1/team-links";
 import { type Driver, loc, type Team } from "@/lib/f1/types";
 
 export function TeamsGrid() {
@@ -20,6 +21,7 @@ export function TeamsGrid() {
     : [];
   const credit = selected ? TEAM_PHOTOS[selected.id] : undefined;
   const info = selected ? teamInfo(selected.id) : undefined;
+  const links = selected ? teamLinks(selected.id) : undefined;
 
   return (
     <div>
@@ -36,7 +38,7 @@ export function TeamsGrid() {
               className="absolute inset-x-0 top-0 z-10 h-1"
               style={{ background: team.color }}
             />
-            <div className="relative h-44 overflow-hidden">
+            <div className="relative h-56 overflow-hidden sm:h-48 lg:h-44">
               <PhotoSlot
                 imageKey={`team:${team.id}`}
                 src={teamImage(team.id)}
@@ -103,13 +105,44 @@ export function TeamsGrid() {
                 </p>
                 <h2 className="mt-2 text-3xl font-black">
                   {selected.name}{" "}
-                  <span style={{ color: selected.color }}>{selected.carModel}</span>
+                  <span style={{ color: selected.color }}>
+                    {selected.carModel}
+                  </span>
                 </h2>
-                <p className="mt-1 text-sm text-white/55">{selected.fullName}</p>
+                <p className="mt-1 text-sm text-white/55">
+                  {selected.fullName}
+                </p>
               </div>
             </div>
 
             <div className="space-y-6 p-6 sm:p-8">
+              {links ? (
+                <div className="flex flex-wrap gap-2">
+                  <a
+                    href={links.store}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-white transition-transform duration-300 hover:-translate-y-0.5"
+                    style={{
+                      background: selected.color,
+                      color: selected.accent,
+                    }}
+                  >
+                    <ShoppingBag className="h-4 w-4" />
+                    {t("teams.store")}
+                  </a>
+                  <a
+                    href={links.site}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm font-semibold text-white/70 transition-colors hover:border-white/40 hover:text-white"
+                  >
+                    <ExternalLink className="h-4 w-4" />
+                    {t("teams.site")}
+                  </a>
+                </div>
+              ) : null}
+
               <dl className="grid gap-4 sm:grid-cols-3">
                 {[
                   { label: t("teams.base"), value: loc(selected.base, lang) },
@@ -121,7 +154,10 @@ export function TeamsGrid() {
                   ...(info
                     ? [
                         { label: t("teams.powerUnit"), value: info.powerUnit },
-                        { label: t("teams.founded"), value: String(info.founded) },
+                        {
+                          label: t("teams.founded"),
+                          value: String(info.founded),
+                        },
                         {
                           label: t("teams.firstEntry"),
                           value: String(info.firstEntry),
@@ -144,7 +180,9 @@ export function TeamsGrid() {
                     <dt className="text-[10px] uppercase tracking-[0.2em] text-white/35">
                       {row.label}
                     </dt>
-                    <dd className="mt-1.5 text-sm font-semibold">{row.value}</dd>
+                    <dd className="mt-1.5 text-sm font-semibold">
+                      {row.value}
+                    </dd>
                   </div>
                 ))}
               </dl>
@@ -198,27 +236,27 @@ export function TeamsGrid() {
                           onClick={() => setDriver(driver)}
                           className="flex w-full items-center gap-4 rounded-xl border border-white/10 bg-white/[0.03] p-3 text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-white/30"
                         >
-                        <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg">
-                          <PhotoSlot
-                            imageKey={`driver:${driver.id}`}
-                            src={driverImage(driver.id)}
-                            alt={loc(driver.name, lang)}
-                            sizes="56px"
-                            color={selected.color}
-                            badge={driver.shortName}
-                          />
-                        </span>
-                        <div className="min-w-0 flex-1">
-                          <p className="text-sm font-bold">
-                            {driver.flag} {loc(driver.name, lang)}
-                          </p>
-                          <p className="text-xs text-white/40">
-                            #{driver.number} · P{driver.position}
-                          </p>
-                        </div>
-                        <span className="font-mono text-lg font-black">
-                          {driver.points}
-                        </span>
+                          <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg">
+                            <PhotoSlot
+                              imageKey={`driver:${driver.id}`}
+                              src={driverImage(driver.id)}
+                              alt={loc(driver.name, lang)}
+                              sizes="56px"
+                              color={selected.color}
+                              badge={driver.shortName}
+                            />
+                          </span>
+                          <div className="min-w-0 flex-1">
+                            <p className="text-sm font-bold">
+                              {driver.flag} {loc(driver.name, lang)}
+                            </p>
+                            <p className="text-xs text-white/40">
+                              #{driver.number} · P{driver.position}
+                            </p>
+                          </div>
+                          <span className="font-mono text-lg font-black">
+                            {driver.points}
+                          </span>
                         </button>
                       </li>
                     ))}
