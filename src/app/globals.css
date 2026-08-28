@@ -12,6 +12,9 @@
   --f1-font: var(--font-sans), system-ui, sans-serif;
   --f1-font-scale: 1;
   --f1-anim: 1;
+  --f1-radius-scale: 1;
+  --f1-btn-radius: 999px;
+  --f1-img-saturation: 1;
 }
 
 @layer base {
@@ -369,20 +372,37 @@
   }
 }
 
+/* Параметри з Лабораторії, які керують утилітами Tailwind.
+   Поза @layer — тому перекривають утиліти без !important. */
+html .rounded-lg {
+  border-radius: calc(0.5rem * var(--f1-radius-scale));
+}
+html .rounded-xl {
+  border-radius: calc(0.75rem * var(--f1-radius-scale));
+}
+html .rounded-2xl {
+  border-radius: calc(1rem * var(--f1-radius-scale));
+}
+html .rounded-3xl {
+  border-radius: calc(1.5rem * var(--f1-radius-scale));
+}
+html button.rounded-full,
+html a.rounded-full {
+  border-radius: var(--f1-btn-radius);
+}
+html[data-btn-caps="on"] button.rounded-full,
+html[data-btn-caps="on"] a.rounded-full,
+html[data-btn-caps="on"] button[type="submit"] {
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  font-size: 0.92em;
+}
+html img {
+  filter: saturate(var(--f1-img-saturation));
+}
+
 /* Стриманий («дорослий») режим інтерфейсу — вмикається з Лабораторії.
    Правила поза @layer, щоб перекривати утиліти Tailwind без !important. */
-html[data-ui="mature"] .rounded-3xl {
-  border-radius: 10px;
-}
-html[data-ui="mature"] .rounded-2xl {
-  border-radius: 8px;
-}
-html[data-ui="mature"] .rounded-xl {
-  border-radius: 6px;
-}
-html[data-ui="mature"] .rounded-lg {
-  border-radius: 4px;
-}
 html[data-ui="mature"] .font-black {
   font-weight: 700;
 }

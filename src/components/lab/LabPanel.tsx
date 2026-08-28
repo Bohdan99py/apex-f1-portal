@@ -10,21 +10,34 @@ import {
   ToggleField,
 } from "@/components/lab/controls";
 import { useLang } from "@/contexts/lang-context";
-import { CALENDAR } from "@/lib/f1/data";
+import {
+  CALENDAR,
+  DRIVERS,
+  driverImage,
+  TEAMS,
+  teamById,
+  teamImage,
+} from "@/lib/f1/data";
 import { highlightUrl, raceHighlights } from "@/lib/f1/results";
 import { loc } from "@/lib/f1/types";
 import type { DictKey } from "@/lib/i18n-site/dict";
 import { useLab } from "@/lib/lab/client";
-import { LAB_PRESETS, type LabFont, type LabSkin } from "@/lib/lab/config";
+import {
+  LAB_PRESETS,
+  type LabButtonShape,
+  type LabFont,
+  type LabSkin,
+} from "@/lib/lab/config";
 import { cn } from "@/lib/utils";
 
-type TabId = "colors" | "ui" | "motion" | "videos" | "presets";
+type TabId = "colors" | "ui" | "motion" | "videos" | "photos" | "presets";
 
 const TABS: { id: TabId; key: DictKey }[] = [
   { id: "colors", key: "lab.tabColors" },
   { id: "ui", key: "lab.tabUi" },
   { id: "motion", key: "lab.tabMotion" },
   { id: "videos", key: "lab.tabVideos" },
+  { id: "photos", key: "lab.tabPhotos" },
   { id: "presets", key: "lab.tabPresets" },
 ];
 
@@ -41,6 +54,7 @@ export function LabPanel() {
   const { lang, t } = useLang();
   const [tab, setTab] = useState<TabId>("colors");
   const [videoFilter, setVideoFilter] = useState("");
+  const [photoFilter, setPhotoFilter] = useState("");
   const { config } = lab;
 
   const videoRows = useMemo(() => {
@@ -65,7 +79,30 @@ export function LabPanel() {
     });
   }, [videoFilter, lang]);
 
+  const photoRows = useMemo(() => {
+    const query = photoFilter.trim().toLowerCase();
+    const rows = [
+      ...TEAMS.map((team) => ({
+        key: `team:${team.id}`,
+        group: "teams" as const,
+        name: `${team.name} · ${team.carModel}`,
+        color: team.color,
+        fallback: teamImage(team.id),
+      })),
+      ...DRIVERS.map((driver) => ({
+        key: `driver:${driver.id}`,
+        group: "drivers" as const,
+        name: `${loc(driver.name, lang)} · #${driver.number}`,
+        color: teamById(driver.teamId)?.color ?? "var(--f1-red)",
+        fallback: driverImage(driver.id),
+      })),
+    ];
+    if (!query) return rows;
+    return rows.filter((row) => row.name.toLowerCase().includes(query));
+  }, [photoFilter, lang]);
+
   const overridden = Object.keys(config.videos).length;
+  const photosOverridden = Object.keys(config.images).length;
 
   if (!lab.open) return null;
 
@@ -90,14 +127,14 @@ export function LabPanel() {
         </button>
       </header>
 
-      <nav className="flex border-b border-white/12">
+      <nav className="flex overflow-x-auto border-b border-white/12">
         {TABS.map((item) => (
           <button
             key={item.id}
             type="button"
             onClick={() => setTab(item.id)}
             className={cn(
-              "flex-1 border-b-2 px-1 py-2.5 text-[0.7rem] font-medium transition-colors",
+              "flex-1 shrink-0 border-b-2 px-2 py-2.5 text-[0.7rem] font-medium transition-colors",
               tab === item.id
                 ? "border-[var(--f1-red)] text-white"
                 : "border-transparent text-white/45 hover:text-white/80",
@@ -185,6 +222,44 @@ export function LabPanel() {
             <p className="rounded border border-white/10 bg-white/[0.03] p-3 text-[0.74rem] leading-relaxed text-white/45">
               {t("lab.typeNote")}
             </p>
+            <SectionLabel>{t("lab.sectionShape")}</SectionLabel>
+            <RangeField
+              label={t("lab.radiusScale")}
+              value={config.theme.radiusScale}
+              min={0}
+              max={1.6}
+              step={0.05}
+              suffix="×"
+              onChange={(radiusScale) => lab.patchTheme({ radiusScale })}
+            />
+            <SelectField<LabButtonShape>
+              label={t("lab.buttonShape")}
+              value={config.theme.buttonShape}
+              onChange={(buttonShape) => lab.patchTheme({ buttonShape })}
+              options={[
+                { value: "pill", label: t("lab.btnPill") },
+                { value: "soft", label: t("lab.btnSoft") },
+                { value: "square", label: t("lab.btnSquare") },
+              ]}
+            />
+            <ToggleField
+              label={t("lab.buttonCaps")}
+              value={config.theme.buttonCaps}
+              onChange={(buttonCaps) => lab.patchTheme({ buttonCaps })}
+            />
+            <p className="rounded border border-white/10 bg-white/[0.03] p-3 text-[0.74rem] leading-relaxed text-white/45">
+              {t("lab.shapeNote")}
+            </p>
+            <SectionLabel>{t("lab.sectionMedia")}</SectionLabel>
+            <RangeField
+              label={t("lab.imageSaturation")}
+              value={config.theme.imageSaturation}
+              min={0}
+              max={1.6}
+              step={0.05}
+              suffix="×"
+              onChange={(imageSaturation) => lab.patchTheme({ imageSaturation })}
+            />
           </>
         ) : null}
 
@@ -270,6 +345,71 @@ export function LabPanel() {
             </div>
             <p className="rounded border border-white/10 bg-white/[0.03] p-3 text-[0.74rem] leading-relaxed text-white/45">
               {t("lab.videoNote")}
+            </p>
+          </>
+        ) : null}
+
+        {tab === "photos" ? (
+          <>
+            <SectionLabel>
+              {t("lab.photosCount", {
+                total: photoRows.length,
+                changed: photosOverridden,
+              })}
+            </SectionLabel>
+            <TextInput
+              value={photoFilter}
+              placeholder={t("lab.photoFilter")}
+              ariaLabel={t("lab.photoFilter")}
+              onChange={setPhotoFilter}
+            />
+            <div className="space-y-3">
+              {photoRows.map((row) => {
+                const override = config.images[row.key];
+                return (
+                  <div
+                    key={row.key}
+                    className="space-y-2 border-l-2 pl-3"
+                    style={{
+                      borderColor: override ? row.color : "rgba(255,255,255,0.12)",
+                    }}
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <p className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-white/35">
+                          {row.group === "teams"
+                            ? t("lab.sectionTeams")
+                            : t("lab.sectionDrivers")}
+                          {row.fallback ? null : ` · ${t("lab.photoNone")}`}
+                        </p>
+                        <p className="mt-0.5 truncate text-[0.78rem] font-medium text-white/85">
+                          {row.name}
+                        </p>
+                      </div>
+                      {override ? (
+                        <button
+                          type="button"
+                          onClick={() => lab.setImage(row.key, "")}
+                          aria-label={t("lab.photoReset")}
+                          title={t("lab.photoReset")}
+                          className="shrink-0 rounded border border-white/15 p-1.5 text-white/55 transition-colors hover:border-[var(--f1-red)] hover:text-white"
+                        >
+                          <Undo2 className="h-3.5 w-3.5" />
+                        </button>
+                      ) : null}
+                    </div>
+                    <TextInput
+                      value={override ?? ""}
+                      placeholder={row.fallback ?? "https://..."}
+                      ariaLabel={row.name}
+                      onChange={(url) => lab.setImage(row.key, url)}
+                    />
+                  </div>
+                );
+              })}
+            </div>
+            <p className="rounded border border-white/10 bg-white/[0.03] p-3 text-[0.74rem] leading-relaxed text-white/45">
+              {t("lab.photoNote")}
             </p>
           </>
         ) : null}

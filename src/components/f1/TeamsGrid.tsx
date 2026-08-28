@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
+import { PhotoSlot } from "@/components/f1/PhotoSlot";
 import { Modal } from "@/components/ui/Modal";
 import { useLang } from "@/contexts/lang-context";
 import { DRIVERS, driverImage, TEAMS, teamImage } from "@/lib/f1/data";
@@ -32,12 +32,14 @@ export function TeamsGrid() {
               style={{ background: team.color }}
             />
             <div className="relative h-44 overflow-hidden">
-              <Image
+              <PhotoSlot
+                imageKey={`team:${team.id}`}
                 src={teamImage(team.id)}
                 alt={`${team.name} ${team.carModel}`}
-                fill
                 sizes="(max-width: 640px) 100vw, 380px"
-                className="object-cover transition-transform duration-700 group-hover:scale-110"
+                color={team.color}
+                badge={team.carModel}
+                className="transition-transform duration-700 group-hover:scale-110"
               />
               <div
                 className="absolute inset-0 opacity-70 transition-opacity duration-500 group-hover:opacity-45"
@@ -76,13 +78,13 @@ export function TeamsGrid() {
         {selected ? (
           <div>
             <div className="relative h-60 w-full overflow-hidden sm:h-80">
-              <Image
+              <PhotoSlot
+                imageKey={`team:${selected.id}`}
                 src={teamImage(selected.id)}
                 alt={`${selected.name} ${selected.carModel}`}
-                fill
                 sizes="768px"
-                className="object-cover"
-                priority
+                color={selected.color}
+                badge={selected.carModel}
               />
               <div
                 className="absolute inset-0"
@@ -136,12 +138,13 @@ export function TeamsGrid() {
                         className="flex items-center gap-4 rounded-xl border border-white/10 bg-white/[0.03] p-3"
                       >
                         <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg">
-                          <Image
+                          <PhotoSlot
+                            imageKey={`driver:${driver.id}`}
                             src={driverImage(driver.id)}
                             alt={loc(driver.name, lang)}
-                            fill
                             sizes="56px"
-                            className="object-cover"
+                            color={selected.color}
+                            badge={driver.shortName}
                           />
                         </span>
                         <div className="min-w-0 flex-1">

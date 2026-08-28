@@ -71,7 +71,7 @@ export function NewsComments({ item }: { item: NewsItem }) {
       .limit(200);
 
     if (loadError) {
-      setError(t("comments.loadError"));
+      setError(`${t("comments.loadError")} (${loadError.message})`);
       setLoading(false);
       return;
     }
@@ -130,7 +130,7 @@ export function NewsComments({ item }: { item: NewsItem }) {
     setSending(false);
 
     if (insertError) {
-      setError(t("comments.sendError"));
+      setError(`${t("comments.sendError")} (${insertError.message})`);
       return;
     }
     setText("");

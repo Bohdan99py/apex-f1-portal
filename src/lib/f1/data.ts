@@ -491,12 +491,12 @@ export function driverById(id: string): Driver | undefined {
   return DRIVERS.find((driver) => driver.id === id);
 }
 
-export function teamImage(id: string): string {
-  return TEAM_PHOTOS[id]?.url ?? galleryImage(id);
+export function teamImage(id: string): string | null {
+  return TEAM_PHOTOS[id]?.url ?? null;
 }
 
-export function driverImage(id: string): string {
-  return DRIVER_PHOTOS[id]?.url ?? galleryImage(id);
+export function driverImage(id: string): string | null {
+  return DRIVER_PHOTOS[id]?.url ?? null;
 }
 
 export function nextRace(now = new Date()): Race | undefined {

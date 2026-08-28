@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { useMemo, useState } from "react";
+import { PhotoSlot } from "@/components/f1/PhotoSlot";
 import { CustomSelect, type SelectOption } from "@/components/ui/CustomSelect";
 import { useLang } from "@/contexts/lang-context";
 import { DRIVERS, driverImage, TEAMS, teamById } from "@/lib/f1/data";
@@ -95,12 +95,14 @@ export function StandingsBoard() {
                   </span>
 
                   <span className="relative hidden h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-white/10 sm:block">
-                    <Image
+                    <PhotoSlot
+                      imageKey={`driver:${driver.id}`}
                       src={driverImage(driver.id)}
                       alt={loc(driver.name, lang)}
-                      fill
                       sizes="64px"
-                      className="object-cover transition-transform duration-500 group-hover:scale-110"
+                      color={driverTeam?.color ?? "var(--f1-red)"}
+                      badge={driver.shortName}
+                      className="transition-transform duration-500 group-hover:scale-110"
                     />
                   </span>
 

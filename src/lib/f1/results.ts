@@ -1,3 +1,4 @@
+import { CALENDAR } from "./data";
 import type { Highlight, RaceResult } from "./types";
 
 const WIN = { uk: "Перемога", en: "Winner" };
@@ -185,385 +186,106 @@ export const RACE_RESULTS: Record<number, RaceResult> = {
   },
 };
 
-export const RACE_HIGHLIGHTS: Record<number, Highlight[]> = {
-  1: [
-    {
-      id: "r1-start",
-      kind: "season",
-      title: { uk: "Старт в Альберт-Парку: Mercedes проти McLaren", en: "Albert Park start: Mercedes vs McLaren" },
-      note: { uk: "Три широких у першому повороті й перша позиція, яку Антонеллі більше не віддав.", en: "Three wide into turn one and the lead Antonelli never gave back." },
-      query: "F1 2026 Australian Grand Prix race start",
-    },
-    {
-      id: "r1-classic",
-      kind: "classic",
-      title: { uk: "Класика Мельбурна: найкращі обгони траси", en: "Melbourne classics: the circuit's best overtakes" },
-      note: { uk: "Добірка моментів Альберт-Парку минулих сезонів.", en: "A cut of Albert Park moments from previous seasons." },
-      query: "F1 Albert Park best overtakes",
-    },
-  ],
-  2: [
-    {
-      id: "r2-sprint",
-      kind: "season",
-      title: { uk: "Спринт у Шанхаї: атака Гемілтона по зовнішній", en: "Shanghai sprint: Hamilton's move around the outside" },
-      note: { uk: "П'ять позицій за 19 кіл на зношеній гумі.", en: "Five places in 19 laps on worn rubber." },
-      query: "F1 2026 Chinese Grand Prix sprint highlights",
-    },
-    {
-      id: "r2-classic",
-      kind: "classic",
-      title: { uk: "Шанхай: найдовший поворот у календарі", en: "Shanghai: the longest corner on the calendar" },
-      note: { uk: "Чому перший сектор Шанхая ламає передню гуму.", en: "Why Shanghai's first sector destroys front tyres." },
-      query: "F1 Shanghai turn 1 explained",
-    },
-  ],
-  3: [
-    {
-      id: "r3-rain",
-      kind: "season",
-      title: { uk: "Судзука: перехід на слік на коло раніше", en: "Suzuka: the slick call one lap early" },
-      note: { uk: "Момент, який вирішив гонку і приніс Антонеллі другу перемогу.", en: "The call that decided the race and gave Antonelli win number two." },
-      query: "F1 2026 Japanese Grand Prix highlights",
-    },
-    {
-      id: "r3-classic",
-      kind: "classic",
-      title: { uk: "Секція «S» Судзуки очима пілота", en: "Suzuka's S curves from the cockpit" },
-      note: { uk: "Онборд-коло однією з найшвидших конфігурацій траси.", en: "An onboard lap of one of the fastest layouts in racing." },
-      query: "F1 Suzuka onboard lap",
-    },
-  ],
-  4: [
-    {
-      id: "r4-ferrari",
-      kind: "season",
-      title: { uk: "Маямі: дуель Гемілтона й Леклера без командних наказів", en: "Miami: Hamilton vs Leclerc with no team orders" },
-      note: { uk: "Останні п'ять кіл у межах DRS одне від одного.", en: "The last five laps within DRS of each other." },
-      query: "F1 2026 Miami Grand Prix highlights",
-    },
-    {
-      id: "r4-classic",
-      kind: "classic",
-      title: { uk: "Маямі: як будують трасу навколо стадіону", en: "Miami: building a circuit around a stadium" },
-      note: { uk: "Огляд конфігурації та зон обгону.", en: "A look at the layout and its overtaking zones." },
-      query: "Miami International Autodrome track guide",
-    },
-  ],
-  5: [
-    {
-      id: "r5-hadjar",
-      kind: "season",
-      title: { uk: "Монреаль: перший подіум Ісака Хаджара", en: "Montreal: Isack Hadjar's first podium" },
-      note: { uk: "Ризик із софтом після сейфті-кара на 44-му колі.", en: "The soft-tyre gamble after the lap-44 safety car." },
-      query: "F1 2026 Canadian Grand Prix highlights",
-    },
-    {
-      id: "r5-classic",
-      kind: "classic",
-      title: { uk: "«Стіна чемпіонів» у Монреалі", en: "Montreal's Wall of Champions" },
-      note: { uk: "Історія останнього повороту, який зібрав чемпіонів світу.", en: "The story of the final corner that has caught world champions." },
-      query: "Wall of Champions Montreal history",
-    },
-  ],
-  6: [
-    {
-      id: "r6-monaco",
-      kind: "season",
-      title: { uk: "Монако: 20 кіл тиску Норріса на Леклера", en: "Monaco: 20 laps of Norris on Leclerc's gearbox" },
-      note: { uk: "Менше секунди відриву і жодного шансу на обгін.", en: "Under a second apart, and nowhere to pass." },
-      query: "F1 2026 Monaco Grand Prix highlights",
-    },
-    {
-      id: "r6-classic",
-      kind: "classic",
-      title: { uk: "Онборд-коло Монте-Карло", en: "Monte Carlo onboard lap" },
-      note: { uk: "Найповільніша і найточніша траса сезону зсередини.", en: "The season's slowest and most precise track from inside." },
-      query: "F1 Monaco onboard lap",
-    },
-  ],
-  7: [
-    {
-      id: "r7-mclaren",
-      kind: "season",
-      title: { uk: "Барселона: перше повноцінне оновлення McLaren", en: "Barcelona: McLaren's first full upgrade" },
-      note: { uk: "Норріс лідирував від старту до фінішу.", en: "Norris led from lights to flag." },
-      query: "F1 2026 Spanish Grand Prix highlights",
-    },
-    {
-      id: "r7-classic",
-      kind: "classic",
-      title: { uk: "Каталунья: третій поворот як тест аеродинаміки", en: "Catalunya: turn three as an aero test" },
-      note: { uk: "Чому Барселону використовують для оцінки болідів.", en: "Why Barcelona is the benchmark for judging a car." },
-      query: "Circuit de Barcelona-Catalunya turn 3 aero",
-    },
-  ],
-  8: [
-    {
-      id: "r8-verstappen",
-      kind: "season",
-      title: { uk: "Ред Булл Ринг: єдина перемога Ферстаппена в сезоні", en: "Red Bull Ring: Verstappen's only win of the year" },
-      note: { uk: "Поул, найшвидше коло і лідерство від першого повороту.", en: "Pole, fastest lap and the lead from turn one." },
-      query: "F1 2026 Austrian Grand Prix highlights",
-    },
-    {
-      id: "r8-classic",
-      kind: "classic",
-      title: { uk: "Шпільберг: чотири повороти, три зони DRS", en: "Spielberg: four corners, three DRS zones" },
-      note: { uk: "Чому тут найкоротше коло календаря.", en: "Why this is the shortest lap on the calendar." },
-      query: "Red Bull Ring track guide F1",
-    },
-  ],
-  9: [
-    {
-      id: "r9-silverstone",
-      kind: "season",
-      title: { uk: "Сільверстоун: дощ на 30-му колі й чотири зміни лідера", en: "Silverstone: lap-30 rain and four lead changes" },
-      note: { uk: "Домашня перемога Норріса в найхаотичнішій гонці сезону.", en: "A home win for Norris in the season's most chaotic race." },
-      query: "F1 2026 British Grand Prix highlights",
-    },
-    {
-      id: "r9-classic",
-      kind: "classic",
-      title: { uk: "Копс і Мегготтс: як проходять швидкі зв'язки", en: "Copse and Maggotts: taking the fast complex" },
-      note: { uk: "Найшвидші повороти сезону з онборда.", en: "The season's fastest corners from onboard." },
-      query: "Silverstone Maggotts Becketts onboard",
-    },
-  ],
-  10: [
-    {
-      id: "r10-spa",
-      kind: "season",
-      title: { uk: "Спа: інтермедіат на коло раніше за всіх", en: "Spa: intermediates one lap before everyone" },
-      note: { uk: "Рішення Ferrari, яке принесло десять секунд переваги.", en: "The Ferrari call that was worth ten seconds." },
-      query: "F1 2026 Belgian Grand Prix highlights",
-    },
-    {
-      id: "r10-classic",
-      kind: "classic",
-      title: { uk: "О-Руж і Радійон: найвідоміша зв'язка Формули 1", en: "Eau Rouge and Raidillon: F1's most famous complex" },
-      note: { uk: "Історія підйому, який досі лякає пілотів.", en: "The story of the climb that still scares drivers." },
-      query: "Eau Rouge Raidillon history F1",
-    },
-  ],
-  11: [
-    {
-      id: "r11-pitstop",
-      kind: "season",
-      title: { uk: "Хунгарорінг: піт-стоп 2,1 с, який виграв гонку", en: "Hungaroring: the 2.1s stop that won the race" },
-      note: { uk: "Mercedes проти McLaren на єдиному вікні зупинок.", en: "Mercedes against McLaren in the only pit window that mattered." },
-      query: "F1 2026 Hungarian Grand Prix highlights",
-    },
-    {
-      id: "r11-classic",
-      kind: "classic",
-      title: { uk: "Будапешт: «Монако без стін»", en: "Budapest: 'Monaco without walls'" },
-      note: { uk: "Чому на Хунгарорінгу майже не обганяють.", en: "Why the Hungaroring barely allows an overtake." },
-      query: "Hungaroring track guide F1",
-    },
-  ],
-  12: [
-    {
-      id: "r12-zandvoort",
-      kind: "season",
-      title: { uk: "Зандворт: банкінг Арені та друга поспіль перемога Норріса", en: "Zandvoort: the Arena banking and Norris's second win in a row" },
-      note: { uk: "Дві секунди відриву після 72 кіл.", en: "Two seconds of margin after 72 laps." },
-      query: "F1 2026 Dutch Grand Prix highlights",
-    },
-    {
-      id: "r12-classic",
-      kind: "classic",
-      title: { uk: "Профільовані повороти Зандворта", en: "The banked corners of Zandvoort" },
-      note: { uk: "Як банкінг змінює налаштування підвіски.", en: "How the banking changes suspension setup." },
-      query: "Zandvoort banking explained F1",
-    },
-  ],
-  13: [
-    {
-      id: "r13-classic",
-      kind: "classic",
-      title: { uk: "Монца: найшвидше коло календаря", en: "Monza: the fastest lap on the calendar" },
-      note: { uk: "Онборд-коло «Храму швидкості».", en: "An onboard lap of the Temple of Speed." },
-      query: "F1 Monza onboard lap",
-    },
-    {
-      id: "r13-classic2",
-      kind: "classic",
-      title: { uk: "Перша шикана Монци: класика гальмування", en: "Monza's first chicane: a braking classic" },
-      note: { uk: "Найпопулярніша зона обгону сезону.", en: "The most productive overtaking zone of the year." },
-      query: "Monza first chicane overtakes",
-    },
-  ],
-  14: [
-    {
-      id: "r14-classic",
-      kind: "classic",
-      title: { uk: "Барселона вдруге за сезон: що змінює вересень", en: "Barcelona twice in a season: what September changes" },
-      note: { uk: "Температура треку і поведінка гуми восени.", en: "Track temperature and how the tyres behave in autumn." },
-      query: "Circuit de Barcelona-Catalunya track guide",
-    },
-    {
-      id: "r14-classic2",
-      kind: "classic",
-      title: { uk: "Класика Каталуньї: найкращі обгони", en: "Catalunya classics: the best overtakes" },
-      note: { uk: "Добірка моментів траси за останні сезони.", en: "A cut of the circuit's moments from recent seasons." },
-      query: "Barcelona F1 best overtakes",
-    },
-  ],
-  15: [
-    {
-      id: "r15-classic",
-      kind: "classic",
-      title: { uk: "Баку: два кілометри прямої й стіни замку", en: "Baku: a two-kilometre straight and the castle walls" },
-      note: { uk: "Чому міська траса Баку дає найбільше обгонів.", en: "Why the Baku street circuit produces the most overtakes." },
-      query: "Baku City Circuit track guide F1",
-    },
-    {
-      id: "r15-classic2",
-      kind: "classic",
-      title: { uk: "Хаос у Баку: найгучніші моменти", en: "Chaos in Baku: the loudest moments" },
-      note: { uk: "Сейфті-кари, зіткнення й перевороти таблиці.", en: "Safety cars, contact and results turned upside down." },
-      query: "Baku F1 chaotic moments",
-    },
-  ],
-  16: [
-    {
-      id: "r16-classic",
-      kind: "classic",
-      title: { uk: "Сепанг повертається: чим траса була раніше", en: "Sepang returns: what the circuit used to be" },
-      note: { uk: "Історія етапу, який пропав із календаря у 2017-му.", en: "The story of the race that dropped off the calendar in 2017." },
-      query: "Sepang F1 history return",
-    },
-    {
-      id: "r16-classic2",
-      kind: "classic",
-      title: { uk: "Спека й злива Сепанга", en: "Sepang's heat and downpours" },
-      note: { uk: "Найважчі фізичні умови сезону.", en: "The toughest physical conditions of the year." },
-      query: "Sepang Malaysian Grand Prix rain",
-    },
-  ],
-  17: [
-    {
-      id: "r17-classic",
-      kind: "classic",
-      title: { uk: "Марина-Бей уночі: 23 повороти під прожекторами", en: "Marina Bay at night: 23 corners under the lights" },
-      note: { uk: "Найдовша гонка сезону за часом.", en: "The longest race of the season by time." },
-      query: "Singapore Marina Bay night race F1",
-    },
-    {
-      id: "r17-classic2",
-      kind: "classic",
-      title: { uk: "Сінгапур: чому тут майже завжди сейфті-кар", en: "Singapore: why the safety car almost always comes out" },
-      note: { uk: "Стіни, вологість і помилки на 60-му колі.", en: "Walls, humidity and mistakes on lap 60." },
-      query: "Singapore Grand Prix safety car",
-    },
-  ],
-  18: [
-    {
-      id: "r18-classic",
-      kind: "classic",
-      title: { uk: "Остін: перший поворот із перепадом висоти", en: "Austin: the uphill first corner" },
-      note: { uk: "Найвідоміше гальмування Circuit of the Americas.", en: "The most famous braking zone at the Circuit of the Americas." },
-      query: "COTA turn 1 F1 overtakes",
-    },
-    {
-      id: "r18-classic2",
-      kind: "classic",
-      title: { uk: "Траса Америк: онборд-коло", en: "Circuit of the Americas: onboard lap" },
-      note: { uk: "Секція, скопійована з Сільверстоуна й Хоккенхайма.", en: "The section borrowed from Silverstone and Hockenheim." },
-      query: "COTA onboard lap F1",
-    },
-  ],
-  19: [
-    {
-      id: "r19-classic",
-      kind: "classic",
-      title: { uk: "Мехіко: 2200 метрів над рівнем моря", en: "Mexico City: 2,200 metres above sea level" },
-      note: { uk: "Як розріджене повітря змінює охолодження й притискання.", en: "How thin air changes cooling and downforce." },
-      query: "Mexico City Grand Prix altitude explained",
-    },
-    {
-      id: "r19-classic2",
-      kind: "classic",
-      title: { uk: "Стадіон-секція Ерманос Родрігес", en: "The stadium section at Hermanos Rodriguez" },
-      note: { uk: "Найгучніші трибуни календаря.", en: "The loudest grandstands on the calendar." },
-      query: "Hermanos Rodriguez stadium section F1",
-    },
-  ],
-  20: [
-    {
-      id: "r20-classic",
-      kind: "classic",
-      title: { uk: "Інтерлагос: чому тут вирішуються чемпіонати", en: "Interlagos: why titles get decided here" },
-      note: { uk: "Історія найдраматичніших фіналів у Сан-Паулу.", en: "The story of Sao Paulo's most dramatic finales." },
-      query: "Interlagos F1 title deciders",
-    },
-    {
-      id: "r20-classic2",
-      kind: "classic",
-      title: { uk: "Соска Сан-Паулу: підйом до старт-фінішу", en: "Sao Paulo's Senna S and the climb to the line" },
-      note: { uk: "Класична зона обгону Бразилії.", en: "Brazil's classic overtaking zone." },
-      query: "Interlagos Senna S overtakes",
-    },
-  ],
-  21: [
-    {
-      id: "r21-classic",
-      kind: "classic",
-      title: { uk: "Лас-Вегас: гонка на Стрипі", en: "Las Vegas: racing on the Strip" },
-      note: { uk: "Найшвидша міська траса сезону.", en: "The fastest street circuit of the season." },
-      query: "Las Vegas Grand Prix track guide",
-    },
-    {
-      id: "r21-classic2",
-      kind: "classic",
-      title: { uk: "Холодна ніч Вегаса й прогрів гуми", en: "Vegas's cold night and getting tyres in" },
-      note: { uk: "Головна технічна проблема етапу.", en: "The weekend's main technical headache." },
-      query: "Las Vegas F1 cold track tyre warm up",
-    },
-  ],
-  22: [
-    {
-      id: "r22-classic",
-      kind: "classic",
-      title: { uk: "Лусаїл: швидкі зв'язки та навантаження на шию", en: "Lusail: fast complexes and neck loads" },
-      note: { uk: "Чому Катар — фізично найважчий етап.", en: "Why Qatar is the most physical round of the year." },
-      query: "Qatar Lusail F1 physical demands",
-    },
-    {
-      id: "r22-classic2",
-      kind: "classic",
-      title: { uk: "Онборд-коло Лусаїла", en: "Lusail onboard lap" },
-      note: { uk: "Траса, побудована для мотоциклів, у виконанні Формули 1.", en: "A circuit built for bikes, driven by an F1 car." },
-      query: "Lusail onboard lap F1",
-    },
-  ],
-  23: [
-    {
-      id: "r23-classic",
-      kind: "classic",
-      title: { uk: "Яс-Маріна: фінали, які вирішувалися на останньому колі", en: "Yas Marina: finales decided on the last lap" },
-      note: { uk: "Найвідоміші завершення сезонів в Абу-Дабі.", en: "Abu Dhabi's most famous season endings." },
-      query: "Abu Dhabi Grand Prix last lap title",
-    },
-    {
-      id: "r23-classic2",
-      kind: "classic",
-      title: { uk: "Захід сонця в Абу-Дабі: гонка від дня до ночі", en: "Abu Dhabi sunset: a race from day into night" },
-      note: { uk: "Як падіння температури змінює баланс боліда.", en: "How the temperature drop shifts the car balance." },
-      query: "Abu Dhabi day to night race F1",
-    },
-  ],
-};
 
 export function raceResult(round: number): RaceResult | undefined {
   return RACE_RESULTS[round];
 }
 
+// Реальні ролики Formula 1 з YouTube. Сезон 2026 у проєкті вигаданий, тому до кожної
+// траси підібрано справжнє відео з останнього реального сезону на цій самій трасі
+// (для Сепанга, якого в реальному календарі немає, — архівний огляд і онборд-коло).
+// Пара на етап: [огляд гонки, другий ролик вікенду].
+const VIDEO_IDS: Record<number, [string, string]> = {
+  1: ["md9-jG4RzXs", "NUnb7uFoq7g"],
+  2: ["PmhTpM3En5w", "fk9zTy6MVBA"],
+  3: ["or9ooNWaqKU", "UyJO0H8MS7Y"],
+  4: ["ZI-HntdeVas", "X0GxNRJHOaQ"],
+  5: ["93ZnZF_zWds", "Ln5df75dZCw"],
+  6: ["ajzQj7bjSWE", "uk00ItnZNik"],
+  7: ["ATlMK7ln5Dc", "T8PAs6x4ux0"],
+  8: ["Wj6DHG0X66k", "UBibgQXxIqM"],
+  9: ["daWr9xnkKS4", "sOQLODs9ipc"],
+  10: ["yApM21L0GgY", "JbTdmMJ3AJc"],
+  11: ["hrPtK5D5yn4", "NMO6VJ-H3gY"],
+  12: ["Fzt-n12VJuM", "RAll4WmADx8"],
+  13: ["kGMp1Byuwto", "C9ZscAOsTic"],
+  14: ["PMtgtL0MCss", "2Vig2KV5SAw"],
+  15: ["JntKOmbMI08", "in03rYd74NU"],
+  16: ["02ekLWzzU5s", "S4VO-m2Enng"],
+  17: ["XZhXFbFCOu4", "zC2iRR_wlzU"],
+  18: ["CdKwc1bC44c", "ZgfOrbKkMsA"],
+  19: ["hTqxfkWRimk", "m58xglc7yxM"],
+  20: ["MK83clSv6-k", "_PxZh0MWk2w"],
+  21: ["KmMJCJxEai4", "uQc-pW3QLuI"],
+  22: ["BeaVJggQ2dc", "V-airzBZ5Cc"],
+  23: ["S-LMSpzlnc0", "yWB5hMDAi7s"],
+};
+
 export function raceHighlights(round: number): Highlight[] {
-  return RACE_HIGHLIGHTS[round] ?? [];
+  const ids = VIDEO_IDS[round];
+  const race = CALENDAR.find((item) => item.round === round);
+  if (!ids || !race) return [];
+
+  return [
+    {
+      id: `r${round}-race`,
+      kind: "race",
+      videoId: ids[0],
+      title: {
+        uk: `Огляд гонки — ${race.gp.uk}`,
+        en: `Race highlights — ${race.gp.en}`,
+      },
+      note: {
+        uk: `Хайлайти Formula 1 з траси «${race.circuit.uk}».`,
+        en: `Formula 1 highlights from ${race.circuit.en}.`,
+      },
+    },
+    {
+      id: `r${round}-extra`,
+      kind: "extra",
+      videoId: ids[1],
+      title: {
+        uk: `Ще з вікенду — ${race.circuit.uk}`,
+        en: `More from the weekend — ${race.circuit.en}`,
+      },
+      note: {
+        uk: race.sprint
+          ? "Другий ролик вікенду: спринт або розширені моменти."
+          : "Другий ролик вікенду: розширені моменти або онборд-коло.",
+        en: race.sprint
+          ? "The weekend's second clip: the sprint or extended highlights."
+          : "The weekend's second clip: extended highlights or an onboard lap.",
+      },
+    },
+  ];
 }
 
 export function highlightUrl(highlight: Highlight): string {
-  return `https://www.youtube.com/@Formula1/search?query=${encodeURIComponent(highlight.query)}`;
+  return `https://www.youtube.com/watch?v=${highlight.videoId}`;
+}
+
+const YOUTUBE_ID = /^[A-Za-z0-9_-]{6,20}$/;
+
+export function youtubeIdFrom(value: string): string | null {
+  const trimmed = value.trim();
+  if (trimmed.length === 0) return null;
+  if (YOUTUBE_ID.test(trimmed) && !trimmed.includes("/")) return trimmed;
+  try {
+    const url = new URL(trimmed);
+    const fromQuery = url.searchParams.get("v");
+    if (fromQuery && YOUTUBE_ID.test(fromQuery)) return fromQuery;
+    const last = url.pathname.split("/").filter(Boolean).pop();
+    if (last && YOUTUBE_ID.test(last)) return last;
+  } catch {
+    return null;
+  }
+  return null;
+}
+
+export function youtubeEmbedUrl(videoId: string): string {
+  return `https://www.youtube-nocookie.com/embed/${videoId}?rel=0`;
+}
+
+export function youtubeThumb(videoId: string): string {
+  return `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
 }

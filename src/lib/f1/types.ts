@@ -60,14 +60,14 @@ export type RaceResult = {
   note: Localized;
 };
 
-export type HighlightKind = "season" | "classic";
+export type HighlightKind = "race" | "extra";
 
 export type Highlight = {
   id: string;
   kind: HighlightKind;
   title: Localized;
   note: Localized;
-  query: string;
+  videoId: string;
 };
 
 export type NewsItem = {

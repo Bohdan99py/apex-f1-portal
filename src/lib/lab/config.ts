@@ -1,5 +1,6 @@
 export type LabFont = "sans" | "condensed" | "serif" | "mono";
 export type LabSkin = "vivid" | "mature";
+export type LabButtonShape = "pill" | "soft" | "square";
 
 export interface LabTheme {
   red: string;
@@ -12,6 +13,10 @@ export interface LabTheme {
   font: LabFont;
   fontScale: number;
   skin: LabSkin;
+  radiusScale: number;
+  buttonShape: LabButtonShape;
+  buttonCaps: boolean;
+  imageSaturation: number;
 }
 
 export interface LabMotion {
@@ -24,6 +29,7 @@ export interface LabConfig {
   theme: LabTheme;
   motion: LabMotion;
   videos: Record<string, string>;
+  images: Record<string, string>;
 }
 
 export const LAB_KV_KEY = "f1_lab_config";
@@ -49,12 +55,17 @@ export const DEFAULT_LAB_CONFIG: LabConfig = {
     font: "sans",
     fontScale: 1,
     skin: "vivid",
+    radiusScale: 1,
+    buttonShape: "pill",
+    buttonCaps: false,
+    imageSaturation: 1,
   },
   motion: {
     enabled: true,
     speed: 1,
   },
   videos: {},
+  images: {},
 };
 
 export interface LabPreset {
@@ -131,6 +142,10 @@ export const LAB_PRESETS: LabPreset[] = [
       ink: "#181c22",
       skin: "mature",
       font: "condensed",
+      radiusScale: 0.35,
+      buttonShape: "soft",
+      buttonCaps: true,
+      imageSaturation: 0.55,
     },
     motion: { speed: 1.6 },
   },
@@ -152,7 +167,15 @@ export const LAB_PRESETS: LabPreset[] = [
 const CLAMPS = {
   fontScale: [0.85, 1.35],
   speed: [0.25, 3],
+  radiusScale: [0, 1.6],
+  imageSaturation: [0, 1.6],
 } as const;
+
+export const BUTTON_RADIUS: Record<LabButtonShape, string> = {
+  pill: "999px",
+  soft: "10px",
+  square: "2px",
+};
 
 function num(
   value: unknown,
@@ -174,7 +197,7 @@ function color(value: unknown, fallback: string): string {
   return trimmed;
 }
 
-function videoMap(value: unknown): Record<string, string> {
+function urlMap(value: unknown): Record<string, string> {
   const out: Record<string, string> = {};
   if (!value || typeof value !== "object") return out;
   for (const [key, url] of Object.entries(value as Record<string, unknown>)) {
@@ -219,13 +242,29 @@ export function normalizeLabConfig(input: unknown): LabConfig {
       ),
       fontScale: num(theme.fontScale, d.theme.fontScale, CLAMPS.fontScale),
       skin: pick<LabSkin>(theme.skin, ["vivid", "mature"], d.theme.skin),
+      radiusScale: num(theme.radiusScale, d.theme.radiusScale, CLAMPS.radiusScale),
+      buttonShape: pick<LabButtonShape>(
+        theme.buttonShape,
+        ["pill", "soft", "square"],
+        d.theme.buttonShape,
+      ),
+      buttonCaps:
+        typeof theme.buttonCaps === "boolean"
+          ? theme.buttonCaps
+          : d.theme.buttonCaps,
+      imageSaturation: num(
+        theme.imageSaturation,
+        d.theme.imageSaturation,
+        CLAMPS.imageSaturation,
+      ),
     },
     motion: {
       enabled:
         typeof motion.enabled === "boolean" ? motion.enabled : d.motion.enabled,
       speed: num(motion.speed, d.motion.speed, CLAMPS.speed),
     },
-    videos: videoMap(raw.videos),
+    videos: urlMap(raw.videos),
+    images: urlMap(raw.images),
   };
 }
 
@@ -242,6 +281,9 @@ export function labCssVars(config: LabConfig): Record<string, string> {
     "--f1-font": FONT_STACKS[theme.font],
     "--f1-font-scale": String(theme.fontScale),
     "--f1-anim": String(motion.speed),
+    "--f1-radius-scale": String(theme.radiusScale),
+    "--f1-btn-radius": BUTTON_RADIUS[theme.buttonShape],
+    "--f1-img-saturation": String(theme.imageSaturation),
   };
 }
 

@@ -9,8 +9,14 @@ import { Modal } from "@/components/ui/Modal";
 import { useLang } from "@/contexts/lang-context";
 import { CALENDAR, driverById, SEASON, teamById } from "@/lib/f1/data";
 import { formatRaceRange } from "@/lib/f1/format";
-import { highlightUrl, raceHighlights, raceResult } from "@/lib/f1/results";
-import { loc, type Race } from "@/lib/f1/types";
+import {
+  raceHighlights,
+  raceResult,
+  youtubeEmbedUrl,
+  youtubeIdFrom,
+  youtubeThumb,
+} from "@/lib/f1/results";
+import { type Highlight, loc, type Race } from "@/lib/f1/types";
 import { useLab } from "@/lib/lab/client";
 import { cn } from "@/lib/utils";
 
@@ -24,10 +30,14 @@ export function CalendarBoard() {
   const [filter, setFilter] = useState("all");
   const [selected, setSelected] = useState<Race | null>(null);
   const [tab, setTab] = useState<RaceTab>("info");
+  const [playingId, setPlayingId] = useState<string | null>(null);
   const today = useMemo(() => new Date().toISOString().slice(0, 10), []);
 
   useEffect(() => {
-    if (selected) setTab("info");
+    if (selected) {
+      setTab("info");
+      setPlayingId(null);
+    }
   }, [selected]);
 
   const filters: SelectOption[] = useMemo(
@@ -50,6 +60,14 @@ export function CalendarBoard() {
   const nextRound = races.find((race) => race.end >= today)?.round;
   const result = selected ? raceResult(selected.round) : undefined;
   const highlights = selected ? raceHighlights(selected.round) : [];
+
+  const resolveVideoId = (item: Highlight) => {
+    const override = lab.videoUrl(item.id, "");
+    return (override ? youtubeIdFrom(override) : null) ?? item.videoId;
+  };
+
+  const playing = highlights.find((item) => item.id === playingId);
+  const playingVideoId = playing ? resolveVideoId(playing) : null;
 
   const tabs: { id: RaceTab; label: string }[] = [
     { id: "info", label: t("calendar.tabInfo") },
@@ -309,50 +327,91 @@ export function CalendarBoard() {
 
             {tab === "highlights" ? (
               <div className="space-y-4 p-6 sm:p-8">
-                <div className="grid gap-4 sm:grid-cols-2">
-                  {highlights.map((item, index) => (
-                    <a
-                      key={item.id}
-                      href={lab.videoUrl(item.id, highlightUrl(item))}
-                      target="_blank"
-                      rel="noreferrer"
-                      style={{ animationDelay: `${index * 70}ms` }}
-                      className="animate-rise-in group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--f1-red)]/50"
-                    >
-                      <span className="relative block h-32 overflow-hidden">
-                        <Image
-                          src={selected.image}
-                          alt={loc(item.title, lang)}
-                          fill
-                          sizes="(max-width: 640px) 100vw, 340px"
-                          className="object-cover transition-transform duration-700 group-hover:scale-110"
-                        />
-                        <span className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
-                        <span className="absolute inset-0 flex items-center justify-center">
-                          <PlayCircle className="h-11 w-11 text-white/85 drop-shadow-lg transition-transform duration-300 group-hover:scale-110" />
-                        </span>
-                        <span className="absolute left-3 top-3 rounded-full bg-black/60 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/80 backdrop-blur">
-                          {item.kind === "season"
-                            ? t("calendar.highlightSeason", { season: SEASON })
-                            : t("calendar.highlightClassic")}
-                        </span>
-                      </span>
-                      <span className="block p-4">
-                        <span className="block text-sm font-bold leading-snug">
-                          {loc(item.title, lang)}
-                        </span>
-                        <span className="mt-1.5 block text-xs leading-relaxed text-white/45">
-                          {loc(item.note, lang)}
-                        </span>
-                        <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--f1-accent)]">
+                {playing ? (
+                  <div className="space-y-3">
+                    <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-white/10 bg-black">
+                      <iframe
+                        key={playingVideoId ?? ""}
+                        src={youtubeEmbedUrl(playingVideoId ?? "")}
+                        title={loc(playing.title, lang)}
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                        className="absolute inset-0 h-full w-full"
+                      />
+                    </div>
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <p className="text-sm font-bold">{loc(playing.title, lang)}</p>
+                      <div className="flex items-center gap-2">
+                        <a
+                          href={`https://www.youtube.com/watch?v=${playingVideoId}`}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1.5 text-xs text-white/60 transition-colors hover:border-[var(--f1-red)] hover:text-white"
+                        >
                           <PlayCircle className="h-3.5 w-3.5" />
-                          {t("calendar.watch")}
-                        </span>
-                      </span>
-                    </a>
-                  ))}
-                </div>
-                <p className="text-xs text-white/35">{t("calendar.highlightsNote")}</p>
+                          {t("calendar.openYoutube")}
+                        </a>
+                        <button
+                          type="button"
+                          onClick={() => setPlayingId(null)}
+                          className="rounded-full border border-white/15 px-3 py-1.5 text-xs text-white/60 transition-colors hover:border-white/35 hover:text-white"
+                        >
+                          {t("calendar.backToList")}
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    {highlights.map((item, index) => {
+                      const videoId = resolveVideoId(item);
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => setPlayingId(item.id)}
+                          style={{ animationDelay: `${index * 70}ms` }}
+                          className="animate-rise-in group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] text-left transition-all duration-300 hover:-translate-y-1 hover:border-[var(--f1-red)]/50"
+                        >
+                          <span className="relative block h-32 overflow-hidden">
+                            <Image
+                              src={youtubeThumb(videoId)}
+                              alt={loc(item.title, lang)}
+                              fill
+                              unoptimized
+                              sizes="(max-width: 640px) 100vw, 340px"
+                              className="object-cover transition-transform duration-700 group-hover:scale-110"
+                            />
+                            <span className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
+                            <span className="absolute inset-0 flex items-center justify-center">
+                              <PlayCircle className="h-11 w-11 text-white/85 drop-shadow-lg transition-transform duration-300 group-hover:scale-110" />
+                            </span>
+                            <span className="absolute left-3 top-3 rounded-full bg-black/60 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/80 backdrop-blur">
+                              {item.kind === "race"
+                                ? t("calendar.highlightRace")
+                                : t("calendar.highlightExtra")}
+                            </span>
+                          </span>
+                          <span className="block p-4">
+                            <span className="block text-sm font-bold leading-snug">
+                              {loc(item.title, lang)}
+                            </span>
+                            <span className="mt-1.5 block text-xs leading-relaxed text-white/45">
+                              {loc(item.note, lang)}
+                            </span>
+                            <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--f1-accent)]">
+                              <PlayCircle className="h-3.5 w-3.5" />
+                              {t("calendar.watch")}
+                            </span>
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+                <p className="text-xs leading-relaxed text-white/35">
+                  {t("calendar.highlightsNote", { season: SEASON })}
+                </p>
               </div>
             ) : null}
           </div>
