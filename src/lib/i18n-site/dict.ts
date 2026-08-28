@@ -84,6 +84,36 @@ export const DICT = {
   "wiki.found": { uk: "знайдено: {count}", en: "found: {count}" },
   "wiki.empty": { uk: "Нічого не знайшлось. Спробуй інше слово.", en: "Nothing found. Try another word." },
 
+  "nav.live": { uk: "Ефір", en: "Live" },
+
+  "live.kicker": { uk: "Таймінг сесії в реальному часі", en: "Session timing in real time" },
+  "live.title": { uk: "Ефір", en: "Live timing" },
+  "live.lead": {
+    uk: "Порядок на трасі, шини, останнє коло й повідомлення дирекції гонки. Дані оновлюються, поки сесія триває.",
+    en: "Track order, tyres, last lap and race control messages. The data refreshes while a session is running.",
+  },
+  "live.onAir": { uk: "Сесія триває", en: "Session live" },
+  "live.offAir": { uk: "Сесії зараз немає", en: "No session running" },
+  "live.noSession": { uk: "Джерело не віддало сесію", en: "The source returned no session" },
+  "live.updated": { uk: "оновлено", en: "updated" },
+  "live.refresh": { uk: "Оновити", en: "Refresh" },
+  "live.nextUp": { uk: "Наступний етап:", en: "Next round:" },
+  "live.order": { uk: "Порядок на трасі", en: "Track order" },
+  "live.laps": { uk: "кіл", en: "laps" },
+  "live.control": { uk: "Дирекція гонки", en: "Race control" },
+  "live.columns": {
+    uk: "Колонки: шина, кіл на поточному комплекті, останнє коло, кількість піт-стопів.",
+    en: "Columns: tyre, laps on the current set, last lap, number of pit stops.",
+  },
+  "live.error": {
+    uk: "Джерело таймінгу зараз недоступне",
+    en: "The timing source is unavailable right now",
+  },
+  "live.note": {
+    uk: "Джерело: OpenF1 — відкрите API таймінгу, окреме від того, звідки беруться підсумкові результати. Запит кешується на 20 секунд: це і межа частоти джерела, і достатня швидкість для таблиці позицій. Поза сесією опитування зупиняється.",
+    en: "Source: OpenF1 — an open timing API, separate from where final results come from. Requests are cached for 20 seconds: that respects the source's rate limit and is fast enough for a position table. Polling stops outside a session.",
+  },
+
   "common.close": { uk: "Закрити", en: "Close" },
   "common.loading": { uk: "Завантажуємо...", en: "Loading..." },
   "common.points": { uk: "очок", en: "points" },
@@ -392,6 +422,11 @@ export const DICT = {
     en: "The email is on its way. Follow the link in it and come back to sign in.",
   },
   "auth.resendFailed": { uk: "Лист не надіслано.", en: "The email was not sent." },
+  "auth.remember": { uk: "Запам'ятати мене", en: "Remember me" },
+  "auth.rememberHint": {
+    uk: "Вимкни на чужому комп'ютері: тоді вхід зникне разом із закритою вкладкою.",
+    en: "Turn this off on a shared computer: the session then ends when you close the tab.",
+  },
   "auth.sideKicker": { uk: "Спільнота Апекс", en: "The Apex community" },
   "auth.sideTitle": {
     uk: "Коментуй гонки разом із тими, хто не спить заради кваліфікації",

@@ -1,15 +1,16 @@
 "use client";
 
-import { Loader2, LockKeyhole, Mail, UserRound } from "lucide-react";
+import { Check, Loader2, LockKeyhole, Mail, UserRound } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { RaceCar } from "@/components/f1/RaceCar";
 import { CustomSelect, type SelectOption } from "@/components/ui/CustomSelect";
 import { useLang } from "@/contexts/lang-context";
 import { TEAMS } from "@/lib/f1/data";
 import { localePath } from "@/lib/i18n-site/path";
-import { getBrowserSupabase } from "@/lib/supabase/client";
+import { getBrowserSupabase, getRemember, setRemember } from "@/lib/supabase/client";
+import { cn } from "@/lib/utils";
 
 type Mode = "login" | "register";
 
@@ -26,6 +27,11 @@ export function AuthForm({ mode }: { mode: Mode }) {
   const [notice, setNotice] = useState<string | null>(null);
   const [needsConfirm, setNeedsConfirm] = useState(false);
   const [resending, setResending] = useState(false);
+  const [remember, setRememberState] = useState(true);
+
+  useEffect(() => {
+    setRememberState(getRemember());
+  }, []);
 
   const teamOptions: SelectOption[] = useMemo(
     () =>
@@ -50,6 +56,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
     }
 
     setBusy(true);
+    setRemember(remember);
 
     if (mode === "register") {
       const { data, error: signUpError } = await supabase.auth.signUp({
@@ -200,6 +207,29 @@ export function AuthForm({ mode }: { mode: Mode }) {
             {error}
           </p>
         ) : null}
+        <button
+          type="button"
+          onClick={() => setRememberState((value) => !value)}
+          className="mt-4 flex w-full items-center gap-3 text-left text-sm text-white/60 transition-colors hover:text-white/85"
+        >
+          <span
+            className={cn(
+              "flex h-5 w-5 shrink-0 items-center justify-center rounded border transition-colors",
+              remember
+                ? "border-[var(--f1-red)] bg-[var(--f1-red)] text-white"
+                : "border-white/25",
+            )}
+          >
+            {remember ? <Check className="h-3.5 w-3.5" /> : null}
+          </span>
+          <span>
+            {t("auth.remember")}
+            <span className="mt-0.5 block text-[11px] text-white/35">
+              {t("auth.rememberHint")}
+            </span>
+          </span>
+        </button>
+
         {needsConfirm ? (
           <button
             type="button"
