@@ -8,6 +8,7 @@ import {
   GLOSSARY_GROUPS,
   type GlossaryGroup,
 } from "@/lib/f1/glossary";
+import { glossaryDetail } from "@/lib/f1/glossary-details";
 import { loc } from "@/lib/f1/types";
 import { cn } from "@/lib/utils";
 
@@ -22,10 +23,12 @@ export function WikiBoard() {
     return GLOSSARY.filter((term) => {
       if (group !== "all" && term.group !== group) return false;
       if (!value) return true;
+      const detail = glossaryDetail(term.id);
       return [
         loc(term.term, lang),
         loc(term.short, lang),
         loc(term.text, lang),
+        detail ? loc(detail, lang) : "",
       ]
         .join(" ")
         .toLowerCase()
@@ -78,6 +81,7 @@ export function WikiBoard() {
       <ul className="mt-6 space-y-2">
         {terms.map((term, index) => {
           const open = openId === term.id;
+          const detail = glossaryDetail(term.id);
           return (
             <li
               key={term.id}
@@ -107,9 +111,16 @@ export function WikiBoard() {
                 </span>
               </button>
               {open ? (
-                <p className="border-t border-white/10 p-4 text-sm leading-relaxed text-white/65">
-                  {loc(term.text, lang)}
-                </p>
+                <div className="border-t border-white/10 p-4">
+                  <p className="text-sm leading-relaxed text-white/70">
+                    {loc(term.text, lang)}
+                  </p>
+                  {detail ? (
+                    <p className="mt-3 border-l-2 border-[var(--f1-red)]/40 pl-4 text-sm leading-relaxed text-white/50">
+                      {loc(detail, lang)}
+                    </p>
+                  ) : null}
+                </div>
               ) : null}
             </li>
           );

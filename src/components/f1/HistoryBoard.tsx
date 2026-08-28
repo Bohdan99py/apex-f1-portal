@@ -1,6 +1,7 @@
 "use client";
 
 import { Crown, Flag, Sparkles } from "lucide-react";
+import Image from "next/image";
 import { useMemo, useState } from "react";
 import { useLang } from "@/contexts/lang-context";
 import {
@@ -70,17 +71,46 @@ export function HistoryBoard() {
             <li
               key={era.id}
               style={{ animationDelay: `${index * 60}ms` }}
-              className="animate-slide-in-left relative rounded-2xl border border-white/10 bg-white/[0.02] p-5"
+              className="animate-slide-in-left relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02]"
             >
-              <span className="absolute -left-[26px] top-7 h-3 w-3 rounded-full border-2 border-[var(--f1-red)] bg-[var(--f1-carbon)] sm:-left-[38px]" />
-              <p className="font-mono text-xs text-[var(--f1-accent)]">
-                {era.from}
-                {era.to !== era.from ? ` — ${era.to}` : ""}
-              </p>
-              <h2 className="mt-1.5 text-lg font-black">{loc(era.title, lang)}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-white/60">
-                {loc(era.text, lang)}
-              </p>
+              <span className="absolute -left-[26px] top-7 z-10 h-3 w-3 rounded-full border-2 border-[var(--f1-red)] bg-[var(--f1-carbon)] sm:-left-[38px]" />
+
+              <div className="sm:flex sm:items-stretch">
+                <div className="relative h-48 w-full shrink-0 overflow-hidden sm:h-auto sm:w-56">
+                  <Image
+                    src={era.photo.url}
+                    alt={loc(era.title, lang)}
+                    fill
+                    sizes="(max-width: 640px) 100vw, 224px"
+                    className="object-cover"
+                  />
+                  <span className="absolute inset-0 bg-gradient-to-t from-[var(--f1-surface)] via-transparent to-transparent sm:bg-gradient-to-r sm:from-transparent sm:to-[var(--f1-surface)]" />
+                </div>
+
+                <div className="p-5">
+                  <p className="font-mono text-xs text-[var(--f1-accent)]">
+                    {era.from}
+                    {era.to !== era.from ? ` — ${era.to}` : ""}
+                  </p>
+                  <h2 className="mt-1.5 text-lg font-black">
+                    {loc(era.title, lang)}
+                  </h2>
+                  <p className="mt-2 text-sm leading-relaxed text-white/60">
+                    {loc(era.text, lang)}
+                  </p>
+                  <p className="mt-3 text-[11px] text-white/25">
+                    {t("common.photo")}: {era.photo.author} · {era.photo.license} ·{" "}
+                    <a
+                      href={era.photo.page}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="underline hover:text-white/50"
+                    >
+                      Wikimedia Commons
+                    </a>
+                  </p>
+                </div>
+              </div>
             </li>
           ))}
         </ol>

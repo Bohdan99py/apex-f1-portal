@@ -91,17 +91,92 @@ export const CHAMPIONS: ChampionSeason[] = [
   { year: 2025, driver: "Lando Norris", flag: "🇬🇧", team: "McLaren", constructor: "McLaren" },
 ];
 
+export type EraPhoto = {
+  url: string;
+  author: string;
+  license: string;
+  page: string;
+};
+
 export type Era = {
   id: string;
   from: number;
   to: number;
   title: Localized;
   text: Localized;
+  /** Знімок саме того боліда чи пілота, про якого йде текст. */
+  photo: EraPhoto;
+};
+
+// Знімки епох: Wikimedia Commons, вільні ліцензії. Автор і ліцензія показуються
+// під фото — цього вимагають CC BY / CC BY-SA.
+export const ERA_PHOTOS: Record<string, EraPhoto> = {
+  "front-engine": {
+    url: "/f1/history/front-engine.jpg",
+    author: "Harry Pot for Anefo",
+    license: "CC0",
+    page: "https://commons.wikimedia.org/wiki/File:Grote_Prijs_van_Nederland_Zandvoort._Vooraan_J._M._Fangio_in_Mercedes_(de_latere,_Bestanddeelnr_907-1903.jpg",
+  },
+  "rear-engine": {
+    url: "/f1/history/rear-engine.jpg",
+    author: "Nationaal Archief",
+    license: "CC BY-SA 3.0",
+    page: "https://commons.wikimedia.org/wiki/File:Jim_Clark_Zandvoort_1963.jpg",
+  },
+  "wings": {
+    url: "/f1/history/wings.jpg",
+    author: "Lothar Spurzem",
+    license: "CC BY-SA 3.0 de",
+    page: "https://commons.wikimedia.org/wiki/File:1971_Emerson_Fittipaldi,_Lotus_72_(kl).JPG",
+  },
+  "ground-effect": {
+    url: "/f1/history/ground-effect.jpg",
+    author: "Milan Tošnar",
+    license: "CC BY 4.0",
+    page: "https://commons.wikimedia.org/wiki/File:Lotus_79,_R._Peterson_(1978).jpg",
+  },
+  "turbo": {
+    url: "/f1/history/turbo.jpg",
+    author: "Peter Long",
+    license: "CC BY 2.0",
+    page: "https://commons.wikimedia.org/wiki/File:Prost_Renault_RE40.jpg",
+  },
+  "electronics": {
+    url: "/f1/history/electronics.jpg",
+    author: "wileynorwichphoto",
+    license: "CC BY 2.0",
+    page: "https://commons.wikimedia.org/wiki/File:Ayrton_Senna_McLaren_MP4-6_1991_United_States.jpg",
+  },
+  "ferrari-era": {
+    url: "/f1/history/ferrari-era.jpg",
+    author: "Rick Dikeman",
+    license: "CC BY-SA 3.0",
+    page: "https://commons.wikimedia.org/wiki/File:Michael_Schumacher_Ferrari_2004.jpg",
+  },
+  "hybrid": {
+    url: "/f1/history/hybrid.jpg",
+    author: "Andrew Locking",
+    license: "CC BY 2.0",
+    page: "https://commons.wikimedia.org/wiki/File:Hamilton_-_2016_Monaco_GP_02.jpg",
+  },
+  "modern": {
+    url: "/f1/history/modern.jpg",
+    author: "Calreyn88",
+    license: "CC BY-SA 4.0",
+    page: "https://commons.wikimedia.org/wiki/File:2023_Red_Bull_RB19.jpg",
+  },
+  "2026": {
+    url: "/f1/history/2026.jpg",
+    author: "Liauzh",
+    license: "CC BY 4.0",
+    page: "https://commons.wikimedia.org/wiki/File:2026_Chinese_GP_-_Mercedes_-_W17.jpg",
+  },
 };
 
 export const ERAS: Era[] = [
   {
     id: "front-engine",
+    photo: ERA_PHOTOS["front-engine"],
     from: 1950,
     to: 1958,
     title: { uk: "Двигун спереду", en: "The front-engine years" },
@@ -112,6 +187,7 @@ export const ERAS: Era[] = [
   },
   {
     id: "rear-engine",
+    photo: ERA_PHOTOS["rear-engine"],
     from: 1959,
     to: 1967,
     title: { uk: "Революція Cooper", en: "The Cooper revolution" },
@@ -122,6 +198,7 @@ export const ERAS: Era[] = [
   },
   {
     id: "wings",
+    photo: ERA_PHOTOS.wings,
     from: 1968,
     to: 1976,
     title: { uk: "Антикрила і спонсори", en: "Wings and sponsors" },
@@ -132,6 +209,7 @@ export const ERAS: Era[] = [
   },
   {
     id: "ground-effect",
+    photo: ERA_PHOTOS["ground-effect"],
     from: 1977,
     to: 1982,
     title: { uk: "Граунд-ефект", en: "Ground effect" },
@@ -142,6 +220,7 @@ export const ERAS: Era[] = [
   },
   {
     id: "turbo",
+    photo: ERA_PHOTOS.turbo,
     from: 1983,
     to: 1988,
     title: { uk: "Турбоери", en: "The turbo era" },
@@ -152,6 +231,7 @@ export const ERAS: Era[] = [
   },
   {
     id: "electronics",
+    photo: ERA_PHOTOS.electronics,
     from: 1989,
     to: 1999,
     title: { uk: "Електроніка і 1994 рік", en: "Electronics and 1994" },
@@ -162,6 +242,7 @@ export const ERAS: Era[] = [
   },
   {
     id: "ferrari-era",
+    photo: ERA_PHOTOS["ferrari-era"],
     from: 2000,
     to: 2009,
     title: { uk: "Ера Шумахера", en: "The Schumacher era" },
@@ -172,6 +253,7 @@ export const ERAS: Era[] = [
   },
   {
     id: "hybrid",
+    photo: ERA_PHOTOS.hybrid,
     from: 2014,
     to: 2021,
     title: { uk: "Гібридна ера", en: "The hybrid era" },
@@ -182,6 +264,7 @@ export const ERAS: Era[] = [
   },
   {
     id: "modern",
+    photo: ERA_PHOTOS.modern,
     from: 2022,
     to: 2025,
     title: { uk: "Повернення граунд-ефекту", en: "Ground effect returns" },
@@ -192,6 +275,7 @@ export const ERAS: Era[] = [
   },
   {
     id: "2026",
+    photo: ERA_PHOTOS["2026"],
     from: 2026,
     to: 2026,
     title: { uk: "Регламент 2026", en: "The 2026 rules" },

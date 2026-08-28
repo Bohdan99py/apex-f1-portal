@@ -24,6 +24,10 @@ export const DICT = {
   "nav.login": { uk: "Увійти", en: "Sign in" },
   "nav.register": { uk: "Реєстрація", en: "Sign up" },
   "nav.logout": { uk: "Вийти", en: "Sign out" },
+  "nav.groupSeason": { uk: "Сезон", en: "Season" },
+  "nav.groupGrid": { uk: "Решітка", en: "The grid" },
+  "nav.groupRead": { uk: "Читати", en: "Read" },
+  "nav.groupTalk": { uk: "Спілкування", en: "Talk" },
   "nav.menu": { uk: "Меню", en: "Menu" },
 
   "nav.drivers": { uk: "Пілоти", en: "Drivers" },
