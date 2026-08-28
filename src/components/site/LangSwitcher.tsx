@@ -33,7 +33,7 @@ export function LangSwitcher({ compact = false }: { compact?: boolean }) {
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
         className={cn(
-          "flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-3 py-2 text-sm transition-colors hover:border-[#e10600]/60",
+          "flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-3 py-2 text-sm transition-colors hover:border-[var(--f1-red)]/60",
           compact && "w-full justify-center",
         )}
       >
@@ -44,7 +44,7 @@ export function LangSwitcher({ compact = false }: { compact?: boolean }) {
       {open ? (
         <div
           role="listbox"
-          className="animate-dropdown-in absolute right-0 top-[calc(100%+8px)] z-50 w-44 rounded-xl border border-white/10 bg-[#12121a]/95 p-1.5 shadow-2xl shadow-black/60 backdrop-blur-xl"
+          className="animate-dropdown-in absolute right-0 top-[calc(100%+8px)] z-50 w-44 rounded-xl border border-white/10 bg-[var(--f1-ink)]/95 p-1.5 shadow-2xl shadow-black/60 backdrop-blur-xl"
         >
           {LANGS.map((option, index) => (
             <Link
@@ -62,7 +62,7 @@ export function LangSwitcher({ compact = false }: { compact?: boolean }) {
                 {LANG_LABELS[option].full}
               </span>
               {option === lang ? (
-                <Check className="h-4 w-4 text-[#e10600]" />
+                <Check className="h-4 w-4 text-[var(--f1-red)]" />
               ) : null}
             </Link>
           ))}

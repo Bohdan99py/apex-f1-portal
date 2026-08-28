@@ -39,7 +39,7 @@ export default async function CommunityPage({
   return (
     <div className="mx-auto max-w-6xl px-4 pb-24 pt-[calc(var(--header-h)+3rem)] sm:px-6">
       <header className="mb-10">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#ff5a4d]">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[var(--f1-accent)]">
           {t(lang, "community.kicker")}
         </p>
         <h1 className="mt-3 text-4xl font-black sm:text-5xl">
@@ -60,7 +60,7 @@ export default async function CommunityPage({
               style={{ animationDelay: `${index * 80}ms` }}
               className="animate-rise-in rounded-2xl border border-white/10 bg-white/[0.03] p-5"
             >
-              <rule.icon className="h-5 w-5 text-[#e10600]" />
+              <rule.icon className="h-5 w-5 text-[var(--f1-red)]" />
               <h2 className="mt-3 text-sm font-bold">{rule.title}</h2>
               <p className="mt-1.5 text-sm leading-relaxed text-white/45">
                 {rule.text}

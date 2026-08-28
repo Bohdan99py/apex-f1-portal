@@ -30,7 +30,7 @@ export function NewsModal({ item, onClose }: Props) {
               className="object-cover"
               priority
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#101017] via-[#101017]/35 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[var(--f1-surface)] via-[var(--f1-surface)]/35 to-transparent" />
             <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
               <div className="flex flex-wrap items-center gap-2">
                 {item.tags.map((tag) => (
@@ -78,7 +78,7 @@ export function NewsModal({ item, onClose }: Props) {
                 href={item.url}
                 target="_blank"
                 rel="noreferrer noopener"
-                className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-white/80 transition-colors hover:border-[#e10600]/60 hover:text-white"
+                className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-white/80 transition-colors hover:border-[var(--f1-red)]/60 hover:text-white"
               >
                 {t("news.readSource")}
                 <ExternalLink className="h-3.5 w-3.5" />

@@ -84,7 +84,7 @@ export function ProfilePanel() {
         {t("profile.needAuth")}{" "}
         <Link
           href={localePath(lang, "/login")}
-          className="font-semibold text-[#ff5a4d] hover:underline"
+          className="font-semibold text-[var(--f1-accent)] hover:underline"
         >
           {t("nav.login")}
         </Link>
@@ -119,7 +119,7 @@ export function ProfilePanel() {
         className="rounded-2xl border border-white/10 bg-white/[0.03] p-6"
       >
         <div className="flex items-center gap-4">
-          <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#e10600] to-[#7a0300] text-xl font-black">
+          <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[var(--f1-red)] to-[var(--f1-red-deep)] text-xl font-black">
             {displayNameOf(profile, user).slice(0, 1).toUpperCase()}
           </span>
           <div className="min-w-0">
@@ -146,7 +146,7 @@ export function ProfilePanel() {
               value={name}
               onChange={(event) => setName(event.target.value)}
               maxLength={40}
-              className="w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm outline-none transition-colors focus:border-[#e10600]/60"
+              className="w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm outline-none transition-colors focus:border-[var(--f1-red)]/60"
             />
           </label>
 
@@ -167,7 +167,7 @@ export function ProfilePanel() {
               rows={3}
               maxLength={280}
               placeholder={t("profile.aboutPlaceholder")}
-              className="w-full resize-none rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm outline-none transition-colors placeholder:text-white/25 focus:border-[#e10600]/60"
+              className="w-full resize-none rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm outline-none transition-colors placeholder:text-white/25 focus:border-[var(--f1-red)]/60"
             />
           </label>
         </div>
@@ -176,7 +176,7 @@ export function ProfilePanel() {
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center gap-2 rounded-full bg-[#e10600] px-5 py-2.5 text-sm font-semibold transition-transform enabled:hover:scale-105 disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-full bg-[var(--f1-red)] px-5 py-2.5 text-sm font-semibold transition-transform enabled:hover:scale-105 disabled:opacity-50"
           >
             {saving ? (
               <Loader2 className="h-4 w-4 animate-spin" />

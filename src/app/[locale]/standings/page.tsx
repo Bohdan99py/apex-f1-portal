@@ -26,7 +26,7 @@ export default async function StandingsPage({
   return (
     <div className="mx-auto max-w-5xl px-4 pb-24 pt-[calc(var(--header-h)+3rem)] sm:px-6">
       <header className="mb-10">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#ff5a4d]">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[var(--f1-accent)]">
           {t(lang, "standings.kicker", {
             season: SEASON,
             done: ROUNDS_DONE,

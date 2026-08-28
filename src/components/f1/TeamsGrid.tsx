@@ -87,7 +87,7 @@ export function TeamsGrid() {
               <div
                 className="absolute inset-0"
                 style={{
-                  background: `linear-gradient(180deg, transparent 30%, #101017 96%)`,
+                  background: `linear-gradient(180deg, transparent 30%, var(--f1-surface) 96%)`,
                 }}
               />
               <div className="absolute bottom-0 left-0 p-6 sm:p-8">

@@ -163,6 +163,25 @@ export const DICT = {
     en: "This round is done — its results are already in the championship table.",
   },
 
+  "calendar.tabInfo": { uk: "Про етап", en: "About the round" },
+  "calendar.tabResults": { uk: "Результати Гран-прі", en: "Grand Prix results" },
+  "calendar.tabHighlights": { uk: "Цікаві моменти", en: "Highlights" },
+  "calendar.podium": { uk: "Подіум", en: "Podium" },
+  "calendar.pole": { uk: "Поул", en: "Pole" },
+  "calendar.fastestLap": { uk: "Найшвидше коло", en: "Fastest lap" },
+  "calendar.laps": { uk: "Кіл", en: "Laps" },
+  "calendar.resultsSoon": {
+    uk: "Етап ще попереду — результати з'являться одразу після картатого прапора.",
+    en: "This round has not run yet — results appear right after the chequered flag.",
+  },
+  "calendar.highlightSeason": { uk: "Сезон {season}", en: "{season} season" },
+  "calendar.highlightClassic": { uk: "Класика траси", en: "Circuit classics" },
+  "calendar.watch": { uk: "Дивитися", en: "Watch" },
+  "calendar.highlightsNote": {
+    uk: "Відео відкриваються пошуком на офіційному YouTube-каналі Formula 1.",
+    en: "Videos open as a search on the official Formula 1 YouTube channel.",
+  },
+
   "teams.kicker": { uk: "{count} команд на стартовій решітці", en: "{count} teams on the grid" },
   "teams.title": { uk: "Команди", en: "Teams" },
   "teams.lead": {
@@ -173,8 +192,8 @@ export const DICT = {
   "teams.position": { uk: "Позиція {pos} в Кубку конструкторів", en: "P{pos} in the Constructors' Championship" },
   "teams.base": { uk: "База", en: "Base" },
   "teams.principal": { uk: "Керівник", en: "Team principal" },
-  "teams.roster": { uk: "Пілоти в топ-10 заліку", en: "Drivers inside the top 10" },
-  "teams.noRoster": { uk: "Пілоти команди поки поза топ-10 особистого заліку.", en: "This team has no driver inside the top 10 yet." },
+  "teams.roster": { uk: "Склад команди", en: "Line-up" },
+  "teams.noRoster": { uk: "Склад команди на цей етап уточнюється.", en: "The line-up for this round is still to be confirmed." },
 
   "community.kicker": { uk: "Падок відкрито", en: "The paddock is open" },
   "community.title": { uk: "Спільнота", en: "Community" },

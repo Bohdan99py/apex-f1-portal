@@ -30,7 +30,7 @@ export function Hero({ race, lang }: Props) {
         {[18, 34, 52, 68, 82].map((top, index) => (
           <span
             key={top}
-            className="animate-speed-line absolute h-px w-1/3 bg-gradient-to-r from-transparent via-[#e10600]/70 to-transparent"
+            className="animate-speed-line absolute h-px w-1/3 bg-gradient-to-r from-transparent via-[var(--f1-red)]/70 to-transparent"
             style={{
               top: `${top}%`,
               animationDelay: `${index * 0.42}s`,
@@ -42,7 +42,7 @@ export function Hero({ race, lang }: Props) {
 
       <div className="relative mx-auto grid max-w-7xl gap-12 px-4 pb-16 pt-10 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:pt-16">
         <div>
-          <span className="animate-rise-in inline-flex items-center gap-2 rounded-full border border-[#e10600]/40 bg-[#e10600]/10 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#ff6b66]">
+          <span className="animate-rise-in inline-flex items-center gap-2 rounded-full border border-[var(--f1-red)]/40 bg-[var(--f1-red)]/10 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--f1-accent)]">
             <Radio className="h-3.5 w-3.5 animate-pulse" />
             {t(lang, "hero.badge", {
               season: SEASON,
@@ -56,7 +56,7 @@ export function Hero({ race, lang }: Props) {
             style={{ animationDelay: "120ms" }}
           >
             {t(lang, "hero.title1")}
-            <span className="block bg-gradient-to-r from-[#e10600] via-[#ff5a4d] to-white bg-clip-text text-transparent">
+            <span className="block bg-gradient-to-r from-[var(--f1-red)] via-[var(--f1-accent)] to-white bg-clip-text text-transparent">
               {t(lang, "hero.title2")}
             </span>
           </h1>
@@ -74,7 +74,7 @@ export function Hero({ race, lang }: Props) {
           >
             <Link
               href={href("/news")}
-              className="group inline-flex items-center gap-2 rounded-full bg-[#e10600] px-6 py-3 text-sm font-semibold shadow-lg shadow-[#e10600]/30 transition-transform hover:scale-105"
+              className="group inline-flex items-center gap-2 rounded-full bg-[var(--f1-red)] px-6 py-3 text-sm font-semibold shadow-lg shadow-[var(--f1-red)]/30 transition-transform hover:scale-105"
             >
               {t(lang, "hero.ctaNews")}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -112,7 +112,7 @@ export function Hero({ race, lang }: Props) {
               <dt className="text-[11px] uppercase tracking-[0.18em] text-white/35">
                 {t(lang, "hero.gap")}
               </dt>
-              <dd className="mt-1 font-mono text-sm font-bold text-[#e10600]">
+              <dd className="mt-1 font-mono text-sm font-bold text-[var(--f1-red)]">
                 +{gap}
               </dd>
             </div>

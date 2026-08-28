@@ -175,7 +175,7 @@ export function NewsComments({ item }: { item: NewsItem }) {
   return (
     <section className="border-t border-white/10 px-6 py-6 sm:px-8">
       <h3 className="flex items-center gap-2 text-sm font-bold uppercase tracking-[0.2em] text-white/70">
-        <MessageSquare className="h-4 w-4 text-[#e10600]" />
+        <MessageSquare className="h-4 w-4 text-[var(--f1-red)]" />
         {t("comments.title")}
         <span className="rounded-full bg-white/10 px-2 py-0.5 font-mono text-xs tracking-normal text-white/60">
           {comments.length}
@@ -189,7 +189,7 @@ export function NewsComments({ item }: { item: NewsItem }) {
       ) : user && canWrite ? (
         <form onSubmit={submit} className="mt-4">
           <div className="flex items-start gap-3">
-            <span className="mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#e10600] to-[#7a0300] text-sm font-bold">
+            <span className="mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[var(--f1-red)] to-[var(--f1-red-deep)] text-sm font-bold">
               {displayNameOf(profile, user).slice(0, 1).toUpperCase()}
             </span>
             <div className="flex-1">
@@ -199,14 +199,14 @@ export function NewsComments({ item }: { item: NewsItem }) {
                 rows={3}
                 maxLength={2000}
                 placeholder={t("comments.placeholder")}
-                className="w-full resize-none rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none transition-colors focus:border-[#e10600]/60"
+                className="w-full resize-none rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none transition-colors focus:border-[var(--f1-red)]/60"
               />
               <div className="mt-2 flex items-center justify-between">
                 <span className="text-xs text-white/30">{text.length} / 2000</span>
                 <button
                   type="submit"
                   disabled={sending || !text.trim()}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#e10600] px-5 py-2 text-sm font-semibold transition-transform enabled:hover:scale-105 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="inline-flex items-center gap-2 rounded-full bg-[var(--f1-red)] px-5 py-2 text-sm font-semibold transition-transform enabled:hover:scale-105 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   {sending ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
@@ -223,14 +223,14 @@ export function NewsComments({ item }: { item: NewsItem }) {
         <p className="mt-4 rounded-xl border border-white/10 bg-white/[0.03] p-4 text-sm text-white/60">
           <Link
             href={localePath(lang, "/login")}
-            className="font-semibold text-[#ff5a4d] hover:underline"
+            className="font-semibold text-[var(--f1-accent)] hover:underline"
           >
             {t("nav.login")}
           </Link>
           {" · "}
           <Link
             href={localePath(lang, "/register")}
-            className="font-semibold text-[#ff5a4d] hover:underline"
+            className="font-semibold text-[var(--f1-accent)] hover:underline"
           >
             {t("nav.register")}
           </Link>
@@ -304,7 +304,7 @@ export function NewsComments({ item }: { item: NewsItem }) {
                 className={cn(
                   "mt-3 inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs transition-all",
                   comment.likedByMe
-                    ? "border-[#e10600]/50 bg-[#e10600]/12 text-[#ff6b66]"
+                    ? "border-[var(--f1-red)]/50 bg-[var(--f1-red)]/12 text-[var(--f1-accent)]"
                     : "border-white/10 text-white/45 enabled:hover:border-white/30 enabled:hover:text-white/80",
                   !canWrite && "cursor-not-allowed opacity-60",
                 )}

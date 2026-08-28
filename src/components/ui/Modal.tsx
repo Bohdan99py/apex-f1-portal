@@ -48,7 +48,7 @@ export function Modal({ open, onClose, children, className, labelledBy }: Props)
         aria-modal="true"
         aria-labelledby={labelledBy}
         className={cn(
-          "animate-modal-pop relative z-10 max-h-[92vh] w-full overflow-y-auto rounded-t-3xl border border-white/10 bg-[#101017] shadow-[0_30px_120px_-20px_rgba(225,6,0,0.35)] sm:max-w-3xl sm:rounded-3xl",
+          "animate-modal-pop relative z-10 max-h-[92vh] w-full overflow-y-auto rounded-t-3xl border border-white/10 bg-[var(--f1-surface)] shadow-[0_30px_120px_-20px_rgba(225,6,0,0.35)] sm:max-w-3xl sm:rounded-3xl",
           className,
         )}
       >
@@ -56,7 +56,7 @@ export function Modal({ open, onClose, children, className, labelledBy }: Props)
           type="button"
           onClick={onClose}
           aria-label={t("common.close")}
-          className="absolute right-4 top-4 z-20 rounded-full border border-white/15 bg-black/50 p-2 text-white/70 transition-all hover:scale-110 hover:border-[#e10600] hover:text-white"
+          className="absolute right-4 top-4 z-20 rounded-full border border-white/15 bg-black/50 p-2 text-white/70 transition-all hover:scale-110 hover:border-[var(--f1-red)] hover:text-white"
         >
           <X className="h-4 w-4" />
         </button>

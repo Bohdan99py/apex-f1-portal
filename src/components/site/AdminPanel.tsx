@@ -127,7 +127,7 @@ export function AdminPanel() {
             className={cn(
               "rounded-lg px-4 py-2 text-sm font-semibold transition-all duration-300",
               tab === item
-                ? "bg-[#e10600] text-white shadow-lg shadow-[#e10600]/25"
+                ? "bg-[var(--f1-red)] text-white shadow-lg shadow-[var(--f1-red)]/25"
                 : "text-white/50 hover:text-white",
             )}
           >

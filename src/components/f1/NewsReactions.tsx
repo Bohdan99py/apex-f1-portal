@@ -90,7 +90,7 @@ export function NewsReactions({ newsKey }: { newsKey: string }) {
             className={cn(
               "inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm transition-all duration-200",
               active
-                ? "border-[#e10600]/60 bg-[#e10600]/15 text-white"
+                ? "border-[var(--f1-red)]/60 bg-[var(--f1-red)]/15 text-white"
                 : "border-white/10 bg-white/[0.03] text-white/60 enabled:hover:-translate-y-0.5 enabled:hover:border-white/30",
               !canWrite && "cursor-not-allowed opacity-70",
             )}

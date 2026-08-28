@@ -3,16 +3,26 @@
 :root {
   --header-h: clamp(3.75rem, 3.2rem + 1vw, 4.5rem);
   --f1-red: #e10600;
+  --f1-red-deep: #7a0300;
+  --f1-accent: #ff5a4d;
   --f1-carbon: #0b0b0f;
+  --f1-surface: #101017;
   --f1-ink: #12121a;
+  --f1-border: rgba(255, 255, 255, 0.12);
+  --f1-font: var(--font-sans), system-ui, sans-serif;
+  --f1-font-scale: 1;
+  --f1-anim: 1;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    font-size: calc(100% * var(--f1-font-scale));
   }
   body {
-    @apply bg-[#0b0b0f] text-white;
+    background: var(--f1-carbon);
+    color: #fff;
+    font-family: var(--f1-font);
     font-feature-settings:
       "rlig" 1,
       "calt" 1;
@@ -26,7 +36,7 @@
     height: 10px;
   }
   ::-webkit-scrollbar-track {
-    background: #0b0b0f;
+    background: var(--f1-carbon);
   }
   ::-webkit-scrollbar-thumb {
     background: #2a2a35;
@@ -50,7 +60,7 @@
   }
 
   .animate-fade-in {
-    animation: fade-in 0.3s ease-out forwards;
+    animation: fade-in calc(0.3s / var(--f1-anim)) ease-out forwards;
     opacity: 0;
   }
 
@@ -79,7 +89,7 @@
   }
 
   .animate-car-drive-in {
-    animation: car-drive-in 1.5s cubic-bezier(0.16, 0.9, 0.24, 1) forwards;
+    animation: car-drive-in calc(1.5s / var(--f1-anim)) cubic-bezier(0.16, 0.9, 0.24, 1) forwards;
   }
 
   @keyframes speed-line {
@@ -97,7 +107,7 @@
   }
 
   .animate-speed-line {
-    animation: speed-line 2.2s linear infinite;
+    animation: speed-line calc(2.2s / var(--f1-anim)) linear infinite;
   }
 
   @keyframes track-scroll {
@@ -110,7 +120,7 @@
   }
 
   .animate-track-scroll {
-    animation: track-scroll 2.4s linear infinite;
+    animation: track-scroll calc(2.4s / var(--f1-anim)) linear infinite;
   }
 
   @keyframes marquee-x {
@@ -123,7 +133,7 @@
   }
 
   .animate-marquee {
-    animation: marquee-x 38s linear infinite;
+    animation: marquee-x calc(38s / var(--f1-anim)) linear infinite;
   }
 
   @keyframes pulse-red {
@@ -137,7 +147,7 @@
   }
 
   .animate-pulse-red {
-    animation: pulse-red 2s ease-out infinite;
+    animation: pulse-red calc(2s / var(--f1-anim)) ease-out infinite;
   }
 
   @keyframes light-sweep {
@@ -150,7 +160,7 @@
   }
 
   .animate-light-sweep {
-    animation: light-sweep 3.6s ease-in-out infinite;
+    animation: light-sweep calc(3.6s / var(--f1-anim)) ease-in-out infinite;
   }
 
   @keyframes rise-in {
@@ -165,7 +175,7 @@
   }
 
   .animate-rise-in {
-    animation: rise-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: rise-in calc(0.55s / var(--f1-anim)) cubic-bezier(0.22, 1, 0.36, 1) forwards;
     opacity: 0;
   }
 
@@ -181,7 +191,7 @@
   }
 
   .animate-slide-in-left {
-    animation: slide-in-left 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: slide-in-left calc(0.5s / var(--f1-anim)) cubic-bezier(0.22, 1, 0.36, 1) forwards;
     opacity: 0;
   }
 
@@ -197,7 +207,7 @@
   }
 
   .animate-modal-pop {
-    animation: modal-pop 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: modal-pop calc(0.34s / var(--f1-anim)) cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 
   @keyframes backdrop-in {
@@ -210,7 +220,7 @@
   }
 
   .animate-backdrop-in {
-    animation: backdrop-in 0.25s ease-out forwards;
+    animation: backdrop-in calc(0.25s / var(--f1-anim)) ease-out forwards;
   }
 
   @keyframes dropdown-in {
@@ -225,7 +235,7 @@
   }
 
   .animate-dropdown-in {
-    animation: dropdown-in 0.18s ease-out forwards;
+    animation: dropdown-in calc(0.18s / var(--f1-anim)) ease-out forwards;
     transform-origin: top center;
   }
 
@@ -241,7 +251,7 @@
   }
 
   .animate-tyre-smoke {
-    animation: tyre-smoke 1.6s ease-out infinite;
+    animation: tyre-smoke calc(1.6s / var(--f1-anim)) ease-out infinite;
   }
 
   @keyframes wheel-spin {
@@ -254,7 +264,7 @@
   }
 
   .animate-wheel-spin {
-    animation: wheel-spin 0.5s linear infinite;
+    animation: wheel-spin calc(0.5s / var(--f1-anim)) linear infinite;
   }
 
   @keyframes flag-wave {
@@ -268,7 +278,7 @@
   }
 
   .animate-flag-wave {
-    animation: flag-wave 2.8s ease-in-out infinite;
+    animation: flag-wave calc(2.8s / var(--f1-anim)) ease-in-out infinite;
   }
 
   .checkered {
@@ -312,6 +322,15 @@
   }
   .no-scrollbar {
     scrollbar-width: none;
+  }
+
+  html[data-motion="off"] *,
+  html[data-motion="off"] *::before,
+  html[data-motion="off"] *::after {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
 
   @media (prefers-reduced-motion: reduce) {

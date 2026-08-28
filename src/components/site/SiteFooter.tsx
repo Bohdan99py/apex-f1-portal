@@ -18,7 +18,7 @@ export function SiteFooter({ lang }: { lang: Lang }) {
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.4fr_1fr_1.1fr]">
         <div>
           <div className="flex items-center gap-2.5">
-            <span className="relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-lg bg-[#e10600]">
+            <span className="relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-lg bg-[var(--f1-red)]">
               <span className="checkered absolute inset-0 opacity-25" />
               <span className="relative font-black italic">F1</span>
             </span>
@@ -42,7 +42,7 @@ export function SiteFooter({ lang }: { lang: Lang }) {
                   href={localePath(lang, link.path)}
                   className="group inline-flex items-center gap-2 text-sm text-white/60 transition-colors hover:text-white"
                 >
-                  <span className="h-px w-4 bg-[#e10600] transition-all group-hover:w-7" />
+                  <span className="h-px w-4 bg-[var(--f1-red)] transition-all group-hover:w-7" />
                   {t(lang, link.key)}
                 </Link>
               </li>

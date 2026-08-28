@@ -140,8 +140,8 @@ export function ChatRoom({ room = "paddock" }: { room?: string }) {
       <div className="flex items-center justify-between gap-3 border-b border-white/10 px-5 py-4">
         <div className="flex items-center gap-2.5">
           <span className="relative flex h-2.5 w-2.5">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#e10600] opacity-70" />
-            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#e10600]" />
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--f1-red)] opacity-70" />
+            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[var(--f1-red)]" />
           </span>
           <h2 className="text-sm font-bold uppercase tracking-[0.18em]">
             {t("chat.title")}
@@ -176,7 +176,7 @@ export function ChatRoom({ room = "paddock" }: { room?: string }) {
                 className={cn(
                   "flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold",
                   own
-                    ? "bg-gradient-to-br from-[#e10600] to-[#7a0300]"
+                    ? "bg-gradient-to-br from-[var(--f1-red)] to-[var(--f1-red-deep)]"
                     : "bg-white/10",
                 )}
               >
@@ -186,7 +186,7 @@ export function ChatRoom({ room = "paddock" }: { room?: string }) {
                 className={cn(
                   "max-w-[78%] rounded-2xl border px-4 py-2.5",
                   own
-                    ? "border-[#e10600]/35 bg-[#e10600]/10"
+                    ? "border-[var(--f1-red)]/35 bg-[var(--f1-red)]/10"
                     : "border-white/10 bg-white/[0.04]",
                 )}
               >
@@ -225,7 +225,7 @@ export function ChatRoom({ room = "paddock" }: { room?: string }) {
           </p>
         ) : user && canWrite ? (
           <form onSubmit={submit} className="flex items-center gap-3">
-            <span className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#e10600] to-[#7a0300] text-sm font-bold sm:flex">
+            <span className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[var(--f1-red)] to-[var(--f1-red-deep)] text-sm font-bold sm:flex">
               {displayNameOf(profile, user).slice(0, 1).toUpperCase()}
             </span>
             <input
@@ -233,12 +233,12 @@ export function ChatRoom({ room = "paddock" }: { room?: string }) {
               onChange={(event) => setText(event.target.value)}
               maxLength={1000}
               placeholder={t("chat.placeholder")}
-              className="flex-1 rounded-full border border-white/10 bg-white/[0.04] px-5 py-2.5 text-sm outline-none transition-colors placeholder:text-white/30 focus:border-[#e10600]/60"
+              className="flex-1 rounded-full border border-white/10 bg-white/[0.04] px-5 py-2.5 text-sm outline-none transition-colors placeholder:text-white/30 focus:border-[var(--f1-red)]/60"
             />
             <button
               type="submit"
               disabled={sending || !text.trim()}
-              className="inline-flex items-center gap-2 rounded-full bg-[#e10600] px-5 py-2.5 text-sm font-semibold transition-transform enabled:hover:scale-105 disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex items-center gap-2 rounded-full bg-[var(--f1-red)] px-5 py-2.5 text-sm font-semibold transition-transform enabled:hover:scale-105 disabled:cursor-not-allowed disabled:opacity-40"
             >
               {sending ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -252,7 +252,7 @@ export function ChatRoom({ room = "paddock" }: { room?: string }) {
           <p className="text-sm text-white/55">
             <Link
               href={localePath(lang, "/login")}
-              className="font-semibold text-[#ff5a4d] hover:underline"
+              className="font-semibold text-[var(--f1-accent)] hover:underline"
             >
               {t("nav.login")}
             </Link>{" "}

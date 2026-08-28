@@ -49,13 +49,13 @@ export function SiteHeader() {
       className={cn(
         "fixed inset-x-0 top-0 z-[100] transition-all duration-500",
         scrolled
-          ? "border-b border-white/10 bg-[#0b0b0f]/85 backdrop-blur-xl"
+          ? "border-b border-white/10 bg-[var(--f1-carbon)]/85 backdrop-blur-xl"
           : "border-b border-transparent bg-transparent",
       )}
     >
       <div className="mx-auto flex h-[var(--header-h)] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link href={href("/")} className="group flex items-center gap-2.5">
-          <span className="relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-lg bg-[#e10600]">
+          <span className="relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-lg bg-[var(--f1-red)]">
             <span className="checkered absolute inset-0 opacity-25" />
             <span className="relative font-black italic text-white">F1</span>
           </span>
@@ -84,7 +84,7 @@ export function SiteHeader() {
               {t(item.key)}
               <span
                 className={cn(
-                  "absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-[#e10600] transition-transform duration-300",
+                  "absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-[var(--f1-red)] transition-transform duration-300",
                   isActive(item.path) ? "scale-x-100" : "scale-x-0",
                 )}
               />
@@ -110,9 +110,9 @@ export function SiteHeader() {
             <div className="hidden items-center gap-2 sm:flex">
               <Link
                 href={href("/profile")}
-                className="flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] py-1.5 pl-1.5 pr-3.5 text-sm transition-colors hover:border-[#e10600]/60"
+                className="flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] py-1.5 pl-1.5 pr-3.5 text-sm transition-colors hover:border-[var(--f1-red)]/60"
               >
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-[#e10600] to-[#7a0300] text-xs font-bold">
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-[var(--f1-red)] to-[var(--f1-red-deep)] text-xs font-bold">
                   {displayNameOf(profile, user).slice(0, 1).toUpperCase()}
                 </span>
                 <span className="max-w-[120px] truncate text-white/85">
@@ -126,7 +126,7 @@ export function SiteHeader() {
                   router.refresh();
                 }}
                 aria-label={t("nav.logout")}
-                className="rounded-full border border-white/12 p-2 text-white/55 transition-colors hover:border-[#e10600]/60 hover:text-white"
+                className="rounded-full border border-white/12 p-2 text-white/55 transition-colors hover:border-[var(--f1-red)]/60 hover:text-white"
               >
                 <LogOut className="h-4 w-4" />
               </button>
@@ -141,7 +141,7 @@ export function SiteHeader() {
               </Link>
               <Link
                 href={href("/register")}
-                className="rounded-full bg-[#e10600] px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-[#e10600]/25 transition-transform hover:scale-105"
+                className="rounded-full bg-[var(--f1-red)] px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-[var(--f1-red)]/25 transition-transform hover:scale-105"
               >
                 {t("nav.register")}
               </Link>
@@ -160,7 +160,7 @@ export function SiteHeader() {
       </div>
 
       {open ? (
-        <div className="animate-dropdown-in border-t border-white/10 bg-[#0b0b0f]/97 px-4 py-4 backdrop-blur-xl lg:hidden">
+        <div className="animate-dropdown-in border-t border-white/10 bg-[var(--f1-carbon)]/97 px-4 py-4 backdrop-blur-xl lg:hidden">
           <nav className="flex flex-col gap-1">
             {NAV.map((item, index) => (
               <Link
@@ -170,7 +170,7 @@ export function SiteHeader() {
                 className={cn(
                   "animate-slide-in-left rounded-lg border-l-2 px-3 py-2.5 text-sm font-medium",
                   isActive(item.path)
-                    ? "border-[#e10600] bg-white/[0.05] text-white"
+                    ? "border-[var(--f1-red)] bg-white/[0.05] text-white"
                     : "border-transparent text-white/60",
                 )}
               >
@@ -218,7 +218,7 @@ export function SiteHeader() {
                 </Link>
                 <Link
                   href={href("/register")}
-                  className="flex-1 rounded-lg bg-[#e10600] py-2.5 text-center text-sm font-semibold"
+                  className="flex-1 rounded-lg bg-[var(--f1-red)] py-2.5 text-center text-sm font-semibold"
                 >
                   {t("nav.register")}
                 </Link>

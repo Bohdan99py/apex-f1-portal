@@ -45,6 +45,31 @@ export type Race = {
   image: string;
 };
 
+export type ResultRow = {
+  driverId: string;
+  position: number;
+  gap: Localized;
+};
+
+export type RaceResult = {
+  round: number;
+  laps: number;
+  pole: string;
+  fastestLap: string;
+  podium: ResultRow[];
+  note: Localized;
+};
+
+export type HighlightKind = "season" | "classic";
+
+export type Highlight = {
+  id: string;
+  kind: HighlightKind;
+  title: Localized;
+  note: Localized;
+  query: string;
+};
+
 export type NewsItem = {
   id: string;
   title: string;

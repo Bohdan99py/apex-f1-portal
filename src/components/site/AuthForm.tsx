@@ -133,7 +133,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
                   onChange={(event) => setDisplayName(event.target.value)}
                   maxLength={40}
                   placeholder={t("auth.namePlaceholder")}
-                  className="w-full rounded-xl border border-white/10 bg-white/[0.04] py-2.5 pl-10 pr-4 text-sm outline-none transition-colors placeholder:text-white/25 focus:border-[#e10600]/60"
+                  className="w-full rounded-xl border border-white/10 bg-white/[0.04] py-2.5 pl-10 pr-4 text-sm outline-none transition-colors placeholder:text-white/25 focus:border-[var(--f1-red)]/60"
                 />
               </span>
             </label>
@@ -151,7 +151,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
                 placeholder="racer@example.com"
-                className="w-full rounded-xl border border-white/10 bg-white/[0.04] py-2.5 pl-10 pr-4 text-sm outline-none transition-colors placeholder:text-white/25 focus:border-[#e10600]/60"
+                className="w-full rounded-xl border border-white/10 bg-white/[0.04] py-2.5 pl-10 pr-4 text-sm outline-none transition-colors placeholder:text-white/25 focus:border-[var(--f1-red)]/60"
               />
             </span>
           </label>
@@ -169,7 +169,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
                 placeholder={t("auth.passwordHint")}
-                className="w-full rounded-xl border border-white/10 bg-white/[0.04] py-2.5 pl-10 pr-4 text-sm outline-none transition-colors placeholder:text-white/25 focus:border-[#e10600]/60"
+                className="w-full rounded-xl border border-white/10 bg-white/[0.04] py-2.5 pl-10 pr-4 text-sm outline-none transition-colors placeholder:text-white/25 focus:border-[var(--f1-red)]/60"
               />
             </span>
           </label>
@@ -198,7 +198,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
         <button
           type="submit"
           disabled={busy}
-          className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#e10600] py-3 text-sm font-bold shadow-lg shadow-[#e10600]/25 transition-transform enabled:hover:scale-[1.02] disabled:opacity-50"
+          className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--f1-red)] py-3 text-sm font-bold shadow-lg shadow-[var(--f1-red)]/25 transition-transform enabled:hover:scale-[1.02] disabled:opacity-50"
         >
           {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
           {mode === "login" ? t("auth.submitLogin") : t("auth.submitRegister")}
@@ -210,7 +210,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
               {t("auth.noAccount")}{" "}
               <Link
                 href={localePath(lang, "/register")}
-                className="font-semibold text-[#ff5a4d] hover:underline"
+                className="font-semibold text-[var(--f1-accent)] hover:underline"
               >
                 {t("nav.register")}
               </Link>
@@ -220,7 +220,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
               {t("auth.hasAccount")}{" "}
               <Link
                 href={localePath(lang, "/login")}
-                className="font-semibold text-[#ff5a4d] hover:underline"
+                className="font-semibold text-[var(--f1-accent)] hover:underline"
               >
                 {t("nav.login")}
               </Link>

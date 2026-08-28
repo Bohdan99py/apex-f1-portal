@@ -18,7 +18,7 @@ export default async function ProfilePage({
   return (
     <div className="mx-auto max-w-6xl px-4 pb-24 pt-[calc(var(--header-h)+3rem)] sm:px-6">
       <header className="mb-10">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#ff5a4d]">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[var(--f1-accent)]">
           {t(lang, "profile.kicker")}
         </p>
         <h1 className="mt-3 text-4xl font-black sm:text-5xl">

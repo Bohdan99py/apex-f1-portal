@@ -94,14 +94,14 @@ export function CustomSelect({
         className={cn(
           "group flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-2.5 text-left text-sm transition-all duration-300",
           open
-            ? "border-[#e10600]/70 bg-white/[0.07] shadow-[0_0_0_4px_rgba(225,6,0,0.12)]"
+            ? "border-[var(--f1-red)]/70 bg-white/[0.07] shadow-[0_0_0_4px_rgba(225,6,0,0.12)]"
             : "border-white/10 bg-white/[0.03] hover:border-white/25 hover:bg-white/[0.06]",
         )}
       >
         <span className="flex min-w-0 items-center gap-2.5">
           <span
             className="h-2.5 w-2.5 shrink-0 rounded-full transition-transform duration-300 group-hover:scale-125"
-            style={{ background: selected?.color ?? "#e10600" }}
+            style={{ background: selected?.color ?? "var(--f1-red)" }}
           />
           <span className="truncate font-medium text-white/90">
             {selected?.label ?? placeholder}
@@ -110,7 +110,7 @@ export function CustomSelect({
         <ChevronDown
           className={cn(
             "h-4 w-4 shrink-0 text-white/50 transition-transform duration-300",
-            open && "rotate-180 text-[#e10600]",
+            open && "rotate-180 text-[var(--f1-red)]",
           )}
         />
       </button>
@@ -119,7 +119,7 @@ export function CustomSelect({
         <div
           id={listId}
           role="listbox"
-          className="animate-dropdown-in absolute left-0 right-0 top-[calc(100%+8px)] z-50 max-h-72 overflow-y-auto rounded-xl border border-white/10 bg-[#12121a]/95 p-1.5 shadow-2xl shadow-black/60 backdrop-blur-xl"
+          className="animate-dropdown-in absolute left-0 right-0 top-[calc(100%+8px)] z-50 max-h-72 overflow-y-auto rounded-xl border border-white/10 bg-[var(--f1-ink)]/95 p-1.5 shadow-2xl shadow-black/60 backdrop-blur-xl"
         >
           {options.map((option, index) => {
             const isSelected = option.value === value;
@@ -141,7 +141,7 @@ export function CustomSelect({
                 <span className="flex min-w-0 items-center gap-2.5">
                   <span
                     className="h-6 w-[3px] shrink-0 rounded-full"
-                    style={{ background: option.color ?? "#e10600" }}
+                    style={{ background: option.color ?? "var(--f1-red)" }}
                   />
                   <span className="truncate">{option.label}</span>
                 </span>
@@ -150,7 +150,7 @@ export function CustomSelect({
                     <span className="text-xs text-white/35">{option.hint}</span>
                   ) : null}
                   {isSelected ? (
-                    <Check className="h-4 w-4 text-[#e10600]" />
+                    <Check className="h-4 w-4 text-[var(--f1-red)]" />
                   ) : null}
                 </span>
               </button>

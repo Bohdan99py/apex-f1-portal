@@ -47,7 +47,7 @@ export function StandingsBoard() {
               className={cn(
                 "rounded-lg px-4 py-2 text-sm font-semibold transition-all duration-300",
                 tab === item.key
-                  ? "bg-[#e10600] text-white shadow-lg shadow-[#e10600]/25"
+                  ? "bg-[var(--f1-red)] text-white shadow-lg shadow-[var(--f1-red)]/25"
                   : "text-white/50 hover:text-white",
               )}
             >
@@ -79,13 +79,13 @@ export function StandingsBoard() {
               >
                 <span
                   className="absolute inset-y-0 left-0 w-1.5"
-                  style={{ background: driverTeam?.color ?? "#e10600" }}
+                  style={{ background: driverTeam?.color ?? "var(--f1-red)" }}
                 />
                 <div
                   className="absolute inset-y-0 left-0 opacity-[0.12] transition-all duration-700"
                   style={{
                     width: `${(driver.points / maxDriverPoints) * 100}%`,
-                    background: `linear-gradient(90deg, ${driverTeam?.color ?? "#e10600"}, transparent)`,
+                    background: `linear-gradient(90deg, ${driverTeam?.color ?? "var(--f1-red)"}, transparent)`,
                   }}
                 />
 

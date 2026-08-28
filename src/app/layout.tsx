@@ -58,7 +58,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="uk" suppressHydrationWarning>
       <body
         className={cn(
-          "min-h-screen bg-[#0b0b0f] font-sans antialiased text-white",
+          "min-h-screen bg-[var(--f1-carbon)] font-sans antialiased text-white",
           fontSans.variable,
         )}
       >

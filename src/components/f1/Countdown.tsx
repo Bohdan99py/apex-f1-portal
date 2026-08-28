@@ -50,7 +50,7 @@ export function Countdown({ target, labelKey = "countdown.title" }: Props) {
             key={unit.key}
             className="relative overflow-hidden rounded-xl border border-white/10 bg-white/[0.04] px-2 py-3 text-center"
           >
-            <span className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#e10600] to-transparent" />
+            <span className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--f1-red)] to-transparent" />
             <span className="block font-mono text-2xl font-bold tabular-nums text-white sm:text-3xl">
               {live ? String(value[unit.key]).padStart(2, "0") : "--"}
             </span>

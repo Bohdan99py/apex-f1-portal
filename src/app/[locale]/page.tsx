@@ -59,7 +59,7 @@ export default async function HomePage({
                 {driver.shortName}
               </span>
               <span>{driver.flag}</span>
-              <span className="font-mono text-[#e10600]">{driver.points}</span>
+              <span className="font-mono text-[var(--f1-red)]">{driver.points}</span>
               <span
                 className="h-3 w-3 rounded-full"
                 style={{ background: teamById(driver.teamId)?.color }}
@@ -72,7 +72,7 @@ export default async function HomePage({
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
         <Reveal className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.28em] text-[#ff5a4d]">
+            <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.28em] text-[var(--f1-accent)]">
               <Flame className="h-3.5 w-3.5" />
               {t(lang, "home.newsKicker")}
             </p>
@@ -85,7 +85,7 @@ export default async function HomePage({
           </div>
           <Link
             href={href("/news")}
-            className="group inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-sm font-semibold transition-colors hover:border-[#e10600]/60"
+            className="group inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-sm font-semibold transition-colors hover:border-[var(--f1-red)]/60"
           >
             {t(lang, "home.allNews")}
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -100,7 +100,7 @@ export default async function HomePage({
       <section className="border-y border-white/10 bg-[#0e0e14]">
         <div className="mx-auto grid max-w-7xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2">
           <Reveal>
-            <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.28em] text-[#ff5a4d]">
+            <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.28em] text-[var(--f1-accent)]">
               <Trophy className="h-3.5 w-3.5" />
               {t(lang, "home.championship", { season: SEASON })}
             </p>
@@ -154,7 +154,7 @@ export default async function HomePage({
 
             <Link
               href={href("/standings")}
-              className="group mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#ff5a4d]"
+              className="group mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[var(--f1-accent)]"
             >
               {t(lang, "home.fullTable")}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -174,7 +174,7 @@ export default async function HomePage({
                 <li
                   key={item.round}
                   style={{ animationDelay: `${index * 70}ms` }}
-                  className="animate-rise-in group flex items-center gap-4 rounded-xl border border-white/10 bg-white/[0.03] p-4 transition-colors hover:border-[#e10600]/40"
+                  className="animate-rise-in group flex items-center gap-4 rounded-xl border border-white/10 bg-white/[0.03] p-4 transition-colors hover:border-[var(--f1-red)]/40"
                 >
                   <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-white/[0.06] font-mono text-lg font-black">
                     {String(item.round).padStart(2, "0")}
@@ -199,7 +199,7 @@ export default async function HomePage({
 
             <Link
               href={href("/calendar")}
-              className="group mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#ff5a4d]"
+              className="group mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[var(--f1-accent)]"
             >
               {t(lang, "home.wholeSeason", { count: CALENDAR.length })}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -209,11 +209,11 @@ export default async function HomePage({
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
-        <Reveal className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#1a0405] via-[#0e0e14] to-[#0b0b0f] p-8 sm:p-12">
+        <Reveal className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#1a0405] via-[#0e0e14] to-[var(--f1-carbon)] p-8 sm:p-12">
           <span className="animate-light-sweep pointer-events-none absolute -inset-y-16 left-0 w-40 bg-gradient-to-r from-transparent via-white/8 to-transparent" />
           <div className="relative grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
             <div>
-              <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.28em] text-[#ff5a4d]">
+              <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.28em] text-[var(--f1-accent)]">
                 <MessagesSquare className="h-3.5 w-3.5" />
                 {t(lang, "home.communityKicker")}
               </p>
@@ -226,7 +226,7 @@ export default async function HomePage({
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
                   href={href("/register")}
-                  className="rounded-full bg-[#e10600] px-6 py-3 text-sm font-semibold shadow-lg shadow-[#e10600]/25 transition-transform hover:scale-105"
+                  className="rounded-full bg-[var(--f1-red)] px-6 py-3 text-sm font-semibold shadow-lg shadow-[var(--f1-red)]/25 transition-transform hover:scale-105"
                 >
                   {t(lang, "home.createAccount")}
                 </Link>

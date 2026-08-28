@@ -92,7 +92,7 @@ export function NewsFeed({ items, topics, compact = false }: Props) {
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder={t("news.searchPlaceholder")}
-              className="w-full rounded-xl border border-white/10 bg-white/[0.03] py-2.5 pl-10 pr-4 text-sm outline-none transition-colors placeholder:text-white/30 focus:border-[#e10600]/60"
+              className="w-full rounded-xl border border-white/10 bg-white/[0.03] py-2.5 pl-10 pr-4 text-sm outline-none transition-colors placeholder:text-white/30 focus:border-[var(--f1-red)]/60"
             />
           </label>
 
@@ -128,7 +128,7 @@ export function NewsFeed({ items, topics, compact = false }: Props) {
                 className={cn(
                   "rounded-lg p-2 transition-colors",
                   view === mode
-                    ? "bg-[#e10600] text-white"
+                    ? "bg-[var(--f1-red)] text-white"
                     : "text-white/45 hover:text-white",
                 )}
               >
@@ -169,7 +169,7 @@ export function NewsFeed({ items, topics, compact = false }: Props) {
             onClick={() => setOpenItem(item)}
             style={{ animationDelay: `${Math.min(index, 12) * 55}ms` }}
             className={cn(
-              "animate-rise-in group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] text-left transition-all duration-300 hover:-translate-y-1 hover:border-[#e10600]/50 hover:shadow-[0_20px_60px_-20px_rgba(225,6,0,0.45)]",
+              "animate-rise-in group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] text-left transition-all duration-300 hover:-translate-y-1 hover:border-[var(--f1-red)]/50 hover:shadow-[0_20px_60px_-20px_rgba(225,6,0,0.45)]",
               view === "list" && "flex items-stretch gap-0",
             )}
           >
@@ -190,14 +190,14 @@ export function NewsFeed({ items, topics, compact = false }: Props) {
                 sizes="(max-width: 640px) 100vw, 420px"
                 className="object-cover transition-transform duration-700 group-hover:scale-110"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0b0b0f] via-transparent to-transparent opacity-80" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[var(--f1-carbon)] via-transparent to-transparent opacity-80" />
               <span className="absolute left-3 top-3 rounded-full bg-black/60 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/80 backdrop-blur">
                 {item.tags[0]}
               </span>
             </div>
 
             <div className={cn("p-4", view === "list" && "flex-1 py-4 pr-5")}>
-              <h3 className="text-balance line-clamp-2 text-[15px] font-bold leading-snug text-white transition-colors group-hover:text-[#ff5a4d]">
+              <h3 className="text-balance line-clamp-2 text-[15px] font-bold leading-snug text-white transition-colors group-hover:text-[var(--f1-accent)]">
                 {item.title}
               </h3>
               <p
@@ -209,7 +209,7 @@ export function NewsFeed({ items, topics, compact = false }: Props) {
                 {item.summary}
               </p>
               <div className="mt-3 flex items-center gap-2 text-[11px] uppercase tracking-[0.14em] text-white/30">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#e10600]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--f1-red)]" />
                 {item.approxDate
                   ? t("news.fresh")
                   : timeAgo(item.publishedAt, lang)}
@@ -219,7 +219,7 @@ export function NewsFeed({ items, topics, compact = false }: Props) {
               </div>
             </div>
 
-            <span className="pointer-events-none absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-[#e10600] to-transparent transition-transform duration-500 group-hover:scale-x-100" />
+            <span className="pointer-events-none absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-[var(--f1-red)] to-transparent transition-transform duration-500 group-hover:scale-x-100" />
           </button>
         ))}
       </div>
