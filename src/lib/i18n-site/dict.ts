@@ -205,6 +205,7 @@ export const DICT = {
   },
   "community.tabChat": { uk: "Чат падока", en: "Paddock chat" },
   "community.tabPoll": { uk: "Прогноз на етап", en: "Race prediction" },
+  "community.tabQuiz": { uk: "Вікторина", en: "Quiz" },
   "community.tabPulse": { uk: "Пульс спільноти", en: "Community pulse" },
 
   "poll.kicker": { uk: "Хто виграє наступний Гран-прі", en: "Who wins the next Grand Prix" },
@@ -214,6 +215,19 @@ export const DICT = {
   "poll.changeHint": { uk: "Твій голос зараховано. Натисни іншого пілота, щоб змінити вибір.", en: "Your vote is in. Tap another driver to change it." },
   "poll.loadError": { uk: "Не вдалося завантажити голоси. Виконай sql-supabase/08-poll-votes.sql.", en: "Could not load the votes. Run sql-supabase/08-poll-votes.sql." },
   "poll.saveError": { uk: "Голос не зарахувався. Перевір політики RLS.", en: "The vote was not saved. Check the RLS policies." },
+
+  "poll.championKicker": { uk: "Довгий прогноз", en: "The long call" },
+  "poll.championTitle": { uk: "Чемпіон сезону {season}", en: "{season} champion" },
+  "poll.championMeta": { uk: "Шість перших у заліку після дванадцяти етапів.", en: "The top six in the standings after twelve rounds." },
+  "poll.circuitKicker": { uk: "Смак сезону", en: "Taste of the season" },
+  "poll.circuitTitle": { uk: "Найкраща траса календаря", en: "Best circuit on the calendar" },
+  "poll.circuitMeta": { uk: "Шість трас, навколо яких найбільше суперечок.", en: "The six circuits people argue about most." },
+
+  "quiz.kicker": { uk: "Перевір себе", en: "Test yourself" },
+  "quiz.title": { uk: "Вікторина про сезон", en: "Season quiz" },
+  "quiz.progress": { uk: "Відповідей: {done} з {total}", en: "Answered: {done} of {total}" },
+  "quiz.result": { uk: "Готово: {score} правильних із {total}", en: "Done: {score} correct out of {total}" },
+  "quiz.restart": { uk: "Пройти ще раз", en: "Play again" },
 
   "pulse.members": { uk: "Уболівальників", en: "Fans" },
   "pulse.picked": { uk: "Обрали команду", en: "Picked a team" },

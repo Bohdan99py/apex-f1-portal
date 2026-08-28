@@ -1,36 +1,50 @@
 "use client";
 
-import { Check, Loader2, Trophy } from "lucide-react";
+import { Check, Loader2 } from "lucide-react";
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { PhotoSlot } from "@/components/f1/PhotoSlot";
+import { type ReactNode, useCallback, useEffect, useState } from "react";
 import { useAuth } from "@/contexts/auth-context";
 import { useLang } from "@/contexts/lang-context";
-import { DRIVERS, driverImage, nextRace, teamById } from "@/lib/f1/data";
-import { formatRaceRange } from "@/lib/f1/format";
-import { loc } from "@/lib/f1/types";
 import { localePath } from "@/lib/i18n-site/path";
 import { getBrowserSupabase } from "@/lib/supabase/client";
 import { TABLES } from "@/lib/supabase/tables";
 import { cn } from "@/lib/utils";
 
-const CANDIDATES = 8;
+export type PollOption = {
+  id: string;
+  label: string;
+  sub?: string;
+  color: string;
+  media?: ReactNode;
+};
 
-export function RacePrediction() {
+type Props = {
+  pollKey: string;
+  kicker: string;
+  title: string;
+  meta?: string;
+  icon: ReactNode;
+  options: PollOption[];
+};
+
+export function PollCard({
+  pollKey,
+  kicker,
+  title,
+  meta,
+  icon,
+  options,
+}: Props) {
   const supabase = getBrowserSupabase();
   const { lang, t } = useLang();
   const { user, configured, canWrite } = useAuth();
   const [votes, setVotes] = useState<{ option_id: string; user_id: string }[]>([]);
   const [loading, setLoading] = useState(true);
-  const [saving, setSaving] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const race = useMemo(() => nextRace(), []);
-  const pollKey = race ? `winner-r${race.round}` : null;
-  const candidates = useMemo(() => DRIVERS.slice(0, CANDIDATES), []);
-
   const load = useCallback(async () => {
-    if (!supabase || !pollKey) {
+    if (!supabase) {
       setLoading(false);
       return;
     }
@@ -56,16 +70,16 @@ export function RacePrediction() {
   const total = votes.length;
   const myVote = user ? votes.find((row) => row.user_id === user.id) : undefined;
 
-  const vote = async (driverId: string) => {
-    if (!supabase || !user || !canWrite || !pollKey) return;
-    setSaving(driverId);
+  const vote = async (optionId: string) => {
+    if (!supabase || !user || !canWrite) return;
+    setSaving(true);
     const { error: saveError } = await supabase
       .from(TABLES.pollVotes)
       .upsert(
-        { poll_key: pollKey, option_id: driverId, user_id: user.id },
+        { poll_key: pollKey, option_id: optionId, user_id: user.id },
         { onConflict: "poll_key,user_id" },
       );
-    setSaving(null);
+    setSaving(false);
     if (saveError) {
       setError(`${t("poll.saveError")} (${saveError.message})`);
       return;
@@ -74,22 +88,16 @@ export function RacePrediction() {
     await load();
   };
 
-  if (!race || !pollKey) return null;
-
   return (
     <section className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02]">
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 p-5">
         <div>
           <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--f1-accent)]">
-            <Trophy className="h-3.5 w-3.5" />
-            {t("poll.kicker")}
+            {icon}
+            {kicker}
           </p>
-          <h2 className="mt-2 text-lg font-black">
-            {race.flag} {loc(race.gp, lang)}
-          </h2>
-          <p className="mt-1 text-xs text-white/40">
-            {formatRaceRange(race.start, race.end, lang)} · {loc(race.circuit, lang)}
-          </p>
+          <h2 className="mt-2 text-lg font-black">{title}</h2>
+          {meta ? <p className="mt-1 text-xs text-white/40">{meta}</p> : null}
         </div>
         <span className="rounded-full border border-white/12 px-3 py-1.5 font-mono text-xs text-white/55">
           {t("poll.total", { count: total })}
@@ -103,17 +111,16 @@ export function RacePrediction() {
             {t("common.loading")}
           </p>
         ) : (
-          candidates.map((driver) => {
-            const team = teamById(driver.teamId);
-            const count = votes.filter((row) => row.option_id === driver.id).length;
+          options.map((option) => {
+            const count = votes.filter((row) => row.option_id === option.id).length;
             const share = total ? Math.round((count / total) * 100) : 0;
-            const mine = myVote?.option_id === driver.id;
+            const mine = myVote?.option_id === option.id;
             return (
               <button
-                key={driver.id}
+                key={option.id}
                 type="button"
-                disabled={!user || !canWrite || saving !== null}
-                onClick={() => vote(driver.id)}
+                disabled={!user || !canWrite || saving}
+                onClick={() => vote(option.id)}
                 className={cn(
                   "relative flex w-full items-center gap-3 overflow-hidden rounded-xl border p-2.5 text-left transition-all duration-300",
                   mine
@@ -126,26 +133,28 @@ export function RacePrediction() {
                   className="absolute inset-y-0 left-0 transition-all duration-700"
                   style={{
                     width: `${share}%`,
-                    background: `linear-gradient(90deg, ${team?.color ?? "var(--f1-red)"}26, transparent)`,
+                    background: `linear-gradient(90deg, ${option.color}26, transparent)`,
                   }}
                 />
-                <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-lg">
-                  <PhotoSlot
-                    imageKey={`driver:${driver.id}`}
-                    src={driverImage(driver.id)}
-                    alt={loc(driver.name, lang)}
-                    sizes="40px"
-                    color={team?.color ?? "var(--f1-red)"}
-                    badge={driver.shortName}
+                {option.media ? (
+                  <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-lg">
+                    {option.media}
+                  </span>
+                ) : (
+                  <span
+                    className="relative h-2.5 w-2.5 shrink-0 rounded-full"
+                    style={{ background: option.color }}
                   />
-                </span>
+                )}
                 <span className="relative min-w-0 flex-1">
                   <span className="block truncate text-sm font-semibold">
-                    {driver.flag} {loc(driver.name, lang)}
+                    {option.label}
                   </span>
-                  <span className="block truncate text-[11px] text-white/40">
-                    {team?.name}
-                  </span>
+                  {option.sub ? (
+                    <span className="block truncate text-[11px] text-white/40">
+                      {option.sub}
+                    </span>
+                  ) : null}
                 </span>
                 <span className="relative flex shrink-0 items-center gap-2">
                   {mine ? (
@@ -162,7 +171,7 @@ export function RacePrediction() {
         )}
       </div>
 
-      <footer className="border-t border-white/10 p-5 pt-4">
+      <footer className="border-t border-white/10 px-5 py-4">
         {!configured ? (
           <p className="text-xs text-amber-300/80">{t("supabase.missingShort")}</p>
         ) : !user ? (

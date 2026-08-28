@@ -1,19 +1,21 @@
 "use client";
 
-import { Activity, MessagesSquare, Trophy } from "lucide-react";
+import { Activity, Brain, MessagesSquare, Trophy } from "lucide-react";
 import { useState } from "react";
 import { ChatRoom } from "@/components/f1/ChatRoom";
 import { CommunityPulse } from "@/components/f1/CommunityPulse";
-import { RacePrediction } from "@/components/f1/RacePrediction";
+import { F1Quiz } from "@/components/f1/F1Quiz";
+import { PollBoard } from "@/components/f1/PollBoard";
 import { useLang } from "@/contexts/lang-context";
 import type { DictKey } from "@/lib/i18n-site/dict";
 import { cn } from "@/lib/utils";
 
-type TabId = "chat" | "poll" | "pulse";
+type TabId = "chat" | "poll" | "quiz" | "pulse";
 
 const TABS: { id: TabId; key: DictKey; icon: typeof MessagesSquare }[] = [
   { id: "chat", key: "community.tabChat", icon: MessagesSquare },
   { id: "poll", key: "community.tabPoll", icon: Trophy },
+  { id: "quiz", key: "community.tabQuiz", icon: Brain },
   { id: "pulse", key: "community.tabPulse", icon: Activity },
 ];
 
@@ -43,7 +45,8 @@ export function CommunityBoard() {
       </div>
 
       {tab === "chat" ? <ChatRoom /> : null}
-      {tab === "poll" ? <RacePrediction /> : null}
+      {tab === "poll" ? <PollBoard /> : null}
+      {tab === "quiz" ? <F1Quiz /> : null}
       {tab === "pulse" ? <CommunityPulse /> : null}
     </div>
   );
