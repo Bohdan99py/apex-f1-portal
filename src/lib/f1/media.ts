@@ -203,6 +203,12 @@ export const DRIVER_PHOTOS: Record<string, MediaAsset> = {
     license: "CC BY-SA 4.0",
     page: "https://commons.wikimedia.org/wiki/File:2025_Japan_GP_-_Aston_Martin_-_Lance_Stroll_-_Fanzone_Stage_(cropped).jpg",
   },
+  tsunoda: {
+    url: "/f1/drivers/tsunoda.jpg",
+    author: "Yu Chu Chin",
+    license: "CC BY-SA 4.0",
+    page: "https://commons.wikimedia.org/wiki/File:Yuki_Tsunoda_at_the_Melbourne_Walk_during_the_2026_Australian_Grand_Prix_(028A8096).jpg",
+  },
   perez: {
     url: "/f1/drivers/perez.jpg",
     author: "XaviYuahanda",

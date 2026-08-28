@@ -3,7 +3,6 @@
 import {
   ArrowLeft,
   CalendarDays,
-  CloudSun,
   Flag,
   MapPin,
   PlayCircle,
@@ -16,19 +15,19 @@ import { useState } from "react";
 import { Countdown } from "@/components/f1/Countdown";
 import { PhotoSlot } from "@/components/f1/PhotoSlot";
 import { useLang } from "@/contexts/lang-context";
+import { calendarRace } from "@/lib/f1/calendar";
 import { circuitFacts } from "@/lib/f1/circuits";
 import { CALENDAR, driverById, driverImage, teamById } from "@/lib/f1/data";
 import { formatRaceRange } from "@/lib/f1/format";
 import {
   raceHighlights,
-  raceResult,
   youtubeEmbedUrl,
   youtubeIdFrom,
   youtubeThumb,
 } from "@/lib/f1/results";
 import { roundResult } from "@/lib/f1/season";
 import { type Highlight, loc } from "@/lib/f1/types";
-import { raceWeather, weekendSessions } from "@/lib/f1/weekend";
+import { weekendSessions } from "@/lib/f1/weekend";
 import { localePath } from "@/lib/i18n-site/path";
 import { useLabMedia } from "@/lib/lab/client";
 import { cn } from "@/lib/utils";
@@ -41,17 +40,16 @@ export function RaceReport({ round }: { round: number }) {
   const [playingId, setPlayingId] = useState<string | null>(null);
 
   const race = CALENDAR.find((item) => item.round === round);
+  const entry = calendarRace(round);
   const result = roundResult(round);
-  const report = raceResult(round);
-  const facts = circuitFacts(round);
-  const weather = raceWeather(round);
+  const facts = entry ? circuitFacts(entry.circuitId) : undefined;
   const highlights = raceHighlights(round, lang);
 
-  if (!race) return null;
+  if (!race || !entry) return null;
 
   const today = new Date().toISOString().slice(0, 10);
   const isPast = race.end < today;
-  const sessions = weekendSessions(race);
+  const sessions = weekendSessions(entry);
 
   const resolveVideoId = (item: Highlight) => {
     const override = media.videoUrl(item.id, "");
@@ -130,7 +128,10 @@ export function RaceReport({ round }: { round: number }) {
             {[
               { label: t("race.length"), value: `${facts.lengthKm} ${t("race.km")}` },
               { label: t("race.turns"), value: String(facts.turns) },
-              { label: t("race.laps"), value: String(facts.laps) },
+              {
+                label: t("race.laps"),
+                value: String(result?.laps ?? facts.laps),
+              },
               { label: t("race.firstGp"), value: String(facts.firstGp) },
               {
                 label: t("race.direction"),
@@ -166,14 +167,15 @@ export function RaceReport({ round }: { round: number }) {
               key={session.id}
               className={cn(
                 "flex items-center justify-between gap-3 rounded-xl border p-3.5",
-                session.kind === "race"
+                session.id === "race"
                   ? "border-[var(--f1-red)]/40 bg-[var(--f1-red)]/[0.07]"
                   : "border-white/10 bg-white/[0.02]",
               )}
             >
               <span className="text-sm font-semibold">{loc(session.name, lang)}</span>
               <span className="font-mono text-xs text-white/45">
-                {session.date.slice(8, 10)}.{session.date.slice(5, 7)} · {session.time}
+                {session.date.slice(8, 10)}.{session.date.slice(5, 7)}
+                {session.time ? ` · ${session.time.slice(0, 5)} UTC` : ""}
               </span>
             </li>
           ))}
@@ -216,32 +218,32 @@ export function RaceReport({ round }: { round: number }) {
                 {
                   label: t("calendar.pole"),
                   value: loc(
-                    driverById(result.pole)?.name ?? { uk: "—", en: "—" },
+                    (result.pole ? driverById(result.pole)?.name : null) ?? {
+                      uk: "—",
+                      en: "—",
+                    },
                     lang,
                   ),
                 },
                 {
                   label: t("calendar.fastestLap"),
                   value: loc(
-                    driverById(result.fastestLap)?.name ?? { uk: "—", en: "—" },
+                    (result.fastestLap
+                      ? driverById(result.fastestLap)?.name
+                      : null) ?? { uk: "—", en: "—" },
                     lang,
                   ),
                 },
                 {
-                  label: t("race.weather"),
-                  value: weather
-                    ? `${loc(weather.condition, lang)} · ${weather.air}°C`
-                    : "—",
+                  label: t("race.laps"),
+                  value: String(result.laps),
                 },
               ].map((row) => (
                 <div
                   key={row.label}
                   className="rounded-2xl border border-white/10 bg-white/[0.03] p-4"
                 >
-                  <dt className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.18em] text-white/35">
-                    {row.label === t("race.weather") ? (
-                      <CloudSun className="h-3 w-3" />
-                    ) : null}
+                  <dt className="text-[10px] uppercase tracking-[0.18em] text-white/35">
                     {row.label}
                   </dt>
                   <dd className="mt-1.5 text-sm font-semibold">{row.value}</dd>
@@ -249,12 +251,6 @@ export function RaceReport({ round }: { round: number }) {
               ))}
             </dl>
           </section>
-
-          {report ? (
-            <p className="mt-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-sm leading-relaxed text-white/60">
-              {loc(report.note, lang)}
-            </p>
-          ) : null}
 
           <section className="mt-8">
             <h2 className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-white/40">
@@ -270,6 +266,7 @@ export function RaceReport({ round }: { round: number }) {
                     <th className="p-3 font-medium">{t("standings.teams")}</th>
                     <th className="p-3 text-center font-medium">{t("race.grid")}</th>
                     <th className="p-3 text-center font-medium">{t("race.gained")}</th>
+                    <th className="p-3 font-medium">{t("race.result")}</th>
                     <th className="p-3 text-right font-medium">{t("common.points")}</th>
                   </tr>
                 </thead>
@@ -312,11 +309,7 @@ export function RaceReport({ round }: { round: number }) {
                               </span>
                             ) : null}
                           </span>
-                          {row.reason ? (
-                            <span className="mt-0.5 block text-[11px] text-white/35">
-                              {loc(row.reason, lang)}
-                            </span>
-                          ) : null}
+
                         </td>
                         <td className="p-3 text-white/50">{team?.name}</td>
                         <td className="p-3 text-center font-mono text-white/50">
@@ -332,6 +325,9 @@ export function RaceReport({ round }: { round: number }) {
                           ) : (
                             <span className="text-white/35">0</span>
                           )}
+                        </td>
+                        <td className="p-3 font-mono text-xs text-white/45">
+                          {row.gap ?? loc(row.reason, lang)}
                         </td>
                         <td className="p-3 text-right font-mono font-bold">
                           {row.points || ""}

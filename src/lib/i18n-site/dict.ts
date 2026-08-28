@@ -46,6 +46,7 @@ export const DICT = {
     en: "The number is the race finish, a dash means a retirement. Click through to the race page.",
   },
   "driver.track": { uk: "Позиція в чемпіонаті", en: "Championship position" },
+  "driver.reserve": { uk: "Резервіст", en: "Reserve" },
   "driver.fullProfile": { uk: "Повний профіль", en: "Full profile" },
 
   "nav.history": { uk: "Історія", en: "History" },
@@ -254,11 +255,11 @@ export const DICT = {
   "race.ccw": { uk: "Проти стрілки", en: "Anti-clockwise" },
   "race.schedule": { uk: "Розклад вікенду", en: "Weekend schedule" },
   "race.localTime": {
-    uk: "Час місцевий і відповідає типовому розкладу формату вікенду.",
-    en: "Local time, matching the typical schedule for this weekend format.",
+    uk: "Час за UTC — так його віддає джерело даних.",
+    en: "Times are UTC, exactly as the data source provides them.",
   },
   "race.winner": { uk: "Переможець", en: "Winner" },
-  "race.weather": { uk: "Погода", en: "Weather" },
+  "race.result": { uk: "Час / відставання", en: "Time / gap" },
   "race.classification": { uk: "Підсумкова класифікація", en: "Final classification" },
   "race.pos": { uk: "Місце", en: "Pos" },
   "race.driver": { uk: "Пілот", en: "Driver" },

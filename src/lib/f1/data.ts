@@ -1,4 +1,6 @@
+import { RACE_CALENDAR, weekendStart } from "./calendar";
 import { DRIVER_PHOTOS, TEAM_PHOTOS } from "./media";
+import { COMPLETED_ROUNDS } from "./season";
 import { driverSeasonPoints } from "./standings";
 import type {
   Driver,
@@ -10,9 +12,13 @@ import type {
 } from "./types";
 
 export const SEASON = 2026;
-export const STANDINGS_UPDATED = "2026-08-23";
-export const ROUNDS_DONE = 12;
-export const ROUNDS_TOTAL = 23;
+export const ROUNDS_DONE = COMPLETED_ROUNDS.length;
+export const ROUNDS_TOTAL = RACE_CALENDAR.length;
+
+/** Дата останнього проведеного етапу — під нею показуємо «дані станом на». */
+export const STANDINGS_UPDATED =
+  RACE_CALENDAR.find((race) => race.round === ROUNDS_DONE)?.date ??
+  RACE_CALENDAR[0].date;
 
 export function px(id: number, w = 1200): string {
   return `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
@@ -209,7 +215,7 @@ const DRIVER_BASE: DriverBase[] = [
     id: "verstappen",
     name: { uk: "Макс Ферстаппен", en: "Max Verstappen" },
     shortName: "VER",
-    number: 33,
+    number: 3,
     country: { uk: "Нідерланди", en: "Netherlands" },
     flag: "🇳🇱",
     teamId: "redbull",
@@ -350,6 +356,16 @@ const DRIVER_BASE: DriverBase[] = [
     teamId: "astonmartin",
   },
   {
+    id: "tsunoda",
+    name: { uk: "Юкі Цунода", en: "Yuki Tsunoda" },
+    shortName: "TSU",
+    number: 22,
+    country: { uk: "Японія", en: "Japan" },
+    flag: "🇯🇵",
+    teamId: "racingbulls",
+    reserve: true,
+  },
+  {
     id: "perez",
     name: { uk: "Серхіо Перес", en: "Sergio Perez" },
     shortName: "PER",
@@ -391,31 +407,20 @@ function buildTeams(drivers: Driver[]): Team[] {
 export const DRIVERS: Driver[] = buildDrivers();
 export const TEAMS: Team[] = buildTeams(DRIVERS);
 
-export const CALENDAR: Race[] = [
-  { round: 1, flag: "🇦🇺", country: { uk: "Австралія", en: "Australia" }, gp: { uk: "Гран-прі Австралії", en: "Australian Grand Prix" }, circuit: { uk: "Альберт-Парк", en: "Albert Park" }, city: { uk: "Мельбурн", en: "Melbourne" }, start: "2026-03-06", end: "2026-03-08", sprint: false, image: px(11876812) },
-  { round: 2, flag: "🇨🇳", country: { uk: "Китай", en: "China" }, gp: { uk: "Гран-прі Китаю", en: "Chinese Grand Prix" }, circuit: { uk: "Шанхай", en: "Shanghai International" }, city: { uk: "Шанхай", en: "Shanghai" }, start: "2026-03-13", end: "2026-03-15", sprint: true, image: px(13641535) },
-  { round: 3, flag: "🇯🇵", country: { uk: "Японія", en: "Japan" }, gp: { uk: "Гран-прі Японії", en: "Japanese Grand Prix" }, circuit: { uk: "Судзука", en: "Suzuka" }, city: { uk: "Судзука", en: "Suzuka" }, start: "2026-03-27", end: "2026-03-29", sprint: false, image: px(14079604) },
-  { round: 4, flag: "🇺🇸", country: { uk: "США", en: "USA" }, gp: { uk: "Гран-прі Маямі", en: "Miami Grand Prix" }, circuit: { uk: "Маямі Інтернешнл Автодром", en: "Miami International Autodrome" }, city: { uk: "Маямі", en: "Miami" }, start: "2026-05-01", end: "2026-05-03", sprint: true, image: px(14258713) },
-  { round: 5, flag: "🇨🇦", country: { uk: "Канада", en: "Canada" }, gp: { uk: "Гран-прі Канади", en: "Canadian Grand Prix" }, circuit: { uk: "Жиль Вільнев", en: "Circuit Gilles Villeneuve" }, city: { uk: "Монреаль", en: "Montreal" }, start: "2026-05-22", end: "2026-05-24", sprint: true, image: px(14578740) },
-  { round: 6, flag: "🇲🇨", country: { uk: "Монако", en: "Monaco" }, gp: { uk: "Гран-прі Монако", en: "Monaco Grand Prix" }, circuit: { uk: "Монте-Карло", en: "Circuit de Monaco" }, city: { uk: "Монте-Карло", en: "Monte Carlo" }, start: "2026-06-05", end: "2026-06-07", sprint: false, image: px(15350765) },
-  { round: 7, flag: "🇪🇸", country: { uk: "Іспанія", en: "Spain" }, gp: { uk: "Гран-прі Іспанії", en: "Spanish Grand Prix" }, circuit: { uk: "Барселона-Каталунья", en: "Barcelona-Catalunya" }, city: { uk: "Барселона", en: "Barcelona" }, start: "2026-06-12", end: "2026-06-14", sprint: false, image: px(17555046) },
-  { round: 8, flag: "🇦🇹", country: { uk: "Австрія", en: "Austria" }, gp: { uk: "Гран-прі Австрії", en: "Austrian Grand Prix" }, circuit: { uk: "Ред Булл Ринг", en: "Red Bull Ring" }, city: { uk: "Шпільберг", en: "Spielberg" }, start: "2026-06-26", end: "2026-06-28", sprint: false, image: px(17555047) },
-  { round: 9, flag: "🇬🇧", country: { uk: "Велика Британія", en: "United Kingdom" }, gp: { uk: "Гран-прі Великої Британії", en: "British Grand Prix" }, circuit: { uk: "Сільверстоун", en: "Silverstone" }, city: { uk: "Сільверстоун", en: "Silverstone" }, start: "2026-07-03", end: "2026-07-05", sprint: true, image: px(17859716) },
-  { round: 10, flag: "🇧🇪", country: { uk: "Бельгія", en: "Belgium" }, gp: { uk: "Гран-прі Бельгії", en: "Belgian Grand Prix" }, circuit: { uk: "Спа-Франкоршам", en: "Spa-Francorchamps" }, city: { uk: "Спа", en: "Spa" }, start: "2026-07-17", end: "2026-07-19", sprint: false, image: px(19444082) },
-  { round: 11, flag: "🇭🇺", country: { uk: "Угорщина", en: "Hungary" }, gp: { uk: "Гран-прі Угорщини", en: "Hungarian Grand Prix" }, circuit: { uk: "Хунгароринг", en: "Hungaroring" }, city: { uk: "Будапешт", en: "Budapest" }, start: "2026-07-24", end: "2026-07-26", sprint: false, image: px(20196376) },
-  { round: 12, flag: "🇳🇱", country: { uk: "Нідерланди", en: "Netherlands" }, gp: { uk: "Гран-прі Нідерландів", en: "Dutch Grand Prix" }, circuit: { uk: "Зандворт", en: "Zandvoort" }, city: { uk: "Зандворт", en: "Zandvoort" }, start: "2026-08-21", end: "2026-08-23", sprint: true, image: px(28680794) },
-  { round: 13, flag: "🇮🇹", country: { uk: "Італія", en: "Italy" }, gp: { uk: "Гран-прі Італії", en: "Italian Grand Prix" }, circuit: { uk: "Монца", en: "Monza" }, city: { uk: "Монца", en: "Monza" }, start: "2026-09-04", end: "2026-09-06", sprint: false, image: px(28680795) },
-  { round: 14, flag: "🇪🇸", country: { uk: "Іспанія", en: "Spain" }, gp: { uk: "Гран-прі Іспанії", en: "Spanish Grand Prix" }, circuit: { uk: "Барселона-Каталунья", en: "Barcelona-Catalunya" }, city: { uk: "Барселона", en: "Barcelona" }, start: "2026-09-11", end: "2026-09-13", sprint: false, image: px(28832062) },
-  { round: 15, flag: "🇦🇿", country: { uk: "Азербайджан", en: "Azerbaijan" }, gp: { uk: "Гран-прі Азербайджану", en: "Azerbaijan Grand Prix" }, circuit: { uk: "Міська траса Баку", en: "Baku City Circuit" }, city: { uk: "Баку", en: "Baku" }, start: "2026-09-24", end: "2026-09-26", sprint: false, image: px(28944070) },
-  { round: 16, flag: "🇲🇾", country: { uk: "Малайзія", en: "Malaysia" }, gp: { uk: "Гран-прі Малайзії", en: "Malaysian Grand Prix" }, circuit: { uk: "Сепанг", en: "Sepang" }, city: { uk: "Куала-Лумпур", en: "Kuala Lumpur" }, start: "2026-10-02", end: "2026-10-04", sprint: false, image: px(29004611) },
-  { round: 17, flag: "🇸🇬", country: { uk: "Сінгапур", en: "Singapore" }, gp: { uk: "Гран-прі Сінгапуру", en: "Singapore Grand Prix" }, circuit: { uk: "Марина-Бей", en: "Marina Bay" }, city: { uk: "Сінгапур", en: "Singapore" }, start: "2026-10-09", end: "2026-10-11", sprint: false, image: px(29004612) },
-  { round: 18, flag: "🇺🇸", country: { uk: "США", en: "USA" }, gp: { uk: "Гран-прі США", en: "United States Grand Prix" }, circuit: { uk: "Траса Америк", en: "Circuit of the Americas" }, city: { uk: "Остін", en: "Austin" }, start: "2026-10-23", end: "2026-10-25", sprint: false, image: px(29004614) },
-  { round: 19, flag: "🇲🇽", country: { uk: "Мексика", en: "Mexico" }, gp: { uk: "Гран-прі Мексики", en: "Mexico City Grand Prix" }, circuit: { uk: "Ерманос Родрігес", en: "Hermanos Rodríguez" }, city: { uk: "Мехіко", en: "Mexico City" }, start: "2026-10-30", end: "2026-11-01", sprint: false, image: px(29252129) },
-  { round: 20, flag: "🇧🇷", country: { uk: "Бразилія", en: "Brazil" }, gp: { uk: "Гран-прі Бразилії", en: "São Paulo Grand Prix" }, circuit: { uk: "Інтерлагос", en: "Interlagos" }, city: { uk: "Сан-Паулу", en: "São Paulo" }, start: "2026-11-06", end: "2026-11-08", sprint: true, image: px(29276540) },
-  { round: 21, flag: "🇺🇸", country: { uk: "США", en: "USA" }, gp: { uk: "Гран-прі Лас-Вегаса", en: "Las Vegas Grand Prix" }, circuit: { uk: "Траса Лас-Вегас Стріп", en: "Las Vegas Strip Circuit" }, city: { uk: "Лас-Вегас", en: "Las Vegas" }, start: "2026-11-19", end: "2026-11-21", sprint: false, image: px(29309753) },
-  { round: 22, flag: "🇶🇦", country: { uk: "Катар", en: "Qatar" }, gp: { uk: "Гран-прі Катару", en: "Qatar Grand Prix" }, circuit: { uk: "Лусаїл", en: "Lusail" }, city: { uk: "Лусаїл", en: "Lusail" }, start: "2026-11-27", end: "2026-11-29", sprint: false, image: px(29309759) },
-  { round: 23, flag: "🇦🇪", country: { uk: "ОАЕ", en: "UAE" }, gp: { uk: "Гран-прі Абу-Дабі", en: "Abu Dhabi Grand Prix" }, circuit: { uk: "Яс-Маріна", en: "Yas Marina" }, city: { uk: "Абу-Дабі", en: "Abu Dhabi" }, start: "2026-12-04", end: "2026-12-06", sprint: false, image: px(29382696) },
-];
+// Календар приходить із API (src/lib/f1/calendar.ts). Тут до нього додається лише
+// обкладинка етапу і зручні межі вікенду: start — перша сесія, end — день гонки.
+export const CALENDAR: Race[] = RACE_CALENDAR.map((race) => ({
+  round: race.round,
+  flag: race.flag,
+  country: race.country,
+  gp: race.gp,
+  circuit: race.circuit,
+  city: race.city,
+  start: weekendStart(race),
+  end: race.date,
+  sprint: race.sprint,
+  image: galleryImage(`${race.circuitId}-${race.round}`),
+}));
 
 export const FALLBACK_NEWS: NewsItem[] = [
   {

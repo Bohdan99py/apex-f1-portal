@@ -274,6 +274,19 @@ export const DRIVER_INFO: Record<string, DriverInfo> = {
       { uk: "Виграв Формулу 3 і європейський чемпіонат Формули 4 до приходу в Формулу 1.", en: "Won Formula 3 and the European Formula 4 title before reaching Formula 1." },
     ],
   },
+  tsunoda: {
+    born: 2000,
+    debut: 2021,
+    history: {
+      uk: "Провів у Формулі 1 п'ять повних сезонів, зокрема рік в основній команді Red Bull. У 2026-му — резервіст: тренується на симуляторі, працює з інженерами й виходить на старт, коли основного пілота немає.",
+      en: "He spent five full seasons in Formula 1, including a year in the senior Red Bull team. In 2026 he is the reserve: simulator work, engineering support and a race seat whenever a regular driver is unavailable.",
+    },
+    facts: [
+      { uk: "Перший японець у Формулі 1 після Камуї Кобаясі.", en: "The first Japanese driver in Formula 1 since Kamui Kobayashi." },
+      { uk: "Найкращий фініш у кар'єрі — четверте місце.", en: "His best career finish is fourth place." },
+      { uk: "Роль резервіста означає готовність сісти в болід будь-якої з команд групи в будь-який момент вікенду.", en: "The reserve role means being ready to jump into either of the group's cars at any point in a weekend." },
+    ],
+  },
   perez: {
     born: 1990,
     debut: 2011,

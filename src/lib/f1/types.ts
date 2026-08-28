@@ -33,6 +33,8 @@ export type Driver = {
   teamId: string;
   points: number;
   position: number;
+  /** Резервіст: підміняє основних пілотів, у складі команди не рахується. */
+  reserve?: boolean;
 };
 
 export type Race = {

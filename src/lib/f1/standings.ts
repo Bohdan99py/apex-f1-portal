@@ -7,7 +7,7 @@ import { COMPLETED_ROUNDS, SEASON_RESULTS } from "./season";
 export type DriverRoundEntry = {
   round: number;
   position: number | null;
-  status: "finished" | "dnf" | "dns";
+  status: "finished" | "dnf" | "dns" | "dsq";
   grid: number;
   points: number;
   sprintPosition: number | null;

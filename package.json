@@ -11,6 +11,7 @@
     "format": "biome format --write ./src",
     "check": "biome check --write ./src",
     "analyze": "cross-env ANALYZE=true next build --webpack",
+    "f1:sync": "cross-env PYTHONIOENCODING=utf-8 python scripts/f1-sync.py",
     "type-check": "tsc --noEmit --pretty false > errors.txt 2>&1 || true",
     "biome-check": "npx biome check ./src --formatter-enabled=false --linter-enabled=true > biome-errors.txt",
     "electron:dev": "concurrently -k \"npm:dev\" \"wait-on http://localhost:3052 && electron .\"",

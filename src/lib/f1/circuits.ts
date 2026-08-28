@@ -9,10 +9,12 @@ export type CircuitFacts = {
   note: Localized;
 };
 
-// Довжина, кількість поворотів і рік першого Гран-прі — реальні характеристики трас.
-// Кількість кіл для проведених етапів збігається з season.ts.
-export const CIRCUITS: Record<number, CircuitFacts> = {
-  1: {
+// Ключ — circuitId з API (див. src/lib/f1/calendar.ts), а не номер етапу: календар
+// щороку тасується, а траса лишається тією самою.
+// Довжина, повороти й рік першого Гран-прі — реальні характеристики.
+// laps тут орієнтовна: для проведених етапів реальну кількість кіл бере season.ts.
+export const CIRCUITS: Record<string, CircuitFacts> = {
+  albert_park: {
     lengthKm: 5.278,
     turns: 14,
     laps: 58,
@@ -23,7 +25,7 @@ export const CIRCUITS: Record<number, CircuitFacts> = {
       en: "A parkland track around a lake: quick sequences, close walls and almost no run-off.",
     },
   },
-  2: {
+  shanghai: {
     lengthKm: 5.451,
     turns: 16,
     laps: 56,
@@ -34,7 +36,7 @@ export const CIRCUITS: Record<number, CircuitFacts> = {
       en: "Turn one is a tightening spiral of more than 180 degrees that destroys the front-left tyre.",
     },
   },
-  3: {
+  suzuka: {
     lengthKm: 5.807,
     turns: 18,
     laps: 53,
@@ -45,7 +47,7 @@ export const CIRCUITS: Record<number, CircuitFacts> = {
       en: "The only figure-of-eight layout on the calendar. Sector one is the benchmark for direction changes.",
     },
   },
-  4: {
+  miami: {
     lengthKm: 5.412,
     turns: 19,
     laps: 57,
@@ -56,7 +58,7 @@ export const CIRCUITS: Record<number, CircuitFacts> = {
       en: "A circuit around the Hard Rock Stadium: three long straights and a slow technical third sector.",
     },
   },
-  5: {
+  villeneuve: {
     lengthKm: 4.361,
     turns: 14,
     laps: 70,
@@ -67,7 +69,7 @@ export const CIRCUITS: Record<number, CircuitFacts> = {
       en: "An island circuit of heavy braking zones, ending with the Wall of Champions at the final chicane.",
     },
   },
-  6: {
+  monaco: {
     lengthKm: 3.337,
     turns: 19,
     laps: 78,
@@ -78,7 +80,7 @@ export const CIRCUITS: Record<number, CircuitFacts> = {
       en: "The slowest and narrowest track of the year. A centimetre of error ends the weekend.",
     },
   },
-  7: {
+  catalunya: {
     lengthKm: 4.657,
     turns: 14,
     laps: 66,
@@ -89,7 +91,7 @@ export const CIRCUITS: Record<number, CircuitFacts> = {
       en: "The benchmark for judging a car: fast arcs, slow hairpins and a long straight, all in one lap.",
     },
   },
-  8: {
+  red_bull_ring: {
     lengthKm: 4.318,
     turns: 10,
     laps: 71,
@@ -100,7 +102,7 @@ export const CIRCUITS: Record<number, CircuitFacts> = {
       en: "The shortest lap of the calendar: ten corners, three DRS zones and a sharp elevation change.",
     },
   },
-  9: {
+  silverstone: {
     lengthKm: 5.891,
     turns: 18,
     laps: 52,
@@ -111,7 +113,7 @@ export const CIRCUITS: Record<number, CircuitFacts> = {
       en: "A former airfield and the birthplace of the championship. Maggotts-Becketts is taken at 280 km/h.",
     },
   },
-  10: {
+  spa: {
     lengthKm: 7.004,
     turns: 19,
     laps: 44,
@@ -122,7 +124,7 @@ export const CIRCUITS: Record<number, CircuitFacts> = {
       en: "The longest lap of the season, in the Ardennes, where one end of the track can be wet and the other dry.",
     },
   },
-  11: {
+  hungaroring: {
     lengthKm: 4.381,
     turns: 14,
     laps: 70,
@@ -133,7 +135,7 @@ export const CIRCUITS: Record<number, CircuitFacts> = {
       en: "'Monaco without walls': narrow, twisty and near-impossible to pass on without a strategy offset.",
     },
   },
-  12: {
+  zandvoort: {
     lengthKm: 4.259,
     turns: 14,
     laps: 72,
@@ -144,7 +146,7 @@ export const CIRCUITS: Record<number, CircuitFacts> = {
       en: "A dune circuit with banked corners: the Arena banking lets two cars go through side by side.",
     },
   },
-  13: {
+  monza: {
     lengthKm: 5.793,
     turns: 11,
     laps: 53,
@@ -155,18 +157,18 @@ export const CIRCUITS: Record<number, CircuitFacts> = {
       en: "The Temple of Speed: the lowest downforce of the year and the highest average lap speed.",
     },
   },
-  14: {
-    lengthKm: 4.657,
-    turns: 14,
-    laps: 66,
-    firstGp: 1991,
+  madring: {
+    lengthKm: 5.474,
+    turns: 22,
+    laps: 57,
+    firstGp: 2026,
     direction: "cw",
     note: {
-      uk: "Другий візит у Барселону за сезон — восени трек холодніший, і гума працює інакше.",
-      en: "A second Barcelona visit in one season — in autumn the track is cooler and the tyres behave differently.",
+      uk: "Нова траса під Мадридом: половина міська, половина стаціонарна, з профільованим віражем на 24 градуси.",
+      en: "A new circuit outside Madrid: half street, half permanent, with a banked corner of 24 degrees.",
     },
   },
-  15: {
+  baku: {
     lengthKm: 6.003,
     turns: 20,
     laps: 51,
@@ -177,7 +179,7 @@ export const CIRCUITS: Record<number, CircuitFacts> = {
       en: "Two kilometres of straight and a narrow squeeze under the old city walls — the overtaking record holder.",
     },
   },
-  16: {
+  sepang: {
     lengthKm: 5.543,
     turns: 15,
     laps: 56,
@@ -188,7 +190,7 @@ export const CIRCUITS: Record<number, CircuitFacts> = {
       en: "A wide track with two long straights, 35-degree heat and afternoon downpours.",
     },
   },
-  17: {
+  marina_bay: {
     lengthKm: 4.94,
     turns: 19,
     laps: 62,
@@ -199,7 +201,7 @@ export const CIRCUITS: Record<number, CircuitFacts> = {
       en: "A floodlit night street circuit: the longest race of the season by time and the toughest physically.",
     },
   },
-  18: {
+  americas: {
     lengthKm: 5.513,
     turns: 20,
     laps: 56,
@@ -210,7 +212,7 @@ export const CIRCUITS: Record<number, CircuitFacts> = {
       en: "Turn one is a steep blind climb; then comes a section modelled on Silverstone.",
     },
   },
-  19: {
+  rodriguez: {
     lengthKm: 4.304,
     turns: 17,
     laps: 71,
@@ -221,7 +223,7 @@ export const CIRCUITS: Record<number, CircuitFacts> = {
       en: "2,200 metres above sea level: thin air costs downforce and makes cooling difficult.",
     },
   },
-  20: {
+  interlagos: {
     lengthKm: 4.309,
     turns: 15,
     laps: 71,
@@ -232,7 +234,7 @@ export const CIRCUITS: Record<number, CircuitFacts> = {
       en: "Anti-clockwise, with elevation change and a climb to the line where titles have been decided.",
     },
   },
-  21: {
+  vegas: {
     lengthKm: 6.201,
     turns: 17,
     laps: 50,
@@ -243,7 +245,7 @@ export const CIRCUITS: Record<number, CircuitFacts> = {
       en: "The fastest street circuit of the year: a night race down the Strip at around ten degrees.",
     },
   },
-  22: {
+  losail: {
     lengthKm: 5.419,
     turns: 16,
     laps: 57,
@@ -254,7 +256,7 @@ export const CIRCUITS: Record<number, CircuitFacts> = {
       en: "Built for motorcycles: a run of fast arcs that put the highest neck loads of the season on drivers.",
     },
   },
-  23: {
+  yas_marina: {
     lengthKm: 5.281,
     turns: 16,
     laps: 58,
@@ -267,6 +269,6 @@ export const CIRCUITS: Record<number, CircuitFacts> = {
   },
 };
 
-export function circuitFacts(round: number): CircuitFacts | undefined {
-  return CIRCUITS[round];
+export function circuitFacts(circuitId: string): CircuitFacts | undefined {
+  return CIRCUITS[circuitId];
 }

@@ -4,7 +4,7 @@ import { Check, RotateCcw, X } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useLang } from "@/contexts/lang-context";
 import { DRIVERS, ROUNDS_DONE, SEASON, TEAMS } from "@/lib/f1/data";
-import { RACE_RESULTS } from "@/lib/f1/results";
+import { driverStats } from "@/lib/f1/standings";
 import { type Localized, loc } from "@/lib/f1/types";
 import { cn } from "@/lib/utils";
 
@@ -23,9 +23,8 @@ function driverName(id: string, index = 0): Localized {
 
 function buildQuestions(): Question[] {
   const leader = DRIVERS[0];
-  const wins = Object.values(RACE_RESULTS).filter(
-    (result) => result.podium[0].driverId === leader.id,
-  ).length;
+  const regulars = DRIVERS.filter((driver) => !driver.reserve).length;
+  const wins = driverStats(leader.id).wins;
 
   return [
     {
@@ -58,8 +57,8 @@ function buildQuestions(): Question[] {
       ],
       answer: 1,
       hint: {
-        uk: `${DRIVERS.length} пілотів — по двоє в кожній з ${TEAMS.length} команд.`,
-        en: `${DRIVERS.length} drivers — two in each of the ${TEAMS.length} teams.`,
+        uk: `${regulars} пілотів — по двоє в кожній з ${TEAMS.length} команд, плюс резервісти на підміну.`,
+        en: `${regulars} drivers — two in each of the ${TEAMS.length} teams, plus reserves who stand in.`,
       },
     },
     {

@@ -79,6 +79,11 @@ export function DriversGrid() {
                 >
                   {driver.number}
                 </span>
+                {driver.reserve ? (
+                  <span className="absolute left-4 top-4 rounded-full border border-white/25 bg-black/60 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-white/75 backdrop-blur">
+                    {t("driver.reserve")}
+                  </span>
+                ) : null}
                 <span className="absolute bottom-3 left-4">
                   <span className="block text-lg font-black leading-tight">
                     {driver.flag} {loc(driver.name, lang)}
