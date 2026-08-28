@@ -54,7 +54,7 @@ export function ChatRoom({ room = "paddock" }: { room?: string }) {
     const { data, error: loadError } = await supabase
       .from(TABLES.chatMessages)
       .select(
-        `id, body, created_at, user_id, ${TABLES.profiles}(display_name, username)`,
+        `id, body, created_at, user_id, ${TABLES.profiles}!user_id(display_name, username)`,
       )
       .eq("room", room)
       .order("created_at", { ascending: false })
@@ -153,7 +153,7 @@ export function ChatRoom({ room = "paddock" }: { room?: string }) {
         </span>
       </div>
 
-      <div className="h-[52vh] min-h-[320px] space-y-3 overflow-y-auto px-5 py-5">
+      <div className="h-[34vh] min-h-[220px] max-h-[420px] space-y-3 overflow-y-auto px-5 py-4">
         {loading ? (
           <div className="flex items-center gap-2 text-sm text-white/40">
             <Loader2 className="h-4 w-4 animate-spin" /> {t("chat.connecting")}

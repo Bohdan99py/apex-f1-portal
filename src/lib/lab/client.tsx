@@ -37,7 +37,18 @@ interface LabContextValue {
   reset: () => Promise<void>;
 }
 
+// Окремий контекст лише для медіа (фото + відео). Компоненти сайту підписані саме на
+// нього, тому рух повзунка кольору в панелі не перемальовує кожну картку зі знімком.
+interface LabMediaValue {
+  imageUrl: (key: string, fallback: string | null) => string | null;
+  videoUrl: (id: string, fallback: string) => string;
+}
+
 const LabContext = createContext<LabContextValue | null>(null);
+const LabMediaContext = createContext<LabMediaValue>({
+  imageUrl: (_key, fallback) => fallback,
+  videoUrl: (_id, fallback) => fallback,
+});
 
 export function LabProvider({
   initialConfig,
@@ -211,7 +222,20 @@ export function LabProvider({
     ],
   );
 
-  return <LabContext.Provider value={value}>{children}</LabContext.Provider>;
+  const media = useMemo<LabMediaValue>(
+    () => ({ imageUrl, videoUrl }),
+    [imageUrl, videoUrl],
+  );
+
+  return (
+    <LabContext.Provider value={value}>
+      <LabMediaContext.Provider value={media}>{children}</LabMediaContext.Provider>
+    </LabContext.Provider>
+  );
+}
+
+export function useLabMedia(): LabMediaValue {
+  return useContext(LabMediaContext);
 }
 
 export function useLab(): LabContextValue {

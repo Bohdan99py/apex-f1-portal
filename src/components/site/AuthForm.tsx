@@ -20,7 +20,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [displayName, setDisplayName] = useState("");
-  const [team, setTeam] = useState(TEAMS[0].name);
+  const [team, setTeam] = useState(TEAMS[0].id);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -28,7 +28,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
   const teamOptions: SelectOption[] = useMemo(
     () =>
       TEAMS.map((item) => ({
-        value: item.name,
+        value: item.id,
         label: item.name,
         hint: String(item.points),
         color: item.color,

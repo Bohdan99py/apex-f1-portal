@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { displayNameOf, useAuth } from "@/contexts/auth-context";
 import { useLang } from "@/contexts/lang-context";
+import { teamLabel } from "@/lib/f1/data";
 import { timeAgo } from "@/lib/f1/format";
 import type { NewsItem, UserRole } from "@/lib/f1/types";
 import { localePath } from "@/lib/i18n-site/path";
@@ -64,7 +65,7 @@ export function NewsComments({ item }: { item: NewsItem }) {
     const { data, error: loadError } = await supabase
       .from(TABLES.comments)
       .select(
-        `id, body, created_at, user_id, ${TABLES.profiles}(display_name, username, favorite_team, role)`,
+        `id, body, created_at, user_id, ${TABLES.profiles}!user_id(display_name, username, favorite_team, role)`,
       )
       .eq("news_key", item.id)
       .order("created_at", { ascending: false })
@@ -98,7 +99,7 @@ export function NewsComments({ item }: { item: NewsItem }) {
           createdAt: row.created_at,
           userId: row.user_id,
           authorName: author.display_name || author.username || "Fan",
-          authorTeam: author.favorite_team ?? null,
+          authorTeam: teamLabel(author.favorite_team),
           authorRole: (author.role as UserRole) ?? "user",
           likes: own.length,
           likedByMe: user ? own.some((like) => like.user_id === user.id) : false,

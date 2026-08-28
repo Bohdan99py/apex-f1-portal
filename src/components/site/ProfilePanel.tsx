@@ -6,7 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import { CustomSelect, type SelectOption } from "@/components/ui/CustomSelect";
 import { displayNameOf, useAuth } from "@/contexts/auth-context";
 import { useLang } from "@/contexts/lang-context";
-import { TEAMS } from "@/lib/f1/data";
+import { normalizeTeamId, TEAMS } from "@/lib/f1/data";
 import { timeAgo } from "@/lib/f1/format";
 import type { DictKey } from "@/lib/i18n-site/dict";
 import { localePath } from "@/lib/i18n-site/path";
@@ -27,16 +27,17 @@ export function ProfilePanel() {
   const { user, profile, ready, configured, role, refreshProfile, signOut } =
     useAuth();
   const [name, setName] = useState("");
-  const [team, setTeam] = useState(TEAMS[0].name);
+  const [team, setTeam] = useState(TEAMS[0].id);
   const [bio, setBio] = useState("");
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [comments, setComments] = useState<OwnComment[]>([]);
 
   const teamOptions: SelectOption[] = useMemo(
     () =>
       TEAMS.map((item) => ({
-        value: item.name,
+        value: item.id,
         label: item.name,
         hint: String(item.points),
         color: item.color,
@@ -47,7 +48,7 @@ export function ProfilePanel() {
   useEffect(() => {
     if (!profile) return;
     setName(profile.display_name ?? "");
-    setTeam(profile.favorite_team ?? TEAMS[0].name);
+    setTeam(normalizeTeamId(profile.favorite_team));
     setBio(profile.bio ?? "");
   }, [profile]);
 
@@ -96,7 +97,7 @@ export function ProfilePanel() {
     event.preventDefault();
     if (!supabase) return;
     setSaving(true);
-    await supabase
+    const { error: saveError } = await supabase
       .from(TABLES.profiles)
       .update({
         display_name: name.trim() || displayNameOf(profile, user),
@@ -104,6 +105,12 @@ export function ProfilePanel() {
         bio: bio.trim() || null,
       })
       .eq("id", user.id);
+    if (saveError) {
+      setSaving(false);
+      setError(`${t("profile.saveError")} (${saveError.message})`);
+      return;
+    }
+    setError(null);
     await refreshProfile();
     setSaving(false);
     setSaved(true);
@@ -197,6 +204,9 @@ export function ProfilePanel() {
             <span className="text-sm text-emerald-400">{t("common.saved")}</span>
           ) : null}
         </div>
+        {error ? (
+          <p className="mt-3 text-sm text-red-400/90">{error}</p>
+        ) : null}
       </form>
 
       <section>

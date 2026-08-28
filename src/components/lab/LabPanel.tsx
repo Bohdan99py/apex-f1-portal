@@ -60,7 +60,7 @@ export function LabPanel() {
   const videoRows = useMemo(() => {
     const query = videoFilter.trim().toLowerCase();
     return CALENDAR.flatMap((race) =>
-      raceHighlights(race.round).map((highlight) => ({
+      raceHighlights(race.round, lang).map((highlight) => ({
         race,
         highlight,
         fallback: highlightUrl(highlight),
@@ -103,8 +103,6 @@ export function LabPanel() {
 
   const overridden = Object.keys(config.videos).length;
   const photosOverridden = Object.keys(config.images).length;
-
-  if (!lab.open) return null;
 
   return (
     <aside className="animate-slide-in-right fixed inset-y-0 right-0 z-[130] flex w-full max-w-[420px] flex-col border-l border-white/12 bg-[var(--f1-surface)] shadow-2xl">

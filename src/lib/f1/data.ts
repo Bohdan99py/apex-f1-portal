@@ -491,6 +491,23 @@ export function driverById(id: string): Driver | undefined {
   return DRIVERS.find((driver) => driver.id === id);
 }
 
+// favorite_team у профілі колись зберігався назвою команди («Red Bull»), тепер — id
+// («redbull»). Хелпер приймає обидва варіанти, щоб старі профілі не ламались.
+export function normalizeTeamId(value: string | null | undefined): string {
+  if (!value) return TEAMS[0].id;
+  const byId = TEAMS.find((team) => team.id === value);
+  if (byId) return byId.id;
+  const byName = TEAMS.find(
+    (team) => team.name.toLowerCase() === value.toLowerCase(),
+  );
+  return byName?.id ?? TEAMS[0].id;
+}
+
+export function teamLabel(value: string | null | undefined): string | null {
+  if (!value) return null;
+  return TEAMS.find((team) => team.id === value)?.name ?? value;
+}
+
 export function teamImage(id: string): string | null {
   return TEAM_PHOTOS[id]?.url ?? null;
 }

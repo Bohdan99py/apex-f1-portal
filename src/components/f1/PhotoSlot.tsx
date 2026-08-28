@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useLab } from "@/lib/lab/client";
+import { useLabMedia } from "@/lib/lab/client";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -23,8 +23,8 @@ export function PhotoSlot({
   badge,
   className,
 }: Props) {
-  const lab = useLab();
-  const resolved = lab.imageUrl(imageKey, src);
+  const media = useLabMedia();
+  const resolved = media.imageUrl(imageKey, src);
 
   if (!resolved) {
     return (

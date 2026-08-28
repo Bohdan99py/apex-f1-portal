@@ -17,7 +17,7 @@ import {
   youtubeThumb,
 } from "@/lib/f1/results";
 import { type Highlight, loc, type Race } from "@/lib/f1/types";
-import { useLab } from "@/lib/lab/client";
+import { useLabMedia } from "@/lib/lab/client";
 import { cn } from "@/lib/utils";
 
 type RaceTab = "info" | "results" | "highlights";
@@ -26,7 +26,7 @@ const PODIUM_COLORS = ["#ffd45e", "#cfd6dd", "#c68a4a"];
 
 export function CalendarBoard() {
   const { lang, t } = useLang();
-  const lab = useLab();
+  const media = useLabMedia();
   const [filter, setFilter] = useState("all");
   const [selected, setSelected] = useState<Race | null>(null);
   const [tab, setTab] = useState<RaceTab>("info");
@@ -59,10 +59,10 @@ export function CalendarBoard() {
 
   const nextRound = races.find((race) => race.end >= today)?.round;
   const result = selected ? raceResult(selected.round) : undefined;
-  const highlights = selected ? raceHighlights(selected.round) : [];
+  const highlights = selected ? raceHighlights(selected.round, lang) : [];
 
   const resolveVideoId = (item: Highlight) => {
-    const override = lab.videoUrl(item.id, "");
+    const override = media.videoUrl(item.id, "");
     return (override ? youtubeIdFrom(override) : null) ?? item.videoId;
   };
 

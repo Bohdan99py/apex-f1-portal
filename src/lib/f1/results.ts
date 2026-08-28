@@ -1,3 +1,4 @@
+import type { Lang } from "@/lib/i18n-site/dict";
 import { CALENDAR } from "./data";
 import type { Highlight, RaceResult } from "./types";
 
@@ -191,23 +192,18 @@ export function raceResult(round: number): RaceResult | undefined {
   return RACE_RESULTS[round];
 }
 
-// Реальні ролики Formula 1 з YouTube. Сезон 2026 у проєкті вигаданий, тому до кожної
-// траси підібрано справжнє відео з останнього реального сезону на цій самій трасі
-// (для Сепанга, якого в реальному календарі немає, — архівний огляд і онборд-коло).
-// Пара на етап: [огляд гонки, другий ролик вікенду].
-const VIDEO_IDS: Record<number, [string, string]> = {
-  1: ["md9-jG4RzXs", "NUnb7uFoq7g"],
-  2: ["PmhTpM3En5w", "fk9zTy6MVBA"],
-  3: ["or9ooNWaqKU", "UyJO0H8MS7Y"],
-  4: ["ZI-HntdeVas", "X0GxNRJHOaQ"],
-  5: ["93ZnZF_zWds", "Ln5df75dZCw"],
-  6: ["ajzQj7bjSWE", "uk00ItnZNik"],
-  7: ["ATlMK7ln5Dc", "T8PAs6x4ux0"],
-  8: ["Wj6DHG0X66k", "UBibgQXxIqM"],
-  9: ["daWr9xnkKS4", "sOQLODs9ipc"],
-  10: ["yApM21L0GgY", "JbTdmMJ3AJc"],
-  11: ["hrPtK5D5yn4", "NMO6VJ-H3gY"],
-  12: ["Fzt-n12VJuM", "RAll4WmADx8"],
+
+// Ролики беремо НЕ з офіційного каналу Formula 1: там половина відео закрита для
+// вбудовування й за регіонами. Замість цього — незалежні оглядові канали:
+// англійською (race review / analysis / winners & losers), українською
+// («Проста Формула», «#ЕФОДИН» та інші огляди Гран-прі).
+// Пара на етап: [огляд гонки, другий погляд на вікенд].
+// Етапи 1-12 сезону вже відбулись — там свої ролики на кожну мову.
+// Для 13-23 (ще попереду) українських оглядів існувати не може, тому там показуємо
+// англомовний контент по цій трасі з останнього проведеного сезону.
+type LangVideos = { en: [string, string]; uk: [string, string] };
+
+const FUTURE: Record<number, [string, string]> = {
   13: ["kGMp1Byuwto", "C9ZscAOsTic"],
   14: ["PMtgtL0MCss", "2Vig2KV5SAw"],
   15: ["JntKOmbMI08", "in03rYd74NU"],
@@ -221,27 +217,81 @@ const VIDEO_IDS: Record<number, [string, string]> = {
   23: ["S-LMSpzlnc0", "yWB5hMDAi7s"],
 };
 
-export function raceHighlights(round: number): Highlight[] {
-  const ids = VIDEO_IDS[round];
+const VIDEO_IDS: Record<number, LangVideos> = {
+  1: {
+    en: ["3o-fxmaETX4", "LZruTy7Bvvc"],
+    uk: ["ryxORtfU92c", "12HeeGTWpu4"],
+  },
+  2: {
+    en: ["X6kIQ27dFyI", "xMuSKZ5U9dM"],
+    uk: ["8IO3f85-5hM", "K5r7uuPi5e0"],
+  },
+  3: {
+    en: ["oQYhMP07qi8", "_clnUNxtUI8"],
+    uk: ["A8A6CgLojNk", "IJGmEZDFNoA"],
+  },
+  4: {
+    en: ["y79KqO1DKfA", "4703BVI4Giw"],
+    uk: ["HLCKtB3DNKg", "IMC5A0_HXA8"],
+  },
+  5: {
+    en: ["Slz85V_U8lg", "Tuf7qteyGnc"],
+    uk: ["4kaLzfjw3jI", "GhFvQLDbw-M"],
+  },
+  6: {
+    en: ["42wZNrxhktE", "lrcssUUFGUA"],
+    uk: ["5n1rVbz0LLg", "0ZBXisv9zcg"],
+  },
+  7: {
+    en: ["0jVk2QviEog", "_kWbw7xCAJY"],
+    uk: ["UI9nywO7kns", "FKer3VEzvl4"],
+  },
+  8: {
+    en: ["xL_3iJHDycY", "JTmJea2um04"],
+    uk: ["IkEobct8oe8", "JziTPJeesOI"],
+  },
+  9: {
+    en: ["z3XSJ0x-u5Q", "rnjmSOUYVp8"],
+    uk: ["2Whm741uy0w", "Yk3n5AdSPws"],
+  },
+  10: {
+    en: ["eemLEwRcZ8Q", "nZ86VYbVyaA"],
+    uk: ["kxr4n9foN_Y", "8z0eGIqHBcA"],
+  },
+  11: {
+    en: ["W6178tfeHJQ", "KIxi6yB4-Mo"],
+    uk: ["bM2K4AFvBCM", "szwyOh6yTxA"],
+  },
+  12: {
+    en: ["5qvzTu267Uk", "ZK4uB4hnmxw"],
+    uk: ["UNf5SYruIKc", "nm79pG9fNE8"],
+  },
+  ...Object.fromEntries(
+    Object.entries(FUTURE).map(([round, ids]) => [round, { en: ids, uk: ids }]),
+  ),
+};
+
+export function raceHighlights(round: number, lang: Lang): Highlight[] {
+  const ids = VIDEO_IDS[round]?.[lang];
   const race = CALENDAR.find((item) => item.round === round);
   if (!ids || !race) return [];
 
   return [
     {
-      id: `r${round}-race`,
+      id: `r${round}-race-${lang}`,
       kind: "race",
       videoId: ids[0],
       title: {
         uk: `Огляд гонки — ${race.gp.uk}`,
-        en: `Race highlights — ${race.gp.en}`,
+        en: `Race review — ${race.gp.en}`,
       },
       note: {
-        uk: `Хайлайти Formula 1 з траси «${race.circuit.uk}».`,
-        en: `Formula 1 highlights from ${race.circuit.en}.`,
+        uk: `Розбір етапу на трасі «${race.circuit.uk}».`,
+        en: `A breakdown of the round at ${race.circuit.en}.`,
       },
     },
     {
-      id: `r${round}-extra`,
+      id: `r${round}-extra-${lang}`,
       kind: "extra",
       videoId: ids[1],
       title: {
@@ -249,12 +299,8 @@ export function raceHighlights(round: number): Highlight[] {
         en: `More from the weekend — ${race.circuit.en}`,
       },
       note: {
-        uk: race.sprint
-          ? "Другий ролик вікенду: спринт або розширені моменти."
-          : "Другий ролик вікенду: розширені моменти або онборд-коло.",
-        en: race.sprint
-          ? "The weekend's second clip: the sprint or extended highlights."
-          : "The weekend's second clip: extended highlights or an onboard lap.",
+        uk: "Другий погляд на вікенд: підсумки, спринт або окремий розбір.",
+        en: "A second take on the weekend: verdicts, the sprint or a separate analysis.",
       },
     },
   ];

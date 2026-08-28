@@ -22,7 +22,7 @@ export function LabLauncher() {
           <span className="h-2 w-2 rounded-full bg-white" />
         ) : null}
       </button>
-      <LabPanel />
+      {lab.open ? <LabPanel /> : null}
     </>
   );
 }

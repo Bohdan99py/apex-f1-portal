@@ -180,8 +180,8 @@ export const DICT = {
   "calendar.openYoutube": { uk: "Відкрити на YouTube", en: "Open on YouTube" },
   "calendar.watch": { uk: "Дивитися", en: "Watch" },
   "calendar.highlightsNote": {
-    uk: "Ролики грають прямо тут. Сезон {season} у проєкті вигаданий, тому до кожної траси підібране справжнє відео Formula 1 з останнього реального сезону на ній. Посилання змінюються в Лабораторії.",
-    en: "Clips play right here. The {season} season in this project is fictional, so every circuit is paired with a real Formula 1 video from the latest actual season there. The links are editable in the Lab.",
+    uk: "Ролики грають прямо тут і підбираються під мову інтерфейсу — україномовні огляди Гран-прі, а не офіційний канал (там половина відео закрита для вбудовування). Для етапів, що ще попереду, показуємо англомовний матеріал по трасі. Будь-яке посилання змінюється в Лабораторії.",
+    en: "Clips play right here and follow the interface language — independent race reviews rather than the official channel, where half the videos are blocked from embedding. Rounds that have not run yet show English material about the circuit. Every link is editable in the Lab.",
   },
 
   "teams.kicker": { uk: "{count} команд на стартовій решітці", en: "{count} teams on the grid" },
@@ -279,6 +279,7 @@ export const DICT = {
   "profile.myComments": { uk: "Мої коментарі", en: "My comments" },
   "profile.noComments": { uk: "Поки жодного коментаря. Відкрий будь-яку новину й напиши першу думку.", en: "No comments yet. Open any story and share your first thought." },
   "profile.needAuth": { uk: "Профіль доступний після входу.", en: "The profile is available after signing in." },
+  "profile.saveError": { uk: "Профіль не збережено.", en: "The profile was not saved." },
   "profile.role": { uk: "Роль", en: "Role" },
 
   "role.guest": { uk: "Гість", en: "Guest" },
@@ -356,8 +357,8 @@ export const DICT = {
   "lab.videoFilter": { uk: "Фільтр: етап, країна, назва", en: "Filter: round, country, title" },
   "lab.videoReset": { uk: "Повернути типове посилання", en: "Restore the default link" },
   "lab.videoNote": {
-    uk: "Порожнє поле = типове посилання (сірий текст під ним). Приймається будь-який http(s)-URL: конкретний ролик YouTube, плейлист, канал.",
-    en: "An empty field means the default link (shown in grey underneath). Any http(s) URL works: a specific YouTube video, a playlist or a channel.",
+    uk: "Список показує ролики ПОТОЧНОЇ мови інтерфейсу — перемкни мову, щоб правити другу добірку. Порожнє поле = типове посилання (сіре під полем). Приймається будь-який YouTube-URL, id витягується сам.",
+    en: "The list shows the clips for the CURRENT interface language — switch the language to edit the other set. An empty field means the default link (grey text under the field). Any YouTube URL works; the id is extracted automatically.",
   },
   "lab.statusClean": { uk: "Змін немає", en: "No changes" },
   "lab.statusDirty": { uk: "Є незбережені зміни", en: "Unsaved changes" },
