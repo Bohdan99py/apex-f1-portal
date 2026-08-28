@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AdminPanel } from "@/components/site/AdminPanel";
+import { ResultsEditor } from "@/components/site/ResultsEditor";
 import { normalizeLang, t } from "@/lib/i18n-site/dict";
 
 export const metadata: Metadata = {
@@ -30,7 +31,10 @@ export default async function AdminPage({
         </p>
       </header>
 
-      <AdminPanel />
+      <div className="space-y-8">
+        <ResultsEditor />
+        <AdminPanel />
+      </div>
     </div>
   );
 }

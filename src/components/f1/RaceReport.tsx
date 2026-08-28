@@ -25,7 +25,7 @@ import {
   youtubeIdFrom,
   youtubeThumb,
 } from "@/lib/f1/results";
-import { roundResult } from "@/lib/f1/season";
+import { useRound } from "@/lib/f1/season-client";
 import { type Highlight, loc } from "@/lib/f1/types";
 import { weekendSessions } from "@/lib/f1/weekend";
 import { localePath } from "@/lib/i18n-site/path";
@@ -41,7 +41,7 @@ export function RaceReport({ round }: { round: number }) {
 
   const race = CALENDAR.find((item) => item.round === round);
   const entry = calendarRace(round);
-  const result = roundResult(round);
+  const { result, source } = useRound(round);
   const facts = entry ? circuitFacts(entry.circuitId) : undefined;
   const highlights = raceHighlights(round, lang);
 
@@ -104,6 +104,24 @@ export function RaceReport({ round }: { round: number }) {
               >
                 {isPast ? t("race.finished") : t("race.upcoming")}
               </span>
+              {isPast && result ? (
+                <span
+                  className={cn(
+                    "rounded-full border px-2 py-0.5 font-bold tracking-widest",
+                    source === "manual"
+                      ? "border-amber-400/50 bg-amber-400/10 text-amber-300"
+                      : "border-white/15 text-white/40",
+                  )}
+                >
+                  {t(
+                    source === "manual"
+                      ? "race.sourceManual"
+                      : source === "api"
+                        ? "race.sourceLive"
+                        : "race.sourceSnapshot",
+                  )}
+                </span>
+              ) : null}
             </p>
             <h1 className="mt-2 text-3xl font-black sm:text-4xl">
               {race.flag} {loc(race.gp, lang)}

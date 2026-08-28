@@ -266,6 +266,9 @@ export const DICT = {
   "race.grid": { uk: "Старт", en: "Grid" },
   "race.gained": { uk: "Відіграв", en: "Gained" },
   "race.sprintResult": { uk: "Результати спринту", en: "Sprint result" },
+  "race.sourceLive": { uk: "Дані з джерела", en: "Live source" },
+  "race.sourceManual": { uk: "Введено вручну", en: "Entered manually" },
+  "race.sourceSnapshot": { uk: "Збережений знімок", en: "Saved snapshot" },
   "race.open": { uk: "Сторінка етапу", en: "Race page" },
 
   "teams.kicker": { uk: "{count} команд на стартовій решітці", en: "{count} teams on the grid" },
@@ -422,6 +425,23 @@ export const DICT = {
   "admin.users": { uk: "Користувачі", en: "Users" },
   "admin.makeAdmin": { uk: "Зробити модератором", en: "Make moderator" },
   "admin.makeUser": { uk: "Зняти модератора", en: "Revoke moderator" },
+  "results.title": { uk: "Результати етапів", en: "Race results" },
+  "results.lead": {
+    uk: "Якщо підсумок гонки вже відомий, а джерело його ще не віддало — введи класифікацію руками. Ручна правка головніша за дані з API; коли джерело нарешті оновиться, сайт покаже розбіжність, а не мовчки перезапише твою роботу.",
+    en: "If a result is already known but the source has not published it yet, enter the classification by hand. A manual entry outranks the API; when the source catches up the site flags the difference instead of silently overwriting your work.",
+  },
+  "results.round": { uk: "Етап", en: "Round" },
+  "results.status": { uk: "Статус", en: "Status" },
+  "results.fillPoints": { uk: "Проставити очки за місцями", en: "Fill points from positions" },
+  "results.saved": { uk: "Збережено — сайт уже показує ці дані.", en: "Saved — the site is already showing this." },
+  "results.saveError": { uk: "Не вдалося зберегти.", en: "Could not save." },
+  "results.drop": { uk: "Прибрати ручну правку", en: "Remove the manual entry" },
+  "results.dropped": { uk: "Правку прибрано, повернулись дані джерела.", en: "The manual entry is gone; source data is back." },
+  "results.dropError": { uk: "Не вдалося прибрати правку.", en: "Could not remove the entry." },
+  "results.conflict": {
+    uk: "Джерело віддає інший результат — звір і виріши, що лишити",
+    en: "The source reports a different result — compare and decide",
+  },
   "admin.empty": { uk: "Порожньо.", en: "Nothing here." },
 
   "lab.button": { uk: "Лабораторія", en: "Lab" },
