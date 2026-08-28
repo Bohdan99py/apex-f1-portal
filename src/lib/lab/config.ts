@@ -1,4 +1,5 @@
 export type LabFont = "sans" | "condensed" | "serif" | "mono";
+export type LabSkin = "vivid" | "mature";
 
 export interface LabTheme {
   red: string;
@@ -10,6 +11,7 @@ export interface LabTheme {
   border: string;
   font: LabFont;
   fontScale: number;
+  skin: LabSkin;
 }
 
 export interface LabMotion {
@@ -21,6 +23,7 @@ export interface LabConfig {
   version: number;
   theme: LabTheme;
   motion: LabMotion;
+  videos: Record<string, string>;
 }
 
 export const LAB_KV_KEY = "f1_lab_config";
@@ -45,11 +48,13 @@ export const DEFAULT_LAB_CONFIG: LabConfig = {
     border: "rgba(255, 255, 255, 0.12)",
     font: "sans",
     fontScale: 1,
+    skin: "vivid",
   },
   motion: {
     enabled: true,
     speed: 1,
   },
+  videos: {},
 };
 
 export interface LabPreset {
@@ -114,6 +119,22 @@ export const LAB_PRESETS: LabPreset[] = [
     },
   },
   {
+    id: "business",
+    labelKey: "lab.presetBusiness",
+    swatch: ["#0d0f12", "#8f9aa6", "#d7dde4"],
+    theme: {
+      red: "#8f9aa6",
+      redDeep: "#3a424c",
+      accent: "#d7dde4",
+      carbon: "#0d0f12",
+      surface: "#14171c",
+      ink: "#181c22",
+      skin: "mature",
+      font: "condensed",
+    },
+    motion: { speed: 1.6 },
+  },
+  {
     id: "petronas",
     labelKey: "lab.presetPetronas",
     swatch: ["#04100e", "#00d7b6", "#7cf5df"],
@@ -153,6 +174,20 @@ function color(value: unknown, fallback: string): string {
   return trimmed;
 }
 
+function videoMap(value: unknown): Record<string, string> {
+  const out: Record<string, string> = {};
+  if (!value || typeof value !== "object") return out;
+  for (const [key, url] of Object.entries(value as Record<string, unknown>)) {
+    if (typeof key !== "string" || key.length === 0 || key.length > 64) continue;
+    if (typeof url !== "string") continue;
+    const trimmed = url.trim();
+    if (trimmed.length === 0 || trimmed.length > 1000) continue;
+    if (!/^https?:\/\//i.test(trimmed)) continue;
+    out[key] = trimmed;
+  }
+  return out;
+}
+
 function pick<T extends string>(
   value: unknown,
   allowed: readonly T[],
@@ -183,12 +218,14 @@ export function normalizeLabConfig(input: unknown): LabConfig {
         d.theme.font,
       ),
       fontScale: num(theme.fontScale, d.theme.fontScale, CLAMPS.fontScale),
+      skin: pick<LabSkin>(theme.skin, ["vivid", "mature"], d.theme.skin),
     },
     motion: {
       enabled:
         typeof motion.enabled === "boolean" ? motion.enabled : d.motion.enabled,
       speed: num(motion.speed, d.motion.speed, CLAMPS.speed),
     },
+    videos: videoMap(raw.videos),
   };
 }
 

@@ -28,6 +28,8 @@ interface LabContextValue {
   setOpen: (value: boolean) => void;
   patchTheme: (patch: Partial<LabTheme>) => void;
   patchMotion: (patch: Partial<LabMotion>) => void;
+  setVideo: (id: string, url: string) => void;
+  videoUrl: (id: string, fallback: string) => string;
   applyPreset: (preset: LabPreset) => void;
   save: () => Promise<void>;
   reset: () => Promise<void>;
@@ -58,6 +60,7 @@ export function LabProvider({
       root.style.setProperty(name, value);
     }
     root.dataset.motion = config.motion.enabled ? "on" : "off";
+    root.dataset.ui = config.theme.skin;
   }, [config]);
 
   useEffect(() => {
@@ -90,6 +93,21 @@ export function LabProvider({
   const patchMotion = useCallback((patch: Partial<LabMotion>) => {
     setConfig((prev) => ({ ...prev, motion: { ...prev.motion, ...patch } }));
   }, []);
+
+  const setVideo = useCallback((id: string, url: string) => {
+    setConfig((prev) => {
+      const videos = { ...prev.videos };
+      const trimmed = url.trim();
+      if (trimmed.length === 0) delete videos[id];
+      else videos[id] = trimmed;
+      return { ...prev, videos };
+    });
+  }, []);
+
+  const videoUrl = useCallback(
+    (id: string, fallback: string) => config.videos[id] ?? fallback,
+    [config.videos],
+  );
 
   const applyPreset = useCallback((preset: LabPreset) => {
     setConfig((prev) => ({
@@ -149,6 +167,8 @@ export function LabProvider({
       setOpen,
       patchTheme,
       patchMotion,
+      setVideo,
+      videoUrl,
       applyPreset,
       save,
       reset,
@@ -161,6 +181,8 @@ export function LabProvider({
       open,
       patchTheme,
       patchMotion,
+      setVideo,
+      videoUrl,
       applyPreset,
       save,
       reset,

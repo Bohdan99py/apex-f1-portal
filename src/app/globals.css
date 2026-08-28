@@ -368,3 +368,50 @@
     }
   }
 }
+
+/* Стриманий («дорослий») режим інтерфейсу — вмикається з Лабораторії.
+   Правила поза @layer, щоб перекривати утиліти Tailwind без !important. */
+html[data-ui="mature"] .rounded-3xl {
+  border-radius: 10px;
+}
+html[data-ui="mature"] .rounded-2xl {
+  border-radius: 8px;
+}
+html[data-ui="mature"] .rounded-xl {
+  border-radius: 6px;
+}
+html[data-ui="mature"] .rounded-lg {
+  border-radius: 4px;
+}
+html[data-ui="mature"] .font-black {
+  font-weight: 700;
+}
+html[data-ui="mature"] .italic {
+  font-style: normal;
+}
+html[data-ui="mature"] .uppercase {
+  letter-spacing: 0.06em;
+}
+html[data-ui="mature"] .shadow-lg,
+html[data-ui="mature"] .shadow-xl,
+html[data-ui="mature"] .shadow-2xl {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+}
+html[data-ui="mature"] .animate-car-drive-in,
+html[data-ui="mature"] .animate-rise-in,
+html[data-ui="mature"] .animate-slide-in-left,
+html[data-ui="mature"] .animate-slide-in-right,
+html[data-ui="mature"] .animate-modal-pop {
+  animation-name: fade-in;
+  animation-duration: calc(0.22s / var(--f1-anim));
+  animation-timing-function: ease-out;
+}
+html[data-ui="mature"] .animate-speed-line,
+html[data-ui="mature"] .animate-tyre-smoke,
+html[data-ui="mature"] .animate-light-sweep {
+  animation: none;
+  opacity: 0;
+}
+html[data-ui="mature"] .animate-pulse-red {
+  animation: none;
+}

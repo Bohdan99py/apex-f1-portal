@@ -1,44 +1,82 @@
 "use client";
 
-import { Check, RotateCcw, X } from "lucide-react";
-import { useState } from "react";
+import { Check, RotateCcw, Undo2, X } from "lucide-react";
+import { useMemo, useState } from "react";
 import {
   ColorField,
   RangeField,
   SelectField,
+  TextInput,
   ToggleField,
 } from "@/components/lab/controls";
 import { useLang } from "@/contexts/lang-context";
+import { CALENDAR } from "@/lib/f1/data";
+import { highlightUrl, raceHighlights } from "@/lib/f1/results";
+import { loc } from "@/lib/f1/types";
 import type { DictKey } from "@/lib/i18n-site/dict";
 import { useLab } from "@/lib/lab/client";
-import { LAB_PRESETS, type LabFont } from "@/lib/lab/config";
+import { LAB_PRESETS, type LabFont, type LabSkin } from "@/lib/lab/config";
 import { cn } from "@/lib/utils";
 
-type TabId = "colors" | "type" | "motion" | "presets";
+type TabId = "colors" | "ui" | "motion" | "videos" | "presets";
 
 const TABS: { id: TabId; key: DictKey }[] = [
   { id: "colors", key: "lab.tabColors" },
-  { id: "type", key: "lab.tabType" },
+  { id: "ui", key: "lab.tabUi" },
   { id: "motion", key: "lab.tabMotion" },
+  { id: "videos", key: "lab.tabVideos" },
   { id: "presets", key: "lab.tabPresets" },
 ];
 
+function SectionLabel({ children }: { children: string }) {
+  return (
+    <p className="border-b border-white/8 pb-2 font-mono text-[0.66rem] uppercase tracking-[0.22em] text-white/35">
+      {children}
+    </p>
+  );
+}
+
 export function LabPanel() {
   const lab = useLab();
-  const { t } = useLang();
+  const { lang, t } = useLang();
   const [tab, setTab] = useState<TabId>("colors");
+  const [videoFilter, setVideoFilter] = useState("");
   const { config } = lab;
+
+  const videoRows = useMemo(() => {
+    const query = videoFilter.trim().toLowerCase();
+    return CALENDAR.flatMap((race) =>
+      raceHighlights(race.round).map((highlight) => ({
+        race,
+        highlight,
+        fallback: highlightUrl(highlight),
+      })),
+    ).filter(({ race, highlight }) => {
+      if (!query) return true;
+      const haystack = [
+        String(race.round),
+        loc(race.gp, lang),
+        loc(race.country, lang),
+        loc(highlight.title, lang),
+      ]
+        .join(" ")
+        .toLowerCase();
+      return haystack.includes(query);
+    });
+  }, [videoFilter, lang]);
+
+  const overridden = Object.keys(config.videos).length;
 
   if (!lab.open) return null;
 
   return (
-    <aside className="animate-slide-in-right fixed inset-y-0 right-0 z-[130] flex w-full max-w-[400px] flex-col border-l border-white/10 bg-[var(--f1-surface)] shadow-2xl">
-      <header className="flex items-start justify-between gap-3 border-b border-white/10 p-4">
+    <aside className="animate-slide-in-right fixed inset-y-0 right-0 z-[130] flex w-full max-w-[420px] flex-col border-l border-white/12 bg-[var(--f1-surface)] shadow-2xl">
+      <header className="flex items-start justify-between gap-3 border-b border-white/12 px-4 py-3.5">
         <div>
-          <p className="text-sm font-black uppercase tracking-[0.18em]">
+          <p className="font-mono text-[0.7rem] uppercase tracking-[0.28em] text-white/40">
             {t("lab.title")}
           </p>
-          <p className="mt-1 text-[0.74rem] leading-snug text-white/40">
+          <p className="mt-1.5 text-[0.74rem] leading-snug text-white/45">
             {t("lab.subtitle")}
           </p>
         </div>
@@ -46,23 +84,23 @@ export function LabPanel() {
           type="button"
           onClick={() => lab.setOpen(false)}
           aria-label={t("common.close")}
-          className="rounded-full border border-white/15 p-1.5 text-white/60 transition-colors hover:border-[var(--f1-red)] hover:text-white"
+          className="rounded border border-white/15 p-1.5 text-white/55 transition-colors hover:border-[var(--f1-red)] hover:text-white"
         >
           <X className="h-4 w-4" />
         </button>
       </header>
 
-      <nav className="flex flex-wrap gap-1.5 border-b border-white/10 p-3">
+      <nav className="flex border-b border-white/12">
         {TABS.map((item) => (
           <button
             key={item.id}
             type="button"
             onClick={() => setTab(item.id)}
             className={cn(
-              "rounded-full border px-3 py-1.5 text-[0.75rem] transition-colors",
+              "flex-1 border-b-2 px-1 py-2.5 text-[0.7rem] font-medium transition-colors",
               tab === item.id
-                ? "border-[var(--f1-red)] bg-[var(--f1-red)] text-white"
-                : "border-white/12 text-white/60 hover:border-white/30 hover:text-white",
+                ? "border-[var(--f1-red)] text-white"
+                : "border-transparent text-white/45 hover:text-white/80",
             )}
           >
             {t(item.key)}
@@ -70,9 +108,10 @@ export function LabPanel() {
         ))}
       </nav>
 
-      <div className="flex-1 space-y-4 overflow-y-auto p-4">
+      <div className="flex-1 space-y-4 overflow-y-auto px-4 py-4">
         {tab === "colors" ? (
           <>
+            <SectionLabel>{t("lab.sectionAccents")}</SectionLabel>
             <ColorField
               label={t("lab.colorRed")}
               value={config.theme.red}
@@ -88,6 +127,7 @@ export function LabPanel() {
               value={config.theme.accent}
               onChange={(accent) => lab.patchTheme({ accent })}
             />
+            <SectionLabel>{t("lab.sectionSurfaces")}</SectionLabel>
             <ColorField
               label={t("lab.colorCarbon")}
               value={config.theme.carbon}
@@ -106,8 +146,22 @@ export function LabPanel() {
           </>
         ) : null}
 
-        {tab === "type" ? (
+        {tab === "ui" ? (
           <>
+            <SectionLabel>{t("lab.sectionSkin")}</SectionLabel>
+            <SelectField<LabSkin>
+              label={t("lab.skin")}
+              value={config.theme.skin}
+              onChange={(skin) => lab.patchTheme({ skin })}
+              options={[
+                { value: "vivid", label: t("lab.skinVivid") },
+                { value: "mature", label: t("lab.skinMature") },
+              ]}
+            />
+            <p className="rounded border border-white/10 bg-white/[0.03] p-3 text-[0.74rem] leading-relaxed text-white/45">
+              {t("lab.skinNote")}
+            </p>
+            <SectionLabel>{t("lab.sectionType")}</SectionLabel>
             <SelectField<LabFont>
               label={t("lab.fontFamily")}
               value={config.theme.font}
@@ -128,7 +182,7 @@ export function LabPanel() {
               suffix="×"
               onChange={(fontScale) => lab.patchTheme({ fontScale })}
             />
-            <p className="rounded-lg border border-white/10 bg-white/[0.03] p-3 text-[0.74rem] leading-relaxed text-white/40">
+            <p className="rounded border border-white/10 bg-white/[0.03] p-3 text-[0.74rem] leading-relaxed text-white/45">
               {t("lab.typeNote")}
             </p>
           </>
@@ -136,6 +190,7 @@ export function LabPanel() {
 
         {tab === "motion" ? (
           <>
+            <SectionLabel>{t("lab.tabMotion")}</SectionLabel>
             <ToggleField
               label={t("lab.motionEnabled")}
               value={config.motion.enabled}
@@ -150,31 +205,95 @@ export function LabPanel() {
               suffix="×"
               onChange={(speed) => lab.patchMotion({ speed })}
             />
-            <p className="rounded-lg border border-white/10 bg-white/[0.03] p-3 text-[0.74rem] leading-relaxed text-white/40">
+            <p className="rounded border border-white/10 bg-white/[0.03] p-3 text-[0.74rem] leading-relaxed text-white/45">
               {t("lab.motionNote")}
             </p>
           </>
         ) : null}
 
+        {tab === "videos" ? (
+          <>
+            <SectionLabel>
+              {t("lab.videosCount", {
+                total: videoRows.length,
+                changed: overridden,
+              })}
+            </SectionLabel>
+            <TextInput
+              value={videoFilter}
+              placeholder={t("lab.videoFilter")}
+              ariaLabel={t("lab.videoFilter")}
+              onChange={setVideoFilter}
+            />
+            <div className="space-y-3">
+              {videoRows.map(({ race, highlight, fallback }) => {
+                const override = config.videos[highlight.id];
+                return (
+                  <div
+                    key={highlight.id}
+                    className={cn(
+                      "space-y-2 border-l-2 pl-3",
+                      override ? "border-[var(--f1-red)]" : "border-white/12",
+                    )}
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <p className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-white/35">
+                          R{String(race.round).padStart(2, "0")} ·{" "}
+                          {loc(race.country, lang)}
+                        </p>
+                        <p className="mt-0.5 truncate text-[0.78rem] font-medium text-white/85">
+                          {loc(highlight.title, lang)}
+                        </p>
+                      </div>
+                      {override ? (
+                        <button
+                          type="button"
+                          onClick={() => lab.setVideo(highlight.id, "")}
+                          aria-label={t("lab.videoReset")}
+                          title={t("lab.videoReset")}
+                          className="shrink-0 rounded border border-white/15 p-1.5 text-white/55 transition-colors hover:border-[var(--f1-red)] hover:text-white"
+                        >
+                          <Undo2 className="h-3.5 w-3.5" />
+                        </button>
+                      ) : null}
+                    </div>
+                    <TextInput
+                      value={override ?? ""}
+                      placeholder={fallback}
+                      ariaLabel={loc(highlight.title, lang)}
+                      onChange={(url) => lab.setVideo(highlight.id, url)}
+                    />
+                  </div>
+                );
+              })}
+            </div>
+            <p className="rounded border border-white/10 bg-white/[0.03] p-3 text-[0.74rem] leading-relaxed text-white/45">
+              {t("lab.videoNote")}
+            </p>
+          </>
+        ) : null}
+
         {tab === "presets" ? (
-          <div className="space-y-2.5">
+          <div className="space-y-2">
+            <SectionLabel>{t("lab.tabPresets")}</SectionLabel>
             {LAB_PRESETS.map((preset) => (
               <button
                 key={preset.id}
                 type="button"
                 onClick={() => lab.applyPreset(preset)}
-                className="flex w-full items-center gap-3 rounded-xl border border-white/12 bg-white/[0.03] p-3 text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-white/30"
+                className="flex w-full items-center gap-3 rounded border border-white/12 bg-white/[0.03] p-2.5 text-left transition-colors hover:border-white/35"
               >
-                <span className="flex shrink-0 overflow-hidden rounded-lg border border-white/10">
+                <span className="flex shrink-0 overflow-hidden rounded-sm border border-white/10">
                   {preset.swatch.map((color) => (
                     <span
                       key={color}
-                      className="h-8 w-5"
+                      className="h-7 w-5"
                       style={{ background: color }}
                     />
                   ))}
                 </span>
-                <span className="text-sm font-semibold">
+                <span className="text-[0.82rem] font-medium">
                   {t(preset.labelKey as DictKey)}
                 </span>
               </button>
@@ -183,26 +302,37 @@ export function LabPanel() {
         ) : null}
       </div>
 
-      <footer className="flex items-center gap-2 border-t border-white/10 p-4">
-        <button
-          type="button"
-          onClick={() => lab.save()}
-          disabled={lab.saving || !lab.dirty}
-          className="flex flex-1 items-center justify-center gap-2 rounded-full bg-[var(--f1-red)] px-4 py-2.5 text-sm font-semibold text-white transition-transform hover:scale-[1.02] disabled:cursor-not-allowed disabled:opacity-45"
-        >
-          {lab.justSaved ? <Check className="h-4 w-4" /> : null}
-          {lab.justSaved ? t("common.saved") : t("common.save")}
-        </button>
-        <button
-          type="button"
-          onClick={() => lab.reset()}
-          disabled={lab.saving}
-          aria-label={t("lab.reset")}
-          title={t("lab.reset")}
-          className="rounded-full border border-white/15 p-2.5 text-white/60 transition-colors hover:border-[var(--f1-red)] hover:text-white disabled:opacity-45"
-        >
-          <RotateCcw className="h-4 w-4" />
-        </button>
+      <footer className="border-t border-white/12 px-4 py-3">
+        <p className="mb-2.5 font-mono text-[0.66rem] uppercase tracking-[0.16em] text-white/35">
+          {lab.saving
+            ? t("lab.statusSaving")
+            : lab.justSaved
+              ? t("lab.statusSaved")
+              : lab.dirty
+                ? t("lab.statusDirty")
+                : t("lab.statusClean")}
+        </p>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => lab.save()}
+            disabled={lab.saving || !lab.dirty}
+            className="flex flex-1 items-center justify-center gap-2 rounded bg-[var(--f1-red)] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            {lab.justSaved ? <Check className="h-4 w-4" /> : null}
+            {lab.justSaved ? t("common.saved") : t("common.save")}
+          </button>
+          <button
+            type="button"
+            onClick={() => lab.reset()}
+            disabled={lab.saving}
+            aria-label={t("lab.reset")}
+            title={t("lab.reset")}
+            className="rounded border border-white/15 p-2.5 text-white/55 transition-colors hover:border-[var(--f1-red)] hover:text-white disabled:opacity-40"
+          >
+            <RotateCcw className="h-4 w-4" />
+          </button>
+        </div>
       </footer>
     </aside>
   );

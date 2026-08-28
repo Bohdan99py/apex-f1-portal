@@ -11,6 +11,7 @@ import { CALENDAR, driverById, SEASON, teamById } from "@/lib/f1/data";
 import { formatRaceRange } from "@/lib/f1/format";
 import { highlightUrl, raceHighlights, raceResult } from "@/lib/f1/results";
 import { loc, type Race } from "@/lib/f1/types";
+import { useLab } from "@/lib/lab/client";
 import { cn } from "@/lib/utils";
 
 type RaceTab = "info" | "results" | "highlights";
@@ -19,6 +20,7 @@ const PODIUM_COLORS = ["#ffd45e", "#cfd6dd", "#c68a4a"];
 
 export function CalendarBoard() {
   const { lang, t } = useLang();
+  const lab = useLab();
   const [filter, setFilter] = useState("all");
   const [selected, setSelected] = useState<Race | null>(null);
   const [tab, setTab] = useState<RaceTab>("info");
@@ -311,7 +313,7 @@ export function CalendarBoard() {
                   {highlights.map((item, index) => (
                     <a
                       key={item.id}
-                      href={highlightUrl(item)}
+                      href={lab.videoUrl(item.id, highlightUrl(item))}
                       target="_blank"
                       rel="noreferrer"
                       style={{ animationDelay: `${index * 70}ms` }}

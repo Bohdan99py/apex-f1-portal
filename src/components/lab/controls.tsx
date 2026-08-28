@@ -155,3 +155,27 @@ export function ToggleField({
     </button>
   );
 }
+
+export function TextInput({
+  value,
+  placeholder,
+  onChange,
+  ariaLabel,
+}: {
+  value: string;
+  placeholder?: string;
+  onChange: (value: string) => void;
+  ariaLabel?: string;
+}) {
+  return (
+    <input
+      type="text"
+      value={value}
+      aria-label={ariaLabel}
+      placeholder={placeholder}
+      spellCheck={false}
+      onChange={(event) => onChange(event.target.value)}
+      className="w-full rounded border border-white/12 bg-white/[0.03] px-2.5 py-2 font-mono text-[0.72rem] text-white/80 outline-none transition-colors placeholder:text-white/25 focus:border-[var(--f1-red)]"
+    />
+  );
+}
