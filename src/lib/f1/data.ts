@@ -1,5 +1,13 @@
 import { DRIVER_PHOTOS, TEAM_PHOTOS } from "./media";
-import type { Driver, NewsItem, Race, Team } from "./types";
+import { driverSeasonPoints } from "./standings";
+import type {
+  Driver,
+  DriverBase,
+  NewsItem,
+  Race,
+  Team,
+  TeamBase,
+} from "./types";
 
 export const SEASON = 2026;
 export const STANDINGS_UPDATED = "2026-08-23";
@@ -27,7 +35,7 @@ export function galleryImage(seed: string, w = 1200): string {
   return px(GALLERY[hash % GALLERY.length], w);
 }
 
-export const TEAMS: Team[] = [
+const TEAM_BASE: TeamBase[] = [
   {
     id: "mercedes",
     name: "Mercedes",
@@ -37,8 +45,6 @@ export const TEAMS: Team[] = [
     carModel: "W17",
     color: "#00d7b6",
     accent: "#003f36",
-    points: 425,
-    position: 1,
     drivers: ["antonelli", "russell"],
   },
   {
@@ -50,8 +56,6 @@ export const TEAMS: Team[] = [
     carModel: "SF-26",
     color: "#ff2800",
     accent: "#4a0500",
-    points: 334,
-    position: 2,
     drivers: ["hamilton", "leclerc"],
   },
   {
@@ -63,8 +67,6 @@ export const TEAMS: Team[] = [
     carModel: "MCL40",
     color: "#ff8000",
     accent: "#4a2400",
-    points: 263,
-    position: 3,
     drivers: ["norris", "piastri"],
   },
   {
@@ -76,8 +78,6 @@ export const TEAMS: Team[] = [
     carModel: "RB22",
     color: "#3671c6",
     accent: "#0b1e46",
-    points: 186,
-    position: 4,
     drivers: ["verstappen", "hadjar"],
   },
   {
@@ -89,8 +89,6 @@ export const TEAMS: Team[] = [
     carModel: "VCARB 03",
     color: "#6692ff",
     accent: "#141c3a",
-    points: 61,
-    position: 5,
     drivers: ["lawson", "lindblad"],
   },
   {
@@ -102,8 +100,6 @@ export const TEAMS: Team[] = [
     carModel: "A526",
     color: "#ff87bc",
     accent: "#3d1226",
-    points: 54,
-    position: 6,
     drivers: ["gasly", "colapinto"],
   },
   {
@@ -115,8 +111,6 @@ export const TEAMS: Team[] = [
     carModel: "FW48",
     color: "#64c4ff",
     accent: "#0b2b3d",
-    points: 52,
-    position: 7,
     drivers: ["sainz", "albon"],
   },
   {
@@ -128,8 +122,6 @@ export const TEAMS: Team[] = [
     carModel: "AMR26",
     color: "#229971",
     accent: "#062e21",
-    points: 37,
-    position: 8,
     drivers: ["alonso", "stroll"],
   },
   {
@@ -141,8 +133,6 @@ export const TEAMS: Team[] = [
     carModel: "VF-26",
     color: "#b6babd",
     accent: "#2a2c2e",
-    points: 32,
-    position: 9,
     drivers: ["bearman", "ocon"],
   },
   {
@@ -154,8 +144,6 @@ export const TEAMS: Team[] = [
     carModel: "R26",
     color: "#c5122e",
     accent: "#3a0510",
-    points: 29,
-    position: 10,
     drivers: ["hulkenberg", "bortoleto"],
   },
   {
@@ -167,13 +155,11 @@ export const TEAMS: Team[] = [
     carModel: "MAC-26",
     color: "#b3995d",
     accent: "#2b2415",
-    points: 8,
-    position: 11,
     drivers: ["bottas", "perez"],
   },
 ];
 
-export const DRIVERS: Driver[] = [
+const DRIVER_BASE: DriverBase[] = [
   {
     id: "antonelli",
     name: { uk: "Кімі Антонеллі", en: "Kimi Antonelli" },
@@ -182,8 +168,6 @@ export const DRIVERS: Driver[] = [
     country: { uk: "Італія", en: "Italy" },
     flag: "🇮🇹",
     teamId: "mercedes",
-    points: 242,
-    position: 1,
   },
   {
     id: "russell",
@@ -193,8 +177,6 @@ export const DRIVERS: Driver[] = [
     country: { uk: "Велика Британія", en: "United Kingdom" },
     flag: "🇬🇧",
     teamId: "mercedes",
-    points: 183,
-    position: 2,
   },
   {
     id: "hamilton",
@@ -204,8 +186,6 @@ export const DRIVERS: Driver[] = [
     country: { uk: "Велика Британія", en: "United Kingdom" },
     flag: "🇬🇧",
     teamId: "ferrari",
-    points: 179,
-    position: 3,
   },
   {
     id: "norris",
@@ -215,8 +195,6 @@ export const DRIVERS: Driver[] = [
     country: { uk: "Велика Британія", en: "United Kingdom" },
     flag: "🇬🇧",
     teamId: "mclaren",
-    points: 159,
-    position: 4,
   },
   {
     id: "leclerc",
@@ -226,8 +204,6 @@ export const DRIVERS: Driver[] = [
     country: { uk: "Монако", en: "Monaco" },
     flag: "🇲🇨",
     teamId: "ferrari",
-    points: 155,
-    position: 5,
   },
   {
     id: "verstappen",
@@ -237,8 +213,6 @@ export const DRIVERS: Driver[] = [
     country: { uk: "Нідерланди", en: "Netherlands" },
     flag: "🇳🇱",
     teamId: "redbull",
-    points: 112,
-    position: 6,
   },
   {
     id: "piastri",
@@ -248,8 +222,6 @@ export const DRIVERS: Driver[] = [
     country: { uk: "Австралія", en: "Australia" },
     flag: "🇦🇺",
     teamId: "mclaren",
-    points: 104,
-    position: 7,
   },
   {
     id: "hadjar",
@@ -259,8 +231,6 @@ export const DRIVERS: Driver[] = [
     country: { uk: "Франція", en: "France" },
     flag: "🇫🇷",
     teamId: "redbull",
-    points: 74,
-    position: 8,
   },
   {
     id: "lawson",
@@ -270,8 +240,6 @@ export const DRIVERS: Driver[] = [
     country: { uk: "Нова Зеландія", en: "New Zealand" },
     flag: "🇳🇿",
     teamId: "racingbulls",
-    points: 49,
-    position: 9,
   },
   {
     id: "gasly",
@@ -281,8 +249,6 @@ export const DRIVERS: Driver[] = [
     country: { uk: "Франція", en: "France" },
     flag: "🇫🇷",
     teamId: "alpine",
-    points: 44,
-    position: 10,
   },
   {
     id: "alonso",
@@ -292,8 +258,6 @@ export const DRIVERS: Driver[] = [
     country: { uk: "Іспанія", en: "Spain" },
     flag: "🇪🇸",
     teamId: "astonmartin",
-    points: 33,
-    position: 11,
   },
   {
     id: "sainz",
@@ -303,8 +267,6 @@ export const DRIVERS: Driver[] = [
     country: { uk: "Іспанія", en: "Spain" },
     flag: "🇪🇸",
     teamId: "williams",
-    points: 28,
-    position: 12,
   },
   {
     id: "albon",
@@ -314,8 +276,6 @@ export const DRIVERS: Driver[] = [
     country: { uk: "Таїланд", en: "Thailand" },
     flag: "🇹🇭",
     teamId: "williams",
-    points: 24,
-    position: 13,
   },
   {
     id: "hulkenberg",
@@ -325,8 +285,6 @@ export const DRIVERS: Driver[] = [
     country: { uk: "Німеччина", en: "Germany" },
     flag: "🇩🇪",
     teamId: "audi",
-    points: 21,
-    position: 14,
   },
   {
     id: "bearman",
@@ -336,8 +294,6 @@ export const DRIVERS: Driver[] = [
     country: { uk: "Велика Британія", en: "United Kingdom" },
     flag: "🇬🇧",
     teamId: "haas",
-    points: 18,
-    position: 15,
   },
   {
     id: "ocon",
@@ -347,8 +303,6 @@ export const DRIVERS: Driver[] = [
     country: { uk: "Франція", en: "France" },
     flag: "🇫🇷",
     teamId: "haas",
-    points: 14,
-    position: 16,
   },
   {
     id: "lindblad",
@@ -358,8 +312,6 @@ export const DRIVERS: Driver[] = [
     country: { uk: "Велика Британія", en: "United Kingdom" },
     flag: "🇬🇧",
     teamId: "racingbulls",
-    points: 12,
-    position: 17,
   },
   {
     id: "colapinto",
@@ -369,8 +321,6 @@ export const DRIVERS: Driver[] = [
     country: { uk: "Аргентина", en: "Argentina" },
     flag: "🇦🇷",
     teamId: "alpine",
-    points: 10,
-    position: 18,
   },
   {
     id: "bortoleto",
@@ -380,8 +330,6 @@ export const DRIVERS: Driver[] = [
     country: { uk: "Бразилія", en: "Brazil" },
     flag: "🇧🇷",
     teamId: "audi",
-    points: 8,
-    position: 19,
   },
   {
     id: "bottas",
@@ -391,8 +339,6 @@ export const DRIVERS: Driver[] = [
     country: { uk: "Фінляндія", en: "Finland" },
     flag: "🇫🇮",
     teamId: "cadillac",
-    points: 6,
-    position: 20,
   },
   {
     id: "stroll",
@@ -402,8 +348,6 @@ export const DRIVERS: Driver[] = [
     country: { uk: "Канада", en: "Canada" },
     flag: "🇨🇦",
     teamId: "astonmartin",
-    points: 4,
-    position: 21,
   },
   {
     id: "perez",
@@ -413,10 +357,39 @@ export const DRIVERS: Driver[] = [
     country: { uk: "Мексика", en: "Mexico" },
     flag: "🇲🇽",
     teamId: "cadillac",
-    points: 2,
-    position: 22,
   },
 ];
+
+
+// Очки й позиції НЕ проставляються руками: вони рахуються з результатів гонок
+// (src/lib/f1/season.ts). Так залік, сторінки етапів і форма пілотів завжди
+// узгоджені між собою — виправлення однієї гонки автоматично рухає таблицю.
+function buildDrivers(): Driver[] {
+  const points = driverSeasonPoints();
+  return DRIVER_BASE.map((driver) => ({
+    ...driver,
+    points: points[driver.id] ?? 0,
+    position: 0,
+  }))
+    .sort((a, b) => b.points - a.points || a.number - b.number)
+    .map((driver, index) => ({ ...driver, position: index + 1 }));
+}
+
+function buildTeams(drivers: Driver[]): Team[] {
+  return TEAM_BASE.map((team) => ({
+    ...team,
+    points: team.drivers.reduce(
+      (sum, id) => sum + (drivers.find((d) => d.id === id)?.points ?? 0),
+      0,
+    ),
+    position: 0,
+  }))
+    .sort((a, b) => b.points - a.points || a.name.localeCompare(b.name))
+    .map((team, index) => ({ ...team, position: index + 1 }));
+}
+
+export const DRIVERS: Driver[] = buildDrivers();
+export const TEAMS: Team[] = buildTeams(DRIVERS);
 
 export const CALENDAR: Race[] = [
   { round: 1, flag: "🇦🇺", country: { uk: "Австралія", en: "Australia" }, gp: { uk: "Гран-прі Австралії", en: "Australian Grand Prix" }, circuit: { uk: "Альберт-Парк", en: "Albert Park" }, city: { uk: "Мельбурн", en: "Melbourne" }, start: "2026-03-06", end: "2026-03-08", sprint: false, image: px(11876812) },
@@ -449,7 +422,7 @@ export const FALLBACK_NEWS: NewsItem[] = [
     id: "fallback-zandvoort-norris",
     title: "Norris wins the Dutch Grand Prix, Antonelli second",
     summary:
-      "Lando Norris took his second win in a row as McLaren's upgrade package beat both Mercedes at Zandvoort. Kimi Antonelli finished second and kept a 59-point championship lead, with George Russell completing the podium.",
+      "Lando Norris took his second win in a row as McLaren's upgrade package beat both Mercedes at Zandvoort. Kimi Antonelli finished second and kept a 37-point championship lead, with George Russell completing the podium.",
     url: "https://www.formula1.com/en/latest/all",
     image: px(28680794),
     publishedAt: "2026-08-23T15:00:00.000Z",

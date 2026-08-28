@@ -6,6 +6,9 @@ export function loc(value: Localized, lang: Lang): string {
   return value[lang] ?? value.uk;
 }
 
+export type TeamBase = Omit<Team, "points" | "position">;
+export type DriverBase = Omit<Driver, "points" | "position">;
+
 export type Team = {
   id: string;
   name: string;

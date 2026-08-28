@@ -181,8 +181,8 @@ export const RACE_RESULTS: Record<number, RaceResult> = {
       { driverId: "russell", position: 3, gap: { uk: "+18,375", en: "+18.375" } },
     ],
     note: {
-      uk: "Друга поспіль перемога Норріса в Зандворті. Антонеллі зберіг 59 очок відриву в чемпіонаті.",
-      en: "Norris's second win in a row at Zandvoort. Antonelli kept a 59-point championship lead.",
+      uk: "Друга поспіль перемога Норріса в Зандворті. Антонеллі зберіг 37 очок відриву в чемпіонаті.",
+      en: "Norris's second win in a row at Zandvoort. Antonelli kept a 37-point championship lead.",
     },
   },
 };
