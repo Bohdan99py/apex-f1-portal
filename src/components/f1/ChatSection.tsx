@@ -5,6 +5,8 @@ import { useCallback, useEffect, useState } from "react";
 import { ChatRoom } from "@/components/f1/ChatRoom";
 import { useAuth } from "@/contexts/auth-context";
 import { useLang } from "@/contexts/lang-context";
+import { type Localized, loc } from "@/lib/f1/types";
+import type { Lang } from "@/lib/i18n-site/dict";
 import { getBrowserSupabase } from "@/lib/supabase/client";
 import { TABLES } from "@/lib/supabase/tables";
 import { cn } from "@/lib/utils";
@@ -18,6 +20,61 @@ export type Topic = {
   pinned: boolean;
   createdBy: string | null;
 };
+
+/**
+ * Базові теми лежать у базі одним рядком тексту, тому переклад тримаємо тут:
+ * для системних slug беремо текст зі словника, для тем користувачів — з бази.
+ */
+const BUILT_IN_TEXT: Record<
+  string,
+  { title: Localized; description: Localized }
+> = {
+  paddock: {
+    title: { uk: "Падок", en: "Paddock" },
+    description: {
+      uk: "Загальний чат: усе про поточний вікенд і сезон.",
+      en: "The general room: anything about this weekend and the season.",
+    },
+  },
+  "favourite-driver": {
+    title: { uk: "Улюблений пілот", en: "Favourite driver" },
+    description: {
+      uk: "За кого вболіваєш і чому саме за нього.",
+      en: "Who you support, and why it is them.",
+    },
+  },
+  predictions: {
+    title: { uk: "Прогнози на етап", en: "Race predictions" },
+    description: {
+      uk: "Хто виграє наступну гонку і хто зійде на першому колі.",
+      en: "Who wins the next race and who retires on lap one.",
+    },
+  },
+  "tech-2026": {
+    title: { uk: "Техніка 2026", en: "2026 tech" },
+    description: {
+      uk: "Нові силові установки, активна аеродинаміка, стале пальне.",
+      en: "New power units, active aerodynamics, sustainable fuel.",
+    },
+  },
+  classics: {
+    title: { uk: "Класика Ф1", en: "Classic F1" },
+    description: {
+      uk: "Легендарні гонки, старі боліди й пілоти минулого.",
+      en: "Legendary races, old cars and the drivers who drove them.",
+    },
+  },
+};
+
+function topicTitle(topic: Topic, lang: Lang): string {
+  const built = BUILT_IN_TEXT[topic.slug];
+  return built ? loc(built.title, lang) : topic.title;
+}
+
+function topicDescription(topic: Topic, lang: Lang): string | null {
+  const built = BUILT_IN_TEXT[topic.slug];
+  return built ? loc(built.description, lang) : topic.description;
+}
 
 /**
  * Якщо 12-chat-topics.sql ще не виконано, чат не має падати:
@@ -118,7 +175,7 @@ function slugify(value: string): string {
 
 export function ChatSection() {
   const supabase = getBrowserSupabase();
-  const { t } = useLang();
+  const { lang, t } = useLang();
   const { user, canWrite, isAdmin } = useAuth();
   const [topics, setTopics] = useState<Topic[]>(FALLBACK_TOPICS);
   const [active, setActive] = useState("paddock");
@@ -285,7 +342,7 @@ export function ChatSection() {
                   <span className="min-w-0 flex-1">
                     <span className="flex items-center gap-1.5">
                       <span className="truncate text-sm font-semibold">
-                        {topic.title}
+                        {topicTitle(topic, lang)}
                       </span>
                       {own ? (
                         <span className="shrink-0 rounded-full border border-[var(--f1-accent)]/40 px-1.5 text-[9px] uppercase tracking-[0.1em] text-[var(--f1-accent)]">
@@ -293,9 +350,9 @@ export function ChatSection() {
                         </span>
                       ) : null}
                     </span>
-                    {topic.description ? (
+                    {topicDescription(topic, lang) ? (
                       <span className="mt-0.5 line-clamp-2 hidden text-[11px] leading-snug text-white/35 lg:block">
-                        {topic.description}
+                        {topicDescription(topic, lang)}
                       </span>
                     ) : null}
                   </span>
@@ -407,8 +464,8 @@ export function ChatSection() {
         <ChatRoom
           key={current.slug}
           room={current.slug}
-          title={`${current.emoji} ${current.title}`}
-          subtitle={current.description}
+          title={`${current.emoji} ${topicTitle(current, lang)}`}
+          subtitle={topicDescription(current, lang)}
         />
       ) : null}
     </div>

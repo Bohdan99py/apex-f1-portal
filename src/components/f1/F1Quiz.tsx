@@ -115,7 +115,7 @@ function buildQuestions(): Question[] {
       },
     },
     {
-      id: "constructor",
+      id: "constructors-leader",
       level: "medium",
       prompt: {
         uk: "Хто лідирує в Кубку конструкторів?",
@@ -388,6 +388,18 @@ function buildQuestions(): Question[] {
   ];
 }
 
+/**
+ * Відповіді лежать у звичайному об'єкті, тому читати їх можна лише через
+ * hasOwn: питання з id "constructor" підхоплювало Object.prototype.constructor
+ * і показувалось уже відповіданим ще до першого кліку.
+ */
+function pickedOf(
+  answers: Record<string, number>,
+  id: string,
+): number | undefined {
+  return Object.hasOwn(answers, id) ? answers[id] : undefined;
+}
+
 const LEVEL_KEY = {
   easy: "quiz.levelEasy",
   medium: "quiz.levelMedium",
@@ -407,13 +419,13 @@ export function F1Quiz() {
 
   const answered = Object.keys(answers).length;
   const score = questions.filter(
-    (question) => answers[question.id] === question.answer,
+    (question) => pickedOf(answers, question.id) === question.answer,
   ).length;
   const done = answered === questions.length;
 
   const streak = questions.reduce(
     (state, question) => {
-      const picked = answers[question.id];
+      const picked = pickedOf(answers, question.id);
       if (picked === undefined) return state;
       const current = picked === question.answer ? state.current + 1 : 0;
       return { current, best: Math.max(state.best, current) };
@@ -453,7 +465,7 @@ export function F1Quiz() {
 
       <ol className="space-y-3">
         {questions.map((question, index) => {
-          const picked = answers[question.id];
+          const picked = pickedOf(answers, question.id);
           const settled = picked !== undefined;
           return (
             <li

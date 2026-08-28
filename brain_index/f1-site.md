@@ -290,10 +290,20 @@ Chrome CSS плавніше): `car-drive-in`, `wheel-spin`, `tyre-smoke`, `speed
 
 ## Спільнота (`/community`)
 
-`CommunityBoard` — двоколонковий розділ: ліворуч навігація, згрупована за
-`community.groupTalk / groupPlay / groupPeople`, праворуч вміст. На телефоні
-колонка перетворюється на рядок чипів. П'ять розділів:
-- **Чат падока** — `ChatSection`: ліворуч список тем, праворуч `ChatRoom`
+Кожен розділ — ОКРЕМА СТОРІНКА, не вкладка: `/community/chat`,
+`/community/predictions`, `/community/quiz`, `/community/achievements`,
+`/community/pulse`. Сам `/community` — вітрина з картками розділів, правилами
+падока і списком команд. Спроба зібрати все на одному екрані дала три колонки
+(навігація + чат + правила), які накладались одна на одну на ноутбуці.
+
+Перелік розділів живе в `src/lib/f1/community-nav.ts` і використовується
+одразу в трьох місцях: `CommunitySubNav` (рядок пігулок у
+`community/layout.tsx`), вітрина `/community` і бічне меню сайту, де розділи
+йдуть підпунктами (`sub: true`) під «Спільнотою». Підсвічування в шапці бере
+НАЙДОВШИЙ збіг шляху, інакше на `/community/chat` світилась би «Спільнота».
+
+Вміст сторінок:
+- **Чат падока** (`/community/chat`) — `ChatSection`: ліворуч список тем, праворуч `ChatRoom`
   (Realtime, `apxf1_chat_messages`). Тема = рядок `apxf1_chat_topics`
   (`sql-supabase/12-chat-topics.sql`), а `chat_messages.room` = `topics.slug`.
   Базові теми приїжджають seed-ом (paddock, favourite-driver, predictions,
@@ -301,6 +311,9 @@ Chrome CSS плавніше): `car-drive-in`, `wheel-spin`, `tyre-smoke`, `speed
   створює будь-хто з правом запису; slug транслітерується з назви на клієнті,
   при збігу додається суфікс. Якщо SQL ще не виконано, запит падає — тоді
   показуються `FALLBACK_TOPICS` із того ж файлу і чат працює як раніше.
+  Назви й описи базових тем у базі лежать одним рядком українською, тому
+  переклад тримає `BUILT_IN_TEXT` у `ChatSection`: для системних slug текст
+  береться зі словника, для тем користувачів — з бази як є.
 - **Прогноз на етап** — `PollBoard` із трьох `PollCard`: переможець наступного Гран-прі
   (`winner-r{round}`), чемпіон сезону (`champion-2026`), найкраща траса (`circuit-2026`).
   Усе в одній таблиці `apxf1_poll_votes` (`sql-supabase/08-poll-votes.sql`),
@@ -345,6 +358,11 @@ Realtime по `user_id=eq.<свій>`. Якщо таблиці ще немає �
   `apxf1_profiles`, вкладений select падає з «more than one relationship was found».
   Лікується підказкою в запиті: `apxf1_profiles!user_id(...)`, а зайвий ключ прибирає
   `sql-supabase/09-fix-comments-and-teams.sql`.
+- **`{}["constructor"]` — це не undefined.** Відповіді вікторини лежать у
+  звичайному об'єкті, а питання мало id `constructor`, тому `answers[id]`
+  повертало `Object.prototype.constructor` і питання про Кубок конструкторів
+  показувалось уже відповіданим ще до першого кліку. Лікується читанням через
+  `Object.hasOwn` (`pickedOf`) — id перейменовано, але захист лишається.
 - **Лайк коментаря показував 0.** Стан був суто оптимістичним, а помилку запису
   ніхто не перевіряв: якщо RLS відхиляла insert (або спрацьовував PK
   `comment_id + user_id`), серце світилось, а після перезавантаження лічильник

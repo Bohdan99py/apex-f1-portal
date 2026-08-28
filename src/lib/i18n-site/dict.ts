@@ -356,6 +356,28 @@ export const DICT = {
   "community.groupPlay": { uk: "Активності", en: "Play" },
   "community.groupPeople": { uk: "Люди", en: "People" },
   "community.sectionHint": { uk: "Розділ спільноти", en: "Community section" },
+  "community.open": { uk: "Відкрити", en: "Open" },
+  "community.rules": { uk: "Правила падока", en: "Paddock rules" },
+  "community.chatLead": {
+    uk: "Кожна тема — окрема кімната з живим ефіром. Обери готову або створи свою: улюблений пілот, прогнози, техніка чи класика Ф1.",
+    en: "Every topic is its own live room. Pick one or start your own: favourite driver, predictions, tech or classic F1.",
+  },
+  "community.pollLead": {
+    uk: "Голосування перед етапом: переможець наступного Гран-прі, чемпіон сезону і найкраща траса календаря. Голос один, але його можна змінити.",
+    en: "Vote before the round: next Grand Prix winner, season champion and the best circuit. One vote each, changeable any time.",
+  },
+  "community.quizLead": {
+    uk: "Вісімнадцять питань трьох рівнів — від кількості команд до скасованого очка за найшвидше коло. Цифри беруться з реальних даних сезону.",
+    en: "Eighteen questions across three levels, from the number of teams to the scrapped fastest-lap point. The numbers come from real season data.",
+  },
+  "community.achLead": {
+    uk: "Нагороди рахуються з реальної активності: коментарі, чат, лайки, голосування. Окремої таблиці нагород немає — накрутити нічого.",
+    en: "Awards are counted from real activity: comments, chat, likes and votes. There is no awards table to game.",
+  },
+  "community.pulseLead": {
+    uk: "Скільки нас, за кого вболіваємо і хто щойно приєднався. Натисни на команду — відкриється її фірмовий магазин.",
+    en: "How many of us there are, who we support and who just joined. Tap a team to open its official store.",
+  },
 
   "poll.kicker": { uk: "Хто виграє наступний Гран-прі", en: "Who wins the next Grand Prix" },
   "poll.total": { uk: "голосів: {count}", en: "votes: {count}" },

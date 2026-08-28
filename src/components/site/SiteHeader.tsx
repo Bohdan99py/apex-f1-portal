@@ -22,11 +22,18 @@ import { LangSwitcher } from "@/components/site/LangSwitcher";
 import { NotificationBell } from "@/components/site/NotificationBell";
 import { displayNameOf, useAuth } from "@/contexts/auth-context";
 import { useLang } from "@/contexts/lang-context";
+import { COMMUNITY_SECTIONS } from "@/lib/f1/community-nav";
 import type { DictKey } from "@/lib/i18n-site/dict";
 import { localePath, stripLocale } from "@/lib/i18n-site/path";
 import { cn } from "@/lib/utils";
 
-type NavItem = { path: string; key: DictKey; icon: typeof Flag };
+type NavItem = {
+  path: string;
+  key: DictKey;
+  icon: typeof Flag;
+  /** Підпункт розділу: у панелі малюється з відступом. */
+  sub?: boolean;
+};
 
 // Пунктів стало забагато для горизонтального меню, тому вони згруповані
 // й живуть у бічній панелі. Групи — це заголовки всередині панелі.
@@ -56,7 +63,15 @@ const NAV_GROUPS: { key: DictKey; items: NavItem[] }[] = [
   },
   {
     key: "nav.groupTalk",
-    items: [{ path: "/community", key: "nav.community", icon: MessagesSquare }],
+    items: [
+      { path: "/community", key: "nav.community", icon: MessagesSquare },
+      ...COMMUNITY_SECTIONS.map((section) => ({
+        path: section.path,
+        key: section.key,
+        icon: section.icon,
+        sub: true,
+      })),
+    ],
   },
 ];
 
@@ -98,10 +113,14 @@ export function SiteHeader() {
   }, [open]);
 
   const href = (path: string) => localePath(lang, path);
-  const isActive = (path: string) =>
-    path === "/" ? basePath === "/" : basePath.startsWith(path);
 
-  const active = ALL_ITEMS.find((item) => isActive(item.path));
+  // Підсвічується найточніший збіг: на /community/chat це «Чат падока»,
+  // а не батьківський розділ «Спільнота».
+  const active = ALL_ITEMS.filter(
+    (item) => basePath === item.path || basePath.startsWith(`${item.path}/`),
+  ).sort((a, b) => b.path.length - a.path.length)[0];
+
+  const isActive = (path: string) => active?.path === path;
 
   return (
     <>
@@ -215,7 +234,10 @@ export function SiteHeader() {
                       key={item.path}
                       href={href(item.path)}
                       className={cn(
-                        "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
+                        "flex items-center gap-3 rounded-lg py-2.5 text-sm font-medium transition-colors",
+                        item.sub
+                          ? "ml-3 border-l border-white/10 pl-4 pr-3 text-[13px]"
+                          : "px-3",
                         isActive(item.path)
                           ? "bg-[var(--f1-red)]/15 text-white"
                           : "text-white/65 hover:bg-white/[0.04] hover:text-white",
