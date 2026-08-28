@@ -6,6 +6,7 @@ export const TABLES = {
   commentLikes: `${TABLE_PREFIX}comment_likes`,
   chatMessages: `${TABLE_PREFIX}chat_messages`,
   newsReactions: `${TABLE_PREFIX}news_reactions`,
+  pollVotes: `${TABLE_PREFIX}poll_votes`,
 } as const;
 
 export const PROFILE_RELATION = TABLES.profiles;

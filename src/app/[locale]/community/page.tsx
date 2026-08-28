@@ -1,13 +1,13 @@
 import { MessagesSquare, ShieldCheck, Users } from "lucide-react";
 import type { Metadata } from "next";
-import { ChatRoom } from "@/components/f1/ChatRoom";
+import { CommunityBoard } from "@/components/f1/CommunityBoard";
 import { TEAMS } from "@/lib/f1/data";
 import { normalizeLang, t } from "@/lib/i18n-site/dict";
 
 export const metadata: Metadata = {
   title: "Fan community | Apex",
   description:
-    "Live chat for Formula 1 fans: races, strategies and paddock rumours in real time.",
+    "Live chat, race predictions and community stats for Formula 1 fans, in real time.",
 };
 
 export default async function CommunityPage({
@@ -51,7 +51,7 @@ export default async function CommunityPage({
       </header>
 
       <div className="grid gap-8 lg:grid-cols-[1.6fr_0.9fr] lg:items-start">
-        <ChatRoom />
+        <CommunityBoard />
 
         <aside className="space-y-4">
           {rules.map((rule, index) => (
