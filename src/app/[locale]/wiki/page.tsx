@@ -1,7 +1,10 @@
+import { ArrowRight, GraduationCap } from "lucide-react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { WikiBoard } from "@/components/f1/WikiBoard";
 import { GLOSSARY } from "@/lib/f1/glossary";
 import { normalizeLang, t } from "@/lib/i18n-site/dict";
+import { localePath } from "@/lib/i18n-site/path";
 
 export const metadata: Metadata = {
   title: "Formula 1 glossary | Apex",
@@ -29,6 +32,17 @@ export default async function WikiPage({
         <p className="mt-3 max-w-2xl text-sm text-white/45">
           {t(lang, "wiki.lead")}
         </p>
+
+        <Link
+          href={localePath(lang, "/start")}
+          className="group mt-5 flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition-colors hover:border-[var(--f1-red)]/50"
+        >
+          <GraduationCap className="mt-0.5 h-5 w-5 shrink-0 text-[var(--f1-red)]" />
+          <span className="min-w-0 flex-1 text-sm leading-relaxed text-white/55">
+            {t(lang, "start.wikiHint")}
+          </span>
+          <ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-white/30 transition-transform group-hover:translate-x-1" />
+        </Link>
       </header>
 
       <WikiBoard />

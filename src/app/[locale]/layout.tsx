@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { LabLauncher } from "@/components/lab/LabLauncher";
+import { BackToTop } from "@/components/site/BackToTop";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { LangProvider } from "@/contexts/lang-context";
@@ -27,10 +28,11 @@ export default async function LocaleLayout({
     <LangProvider lang={lang}>
       <LabProvider initialConfig={labConfig}>
         <SeasonProvider>
-        <SiteHeader />
-        <main className="min-h-screen">{children}</main>
-        <SiteFooter lang={lang} />
-        <LabLauncher />
+          <SiteHeader />
+          <main className="min-h-screen">{children}</main>
+          <SiteFooter lang={lang} />
+          <LabLauncher />
+          <BackToTop />
         </SeasonProvider>
       </LabProvider>
     </LangProvider>

@@ -44,7 +44,14 @@ export function LangSwitcher({ compact = false }: { compact?: boolean }) {
       {open ? (
         <div
           role="listbox"
-          className="animate-dropdown-in absolute right-0 top-[calc(100%+8px)] z-50 w-44 rounded-xl border border-white/10 bg-[var(--f1-ink)]/95 p-1.5 shadow-2xl shadow-black/60 backdrop-blur-xl"
+          className={cn(
+            "animate-dropdown-in absolute z-50 rounded-xl border border-white/10 bg-[var(--f1-ink)]/95 p-1.5 shadow-2xl shadow-black/60 backdrop-blur-xl",
+            // У бічній панелі кнопка стоїть біля нижнього краю екрана,
+            // тому список розкривається вгору й на всю ширину панелі.
+            compact
+              ? "inset-x-0 bottom-[calc(100%+8px)]"
+              : "right-0 top-[calc(100%+8px)] w-44",
+          )}
         >
           {LANGS.map((option, index) => (
             <Link

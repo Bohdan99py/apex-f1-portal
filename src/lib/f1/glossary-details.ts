@@ -140,6 +140,102 @@ export const GLOSSARY_DETAILS: Record<string, Localized> = {
     uk: "Найшвидше коло майже завжди ставлять наприкінці гонки, коли бак майже порожній, а траса загумована — саме тому команди інколи посилають пілота на зайвий піт-стоп за свіжою гумою. Раніше за це давали додаткове очко пілоту з першої десятки, і на цьому будувалися окремі стратегії; правило скасували, і тепер це суто статистика.",
     en: "The fastest lap is almost always set late in the race, when the fuel load is nearly gone and the track is fully rubbered in — which is why teams sometimes send a driver in for an extra stop on fresh tyres. It used to score a bonus point for a top-ten finisher, and whole strategies were built on it; the rule was dropped and it is now purely a statistic.",
   },
+  downforce: {
+    uk: "На швидкості під 300 км/год притискна сила перевищує тонну — теоретично болід міг би їхати по стелі. Плата за це — опір: та сама конфігурація крил, що тримає в поворотах, з'їдає швидкість на прямій. Тому налаштування на Монцу й на Монако відрізняються радикально: там мінімум крил і 350 км/год, тут максимум і 290 на найшвидшій ділянці.",
+    en: "At around 300 km/h the downforce exceeds a tonne — in theory the car could drive on the ceiling. The price is drag: the same wing setup that holds you in the corners eats straight-line speed. Monza and Monaco setups are therefore opposites: minimum wing and 350 km/h at one, maximum wing and 290 at the other.",
+  },
+  "aero-balance": {
+    uk: "Баланс змінюється сам собою впродовж кола й гонки: із витратою пального машина легшає, гума зношується нерівномірно, а в потоці за суперником переднє крило втрачає більше, ніж заднє. Тому пілот весь час підкручує баланс гальм і диференціал — це спроби компенсувати аеробаланс, який поїхав.",
+    en: "The balance shifts on its own through a lap and a race: the car lightens as fuel burns off, tyres wear unevenly, and in another car's wake the front wing loses more than the rear. That is why a driver keeps adjusting brake bias and differential — attempts to compensate for an aero balance that has drifted.",
+  },
+  "ride-height": {
+    uk: "Днище працює тим краще, чим воно нижче — але лише до межі, за якою потік зривається і притискання зникає стрибком (те саме порпойзинг). Тому команди шукають найнижче положення, яке ще стабільне, і закладають запас на просідання підвіски на швидкості та на нерівності конкретної траси. У Монако й Баку кліренс піднімають через бордюри.",
+    en: "The floor works better the lower it sits — but only up to the point where the airflow stalls and downforce collapses in a step (that is porpoising). So teams hunt for the lowest stable position and leave margin for the suspension squatting at speed and for a given track's bumps. At Monaco and Baku the car is raised because of the kerbs.",
+  },
+  venturi: {
+    uk: "Принцип простий: повітря, затиснуте у вужчому каналі, розганяється, а тиск у ньому падає — днище буквально присмоктує болід до асфальту. Плюс у тому, що така притискна сила менше залежить від чистоти потоку, тому в 2022 році на неї й перейшли: переслідувати суперника стало реально. Мінус — вона надзвичайно чутлива до висоти й нахилу.",
+    en: "The principle is simple: air squeezed into a narrower channel speeds up and its pressure drops, so the floor literally sucks the car to the road. The advantage is that this kind of downforce depends less on clean airflow, which is exactly why the 2022 rules adopted it: following a rival became realistic. The drawback is extreme sensitivity to ride height and rake.",
+  },
+  "brake-bias": {
+    uk: "Пілот міняє баланс по кілька разів за коло: перед важким гальмуванням із високої швидкості зсуває вперед, у повільній зв'язці — назад, а на мокрій трасі тримає ще передніше. Із витратою пального задня вісь розвантажується, тому баланс поступово зсувають назад упродовж дистанції. Блокування переднього колеса — майже завжди наслідок надто переднього балансу разом із холодною гумою.",
+    en: "A driver changes it several times a lap: forward before a heavy stop from high speed, rearward in a slow sequence, further forward again in the wet. As fuel burns off the rear unloads, so the bias is walked rearward through the race. A locked front wheel is nearly always too much front bias combined with cold tyres.",
+  },
+  "mgu-k": {
+    uk: "Під гальмуванням MGU-K забирає частину зусилля на себе, тому гальмівна педаль у Ф1 керує не колесами напряму, а електронікою, яка змішує механічне гальмування з рекуперацією (brake-by-wire на задній осі). Коли батарея заповнена, рекуперацію зменшують — і в цей момент баланс гальмування раптово міняється, що пілоти особливо не люблять у дощ.",
+    en: "Under braking the MGU-K takes part of the effort, so the brake pedal does not act on the wheels directly but through electronics blending friction braking with recovery (brake-by-wire on the rear axle). When the battery is full, recovery is cut back — and the braking balance suddenly changes, which drivers hate most in the wet.",
+  },
+  deployment: {
+    uk: "Інженери розписують карту по колу: де віддавати повну потужність, де тримати паузу, де активно заряджатись. Тому суперник, який на одній прямій легко тримався поруч, на наступній раптом відстає — у нього просто скінчився заряд. Атаку планують саме під це: спершу примусити суперника витратити батарею, а обганяти на наступному колі.",
+    en: "Engineers write a map for the lap: where to deploy fully, where to hold, where to harvest hard. That is why a rival who kept pace easily on one straight suddenly drops back on the next — the charge has run out. Attacks are planned around it: first make the other car spend its battery, then pass on the following lap.",
+  },
+  "fuel-flow": {
+    uk: "Обмежують саме потік, бо це єдиний спосіб стримати потужність, не диктуючи конструкцію двигуна. Історія знає скандали навколо того, як точно датчик міряє потік і чи можна легально «обійти» вимірювання між замірами — саме звідси беруться технічні директиви посеред сезону.",
+    en: "The flow is capped because it is the only way to limit power without dictating engine design. The sport has seen rows over exactly how accurately the sensor measures flow, and whether the gaps between readings can be exploited legally — that is where mid-season technical directives come from.",
+  },
+  "active-aero": {
+    uk: "Логіка регламенту 2026 така: електрика дає майже половину потужності, і щоб її вистачало на прямій, треба радикально зменшити опір. Звідси два режими крил. Побічний ефект — DRS у старому вигляді стає непотрібним, а обгін тепер більше залежить від того, як пілот розпорядився зарядом батареї.",
+    en: "The 2026 logic runs like this: electric power provides nearly half the total, and to make it last down a straight, drag has to fall sharply. Hence the two wing modes. A side effect is that DRS in its old form becomes unnecessary, and overtaking now depends more on how a driver has managed the battery.",
+  },
+  halo: {
+    uk: "Конструкція витримує 116 кН — приблизно вага лондонського двоповерхового автобуса. Найвідоміші епізоди: Спа-2018, де болід Алонсо проїхав по кокпіту Леклера, і Бахрейн-2020, де Halo розсунув відбійник під час аварії Грожана. Після цих випадків суперечки про зовнішній вигляд припинились самі собою.",
+    en: "The structure withstands 116 kN — roughly the weight of a London double-decker. The famous cases are Spa 2018, where Alonso's car went over Leclerc's cockpit, and Bahrain 2020, where the halo pushed the barrier apart in Grosjean's crash. After those, the arguments about how it looks stopped on their own.",
+  },
+  plank: {
+    uk: "Це найпростіший спосіб перевірити, чи не їхала машина нижче дозволеного: комп'ютерну модель підробити можна, а сточену дошку — ні. Класичний вилік — дискваліфікація за підсумками гонки, коли пілот уже стояв на подіумі. Тому на трасах із нерівностями команди свідомо піднімають болід і жертвують часом кола.",
+    en: "It is the simplest way to check whether a car ran lower than allowed: a simulation can be massaged, worn wood cannot. The classic outcome is a post-race disqualification when the driver has already stood on the podium. On bumpy tracks teams therefore raise the car deliberately and give up lap time.",
+  },
+  gearbox: {
+    uk: "Передачі перемикаються без розриву потоку потужності, тому в трансляції чути безперервний звук, що піднімається сходинками. Ресурс обмежений регламентом: заміна коробки поза дозволеним інтервалом коштує штрафу на старті. Передавальні числа команда обирає перед сезоном і живе з ними на всіх трасах — від Монако до Монци.",
+    en: "Shifts happen without interrupting the power flow, which is why broadcasts carry that continuous stepped sound. Life is limited by the rules: changing the box outside the allowed interval costs a grid penalty. The ratios are chosen before the season and used everywhere — from Monaco to Monza.",
+  },
+  telemetry: {
+    uk: "Команда бачить усе, що бачить пілот, і більше: тиск у шинах, температуру гальм у кожному колесі, положення педалей, крутний момент. Дистанційно втручатись у роботу боліда заборонено з 1994 року, тому все, що інженер може зробити, — сказати по радіо, який перемикач крутити. Звідси й довгі загадкові команди на кшталт «стратегія B, позиція 7».",
+    en: 'The team sees everything the driver sees and more: tyre pressures, brake temperatures at each wheel, pedal traces, torque. Remote intervention in the car has been banned since 1994, so all an engineer can do is say over the radio which switch to turn. Hence those long cryptic calls like "strategy B, position seven".',
+  },
+  "wind-tunnel": {
+    uk: "Механізм навмисно вирівнює поле: лідер отримує близько 70 відсотків базового часу, аутсайдер — 115. У парі з бюджетним обмеженням це головна причина, чому останніми сезонами відставання хвоста від голови скорочується, а команда, що виграла чемпіонат, наступного року розробляє машину повільніше за конкурентів.",
+    en: "The mechanism levels the field on purpose: the leader gets about 70 per cent of the baseline allowance, the last-placed team 115. Together with the cost cap it is the main reason the gap from the back to the front has been shrinking, and why a title-winning team develops next year's car more slowly than its rivals.",
+  },
+  "minimum-weight": {
+    uk: "Маса — прямий час: кожні 10 кг коштують приблизно три десятих на коло. Гібридна установка з батареєю важка сама по собі, тому мінімальна маса росла з роками, і команди борються за кожен грам у підвісці й корпусі, щоб потім покласти баласт саме там, де він допомагає балансу.",
+    en: "Mass is lap time: every 10 kg costs roughly three tenths a lap. The hybrid unit with its battery is heavy in itself, so the minimum weight has crept up over the years, and teams fight for grams in the suspension and bodywork so they can put ballast exactly where it helps the balance.",
+  },
+  "double-stack": {
+    uk: "У звичайних умовах другий пілот чекає близько чотирьох секунд — це майже завжди втрачена позиція. Під сейфті-каром весь пелотон їде повільно, тому втрата з'їдається, і команда обслуговує обидва боліди за один заїзд. Ризик у тому, що варто першому затриматись на домкраті — і другий стоїть уже пів хвилини.",
+    en: "In normal conditions the second driver waits about four seconds, which almost always costs a position. Under a safety car the whole field runs slowly, so the loss is absorbed and the team can service both cars in one visit. The risk is that if the first car is delayed on the jacks, the second is standing for half a minute.",
+  },
+  delta: {
+    uk: "Найважливіша дельта — під віртуальним сейфті-каром: на дисплеї горить мінімально допустимий час, і пілот мусить триматись повільніше за нього на кожній ділянці, інакше штраф. У кваліфікації дельта показує, скільки виграно чи втрачено відносно власного найкращого кола, тому пілот бачить у реальному часі, чи є сенс дотискати.",
+    en: "The most important delta is under a virtual safety car: the display shows the minimum permitted time and the driver must stay slower than it in every sector or take a penalty. In qualifying the delta shows the gain or loss against your own best lap, so the driver can see in real time whether it is worth pushing.",
+  },
+  "track-evolution": {
+    uk: "Різниця між першим і останнім колом кваліфікації буває більшою за секунду — саме тому команди тягнуть до кінця сесії й саме тому дощ, який змиває гуму, обнуляє всю підготовку. На вуличних трасах, які решту року живуть як звичайні дороги, ефект найсильніший: у пʼятницю асфальт «зелений» і слизький.",
+    en: "The difference between the first and last lap of qualifying can exceed a second — which is why teams hold on until the end of a session, and why rain that washes the rubber away resets all that work. It is strongest on street circuits, which spend the rest of the year as ordinary roads: on Friday the tarmac is green and slippery.",
+  },
+  "out-lap": {
+    uk: "Виїзне коло — окреме мистецтво: треба нагріти гуму, не перегрівши її, і не втратити позицію на трасі. Класична драма гонки виглядає так: суперник заїхав раніше, на свіжій гумі проїхав швидко, а ти на своєму заїзному колі мусиш утримати темп на шинах, які вже нічого не тримають.",
+    en: "The out lap is an art of its own: warm the tyres without overheating them and do not lose track position. The classic race drama runs like this: a rival pits earlier and goes fast on fresh rubber, while on your in lap you have to hold the pace on tyres that have nothing left.",
+  },
+  "clean-air": {
+    uk: "Різниця між чистим і брудним повітрям сягає пів секунди на коло, а на гумі — ще більше, бо в потоці шини сковзають і перегріваються. Саме тому стратегія часто зводиться не до швидкості, а до того, щоб вийти з боксів у порожню ділянку траси; звідси й рішення «потримати пілота на трасі ще п'ять кіл».",
+    en: 'The gap between clean and dirty air reaches half a second a lap, and more on the tyres, because in a wake they slide and overheat. Strategy is therefore often less about speed and more about rejoining into an empty stretch of track; hence calls to "leave him out another five laps".',
+  },
+  stewards: {
+    uk: "Склад міняється від етапу до етапу, і це головна причина суперечок про послідовність рішень: те, що на одній трасі назвали гоночним епізодом, на іншій може коштувати пʼяти секунд. Стандартний орієнтир — чи був болід «помітно поруч» у точці повороту; якщо був, простір йому лишити зобов'язані.",
+    en: 'The panel changes from round to round, which is the main source of arguments about consistency: what is a racing incident at one track can cost five seconds at another. The usual yardstick is whether a car was "significantly alongside" at the apex; if it was, room has to be left.',
+  },
+  "time-penalty": {
+    uk: "Пʼять секунд відбувають на піт-стопі: болід стоїть, механіки не мають права торкнутись його, поки не мине час. Якщо піт-стопу більше не буде, секунди додають до фінішного часу — тому пілот на останніх колах іноді відчайдушно відривається на пʼять секунд від переслідувача. Stop-go найважчий: десять секунд стоянки плюс повний проїзд по піт-лейну.",
+    en: "A five-second penalty is served at the pit stop: the car sits still and the crew may not touch it until the time has elapsed. If no stop is left, the seconds are added to the finishing time — which is why a driver sometimes sprints to build a five-second gap in the closing laps. A stop-go is the heaviest: ten seconds stationary plus the full pit lane transit.",
+  },
+  impeding: {
+    uk: "У кваліфікації частина пілотів охолоджує гуму й їде на 40 км/год повільніше, ніж ті, хто йде на час, — на вузьких трасах це рецепт катастрофи. Команда зобов'язана попередити по радіо, і «мене не попередили» стюардів не переконує: карають пілота, іноді разом зі штрафом команді.",
+    en: 'In qualifying some drivers are cooling tyres and running 40 km/h slower than those on a flying lap — on a narrow circuit that is a recipe for chaos. The team is obliged to warn on the radio, and "nobody told me" does not convince the stewards: the driver is penalised, sometimes alongside a team fine.',
+  },
+  "technical-directive": {
+    uk: "Формально директива лише роз'яснює наявний пункт, але на практиці вона здатна перевернути розстановку сил посеред сезону: історія знає директиви про гнучкі крила, про режими двигуна в кваліфікації й про коливання днища. Команда, чия перевага трималась на спірному прочитанні, після директиви раптово втрачає темп.",
+    en: "Formally a directive only clarifies an existing rule, but in practice it can turn the pecking order upside down mid-season: the sport has seen directives on flexible wings, on qualifying engine modes and on floor oscillation. A team whose advantage rested on a contested reading suddenly loses pace once one lands.",
+  },
 };
 
 export function glossaryDetail(id: string): Localized | undefined {

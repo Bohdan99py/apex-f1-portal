@@ -5,6 +5,7 @@ import { type ReactNode, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { useLang } from "@/contexts/lang-context";
 import { useMounted } from "@/hooks/use-mounted";
+import { useScrollLock } from "@/hooks/use-scroll-lock";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -15,22 +16,25 @@ type Props = {
   labelledBy?: string;
 };
 
-export function Modal({ open, onClose, children, className, labelledBy }: Props) {
+export function Modal({
+  open,
+  onClose,
+  children,
+  className,
+  labelledBy,
+}: Props) {
   const mounted = useMounted();
   const { t } = useLang();
+
+  useScrollLock(open);
 
   useEffect(() => {
     if (!open) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
     };
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     document.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = previous;
-      document.removeEventListener("keydown", onKey);
-    };
+    return () => document.removeEventListener("keydown", onKey);
   }, [open, onClose]);
 
   if (!mounted || !open) return null;

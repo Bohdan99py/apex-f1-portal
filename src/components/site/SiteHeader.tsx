@@ -3,6 +3,7 @@
 import {
   CalendarDays,
   Flag,
+  GraduationCap,
   History,
   LogOut,
   Menu,
@@ -22,6 +23,7 @@ import { LangSwitcher } from "@/components/site/LangSwitcher";
 import { NotificationBell } from "@/components/site/NotificationBell";
 import { displayNameOf, useAuth } from "@/contexts/auth-context";
 import { useLang } from "@/contexts/lang-context";
+import { useScrollLock } from "@/hooks/use-scroll-lock";
 import { COMMUNITY_SECTIONS } from "@/lib/f1/community-nav";
 import type { DictKey } from "@/lib/i18n-site/dict";
 import { localePath, stripLocale } from "@/lib/i18n-site/path";
@@ -56,6 +58,7 @@ const NAV_GROUPS: { key: DictKey; items: NavItem[] }[] = [
   {
     key: "nav.groupRead",
     items: [
+      { path: "/start", key: "nav.start", icon: GraduationCap },
       { path: "/news", key: "nav.news", icon: Newspaper },
       { path: "/history", key: "nav.history", icon: History },
       { path: "/wiki", key: "nav.wiki", icon: Users },
@@ -98,18 +101,15 @@ export function SiteHeader() {
   }, [pathname]);
 
   // Панель перекриває сторінку — поки вона відкрита, фон не гортається.
+  useScrollLock(open);
+
   useEffect(() => {
     if (!open) return;
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") setOpen(false);
     };
     document.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = previous;
-      document.removeEventListener("keydown", onKey);
-    };
+    return () => document.removeEventListener("keydown", onKey);
   }, [open]);
 
   const href = (path: string) => localePath(lang, path);

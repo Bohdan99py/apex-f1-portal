@@ -2,7 +2,10 @@ export const LANGS = ["uk", "en"] as const;
 export type Lang = (typeof LANGS)[number];
 export const DEFAULT_LANG: Lang = "uk";
 
-export const LANG_LABELS: Record<Lang, { short: string; full: string; flag: string }> = {
+export const LANG_LABELS: Record<
+  Lang,
+  { short: string; full: string; flag: string }
+> = {
   uk: { short: "UA", full: "Українська", flag: "🇺🇦" },
   en: { short: "EN", full: "English", flag: "🇬🇧" },
 };
@@ -32,7 +35,10 @@ export const DICT = {
 
   "nav.drivers": { uk: "Пілоти", en: "Drivers" },
 
-  "drivers.kicker": { uk: "{count} пілотів · {done} етапів позаду", en: "{count} drivers · {done} rounds done" },
+  "drivers.kicker": {
+    uk: "{count} пілотів · {done} етапів позаду",
+    en: "{count} drivers · {done} rounds done",
+  },
   "drivers.title": { uk: "Пілоти", en: "Drivers" },
   "drivers.lead": {
     uk: "Уся решітка сезону. Клікни по картці — відкриється профіль з результатами по кожному етапу і графіком боротьби в чемпіонаті.",
@@ -56,7 +62,10 @@ export const DICT = {
   "nav.history": { uk: "Історія", en: "History" },
   "nav.wiki": { uk: "Словник", en: "Glossary" },
 
-  "history.kicker": { uk: "Чемпіонат від {from} до {to} року", en: "The championship from {from} to {to}" },
+  "history.kicker": {
+    uk: "Чемпіонат від {from} до {to} року",
+    en: "The championship from {from} to {to}",
+  },
   "history.title": { uk: "Історія Формули 1", en: "Formula 1 history" },
   "history.lead": {
     uk: "Чемпіони кожного сезону, епохи, які змінювали спорт, і гонки, про які досі сперечаються. Дані реальні — на відміну від вигаданого сезону {season} на решті сайту.",
@@ -69,16 +78,31 @@ export const DICT = {
   "history.year": { uk: "Рік", en: "Year" },
   "history.champion": { uk: "Чемпіон", en: "Champion" },
   "history.withTeam": { uk: "За кермом", en: "Driving for" },
-  "history.searchSeason": { uk: "Рік, пілот або команда", en: "Year, driver or team" },
-  "history.nothing": { uk: "За цим запитом нічого немає.", en: "Nothing matches this query." },
+  "history.searchSeason": {
+    uk: "Рік, пілот або команда",
+    en: "Year, driver or team",
+  },
+  "history.nothing": {
+    uk: "За цим запитом нічого немає.",
+    en: "Nothing matches this query.",
+  },
   "history.cupNote": {
     uk: "Кубок конструкторів розігрується з 1958 року — для ранніх сезонів колонка порожня.",
     en: "The Constructors' Championship began in 1958, so the column is empty for earlier seasons.",
   },
-  "history.byDriver": { uk: "Найбільше титулів: пілоти", en: "Most titles: drivers" },
-  "history.byTeam": { uk: "Найбільше Кубків: команди", en: "Most Constructors' titles" },
+  "history.byDriver": {
+    uk: "Найбільше титулів: пілоти",
+    en: "Most titles: drivers",
+  },
+  "history.byTeam": {
+    uk: "Найбільше Кубків: команди",
+    en: "Most Constructors' titles",
+  },
 
-  "wiki.kicker": { uk: "{count} термінів простими словами", en: "{count} terms in plain words" },
+  "wiki.kicker": {
+    uk: "{count} термінів простими словами",
+    en: "{count} terms in plain words",
+  },
   "wiki.title": { uk: "Словник Формули 1", en: "Formula 1 glossary" },
   "wiki.lead": {
     uk: "Що таке андеркат, навіщо парк-ферме і чому кажуть «box, box». Клікни по терміну — розгорнеться пояснення.",
@@ -86,11 +110,17 @@ export const DICT = {
   },
   "wiki.search": { uk: "Пошук терміна", en: "Search a term" },
   "wiki.found": { uk: "знайдено: {count}", en: "found: {count}" },
-  "wiki.empty": { uk: "Нічого не знайшлось. Спробуй інше слово.", en: "Nothing found. Try another word." },
+  "wiki.empty": {
+    uk: "Нічого не знайшлось. Спробуй інше слово.",
+    en: "Nothing found. Try another word.",
+  },
 
   "nav.live": { uk: "Ефір", en: "Live" },
 
-  "live.kicker": { uk: "Таймінг сесії в реальному часі", en: "Session timing in real time" },
+  "live.kicker": {
+    uk: "Таймінг сесії в реальному часі",
+    en: "Session timing in real time",
+  },
   "live.title": { uk: "Ефір", en: "Live timing" },
   "live.lead": {
     uk: "Порядок на трасі, шини, останнє коло й повідомлення дирекції гонки. Дані оновлюються, поки сесія триває.",
@@ -98,7 +128,10 @@ export const DICT = {
   },
   "live.onAir": { uk: "Сесія триває", en: "Session live" },
   "live.offAir": { uk: "Сесії зараз немає", en: "No session running" },
-  "live.noSession": { uk: "Джерело не віддало сесію", en: "The source returned no session" },
+  "live.noSession": {
+    uk: "Джерело не віддало сесію",
+    en: "The source returned no session",
+  },
   "live.updated": { uk: "оновлено", en: "updated" },
   "live.refresh": { uk: "Оновити", en: "Refresh" },
   "live.nextUp": { uk: "Наступний етап:", en: "Next round:" },
@@ -120,6 +153,30 @@ export const DICT = {
 
   "common.close": { uk: "Закрити", en: "Close" },
   "common.loading": { uk: "Завантажуємо...", en: "Loading..." },
+  "common.toTop": { uk: "Нагору", en: "Back to top" },
+
+  "nav.start": { uk: "Новачкам", en: "Start here" },
+  "start.kicker": { uk: "Формула 1 з нуля", en: "Formula 1 from scratch" },
+  "start.title": { uk: "Новачкам", en: "Start here" },
+  "start.lead": {
+    uk: "Курс для тих, хто ніколи не дивився перегони: {count} коротких глав від «що це взагалі таке» до «за кого вболівати». Без термінів, які нікому нічого не пояснюють.",
+    en: "A course for people who have never watched a race: {count} short chapters from “what is this anyway” to “who to support”. Without jargon that explains nothing.",
+  },
+  "start.chapters": { uk: "Глави", en: "Chapters" },
+  "start.chapterOf": {
+    uk: "Глава {index} з {total}",
+    en: "Chapter {index} of {total}",
+  },
+  "start.terms": { uk: "Слова з цієї глави", en: "Words from this chapter" },
+  "start.toGlossary": { uk: "Повний словник", en: "Full glossary" },
+  "start.next": { uk: "Далі", en: "Next" },
+  "start.finish": { uk: "Готово", en: "Done" },
+  "start.chapterDone": { uk: "Главу прочитано", en: "Chapter read" },
+  "start.toCalendar": { uk: "Обрати першу гонку", en: "Pick your first race" },
+  "start.wikiHint": {
+    uk: "Уперше на трасі? Почни з короткого курсу для новачків, а словник тримай поруч.",
+    en: "First time here? Start with the beginners' course and keep the glossary at hand.",
+  },
   "common.points": { uk: "очок", en: "points" },
   "common.round": { uk: "раунд", en: "round" },
   "common.sprint": { uk: "Спринт", en: "Sprint" },
@@ -142,7 +199,10 @@ export const DICT = {
     en: "Supabase is not connected — sign-in and comments are unavailable.",
   },
 
-  "hero.badge": { uk: "Сезон {season} · етап {done} з {total}", en: "Season {season} · round {done} of {total}" },
+  "hero.badge": {
+    uk: "Сезон {season} · етап {done} з {total}",
+    en: "Season {season} · round {done} of {total}",
+  },
   "hero.title1": { uk: "Швидкість,", en: "Speed you" },
   "hero.title2": { uk: "яку чути", en: "can hear" },
   "hero.lead": {
@@ -153,29 +213,56 @@ export const DICT = {
   "hero.ctaCommunity": { uk: "У падок спільноти", en: "Enter the paddock" },
   "hero.leader": { uk: "Лідер", en: "Leader" },
   "hero.gap": { uk: "Відрив", en: "Gap" },
-  "hero.nextRound": { uk: "Наступний етап · раунд {round}", en: "Next race · round {round}" },
+  "hero.nextRound": {
+    uk: "Наступний етап · раунд {round}",
+    en: "Next race · round {round}",
+  },
 
-  "countdown.title": { uk: "До старту вікенду", en: "Until the weekend starts" },
-  "countdown.firstSession": { uk: "До першої сесії", en: "Until the first session" },
+  "countdown.title": {
+    uk: "До старту вікенду",
+    en: "Until the weekend starts",
+  },
+  "countdown.firstSession": {
+    uk: "До першої сесії",
+    en: "Until the first session",
+  },
   "countdown.days": { uk: "днів", en: "days" },
   "countdown.hours": { uk: "годин", en: "hours" },
   "countdown.minutes": { uk: "хвилин", en: "minutes" },
   "countdown.seconds": { uk: "секунд", en: "seconds" },
 
   "home.newsKicker": { uk: "Жива стрічка", en: "Live feed" },
-  "home.newsTitle": { uk: "Що відбувається в падоку", en: "What is happening in the paddock" },
+  "home.newsTitle": {
+    uk: "Що відбувається в падоку",
+    en: "What is happening in the paddock",
+  },
   "home.newsLead": {
     uk: "Новини підтягуються автоматично зі Sky Sports, Formula1.com, Motorsport.com, Autosport і RaceFans та оновлюються кожні 15 хвилин. Клік по картці відкриває поп-ап із реакціями та коментарями.",
     en: "News is pulled automatically from Sky Sports, Formula1.com, Motorsport.com, Autosport and RaceFans, refreshed every 15 minutes. Click a card to open a pop-up with reactions and comments.",
   },
   "home.allNews": { uk: "Усі новини", en: "All news" },
-  "home.championship": { uk: "Чемпіонат {season}", en: "{season} championship" },
-  "home.standingsTitle": { uk: "Особистий залік після {done} етапів", en: "Drivers' standings after {done} rounds" },
-  "home.standingsLead": { uk: "Дані станом на {date}, після Гран-прі Нідерландів.", en: "Data as of {date}, after the Dutch Grand Prix." },
-  "home.fullTable": { uk: "Повна таблиця та Кубок конструкторів", en: "Full table and the Constructors' Cup" },
+  "home.championship": {
+    uk: "Чемпіонат {season}",
+    en: "{season} championship",
+  },
+  "home.standingsTitle": {
+    uk: "Особистий залік після {done} етапів",
+    en: "Drivers' standings after {done} rounds",
+  },
+  "home.standingsLead": {
+    uk: "Дані станом на {date}, після Гран-прі Нідерландів.",
+    en: "Data as of {date}, after the Dutch Grand Prix.",
+  },
+  "home.fullTable": {
+    uk: "Повна таблиця та Кубок конструкторів",
+    en: "Full table and the Constructors' Cup",
+  },
   "home.upcoming": { uk: "Найближчі етапи", en: "Upcoming rounds" },
   "home.calendarTitle": { uk: "Календар", en: "Calendar" },
-  "home.wholeSeason": { uk: "Весь сезон із {count} етапів", en: "All {count} rounds of the season" },
+  "home.wholeSeason": {
+    uk: "Весь сезон із {count} етапів",
+    en: "All {count} rounds of the season",
+  },
   "home.communityKicker": { uk: "Спільнота", en: "Community" },
   "home.communityTitle": {
     uk: "Обговорюй гонки з тими, хто дивиться їх так само уважно",
@@ -188,7 +275,10 @@ export const DICT = {
   "home.createAccount": { uk: "Створити акаунт", en: "Create an account" },
   "home.peekChat": { uk: "Зазирнути в чат", en: "Peek into the chat" },
 
-  "news.kicker": { uk: "Стрічка оновлюється кожні 15 хвилин", en: "The feed refreshes every 15 minutes" },
+  "news.kicker": {
+    uk: "Стрічка оновлюється кожні 15 хвилин",
+    en: "The feed refreshes every 15 minutes",
+  },
   "news.title": { uk: "Новини", en: "News" },
   "news.lead": {
     uk: "Матеріали надходять напряму зі стрічок Sky Sports, Formula1.com, Motorsport.com, Autosport і RaceFans. Клік по картці відкриває поп-ап: повний анонс, реакції, посилання на джерело та обговорення.",
@@ -202,23 +292,53 @@ export const DICT = {
   "news.sortFresh": { uk: "Спочатку свіжі", en: "Newest first" },
   "news.sortOld": { uk: "Спочатку старі", en: "Oldest first" },
   "news.sortAz": { uk: "За алфавітом", en: "Alphabetical" },
-  "news.searchPlaceholder": { uk: "Ферстаппен, Монца, регламент...", en: "Verstappen, Monza, regulations..." },
+  "news.searchPlaceholder": {
+    uk: "Ферстаппен, Монца, регламент...",
+    en: "Verstappen, Monza, regulations...",
+  },
   "news.found": { uk: "Знайдено матеріалів:", en: "Stories found:" },
-  "news.empty": { uk: "За цим запитом нічого немає. Скинь фільтри й спробуй ще раз.", en: "Nothing matches this query. Reset the filters and try again." },
+  "news.empty": {
+    uk: "За цим запитом нічого немає. Скинь фільтри й спробуй ще раз.",
+    en: "Nothing matches this query. Reset the filters and try again.",
+  },
   "news.viewGrid": { uk: "Сіткою", en: "Grid" },
   "news.viewList": { uk: "Списком", en: "List" },
   "news.readSource": { uk: "Читати в джерелі", en: "Read at the source" },
   "news.fresh": { uk: "свіже", en: "fresh" },
 
   "comments.title": { uk: "Обговорення", en: "Discussion" },
-  "comments.placeholder": { uk: "Що думаєш про цю новину?", en: "What do you make of this story?" },
-  "comments.empty": { uk: "Поки тихо, як у падоку перед кваліфікацією. Будь першим.", en: "As quiet as the paddock before qualifying. Be the first." },
-  "comments.loading": { uk: "Завантажуємо обговорення...", en: "Loading the discussion..." },
-  "comments.needAuth": { uk: "Увійди або зареєструйся, щоб коментувати.", en: "Sign in or sign up to comment." },
-  "comments.loadError": { uk: "Не вдалося завантажити коментарі. Перевір SQL із sql-supabase.", en: "Could not load comments. Check the SQL from sql-supabase." },
-  "comments.sendError": { uk: "Коментар не надіслано. Перевір політики RLS.", en: "The comment was not sent. Check the RLS policies." },
-  "comments.deletedByAdmin": { uk: "Видалити як модератор", en: "Delete as moderator" },
-  "comments.likeError": { uk: "Лайк не зберігся. Перевір sql-supabase/03-comment-likes.sql.", en: "The like was not saved. Check sql-supabase/03-comment-likes.sql." },
+  "comments.placeholder": {
+    uk: "Що думаєш про цю новину?",
+    en: "What do you make of this story?",
+  },
+  "comments.empty": {
+    uk: "Поки тихо, як у падоку перед кваліфікацією. Будь першим.",
+    en: "As quiet as the paddock before qualifying. Be the first.",
+  },
+  "comments.loading": {
+    uk: "Завантажуємо обговорення...",
+    en: "Loading the discussion...",
+  },
+  "comments.needAuth": {
+    uk: "Увійди або зареєструйся, щоб коментувати.",
+    en: "Sign in or sign up to comment.",
+  },
+  "comments.loadError": {
+    uk: "Не вдалося завантажити коментарі. Перевір SQL із sql-supabase.",
+    en: "Could not load comments. Check the SQL from sql-supabase.",
+  },
+  "comments.sendError": {
+    uk: "Коментар не надіслано. Перевір політики RLS.",
+    en: "The comment was not sent. Check the RLS policies.",
+  },
+  "comments.deletedByAdmin": {
+    uk: "Видалити як модератор",
+    en: "Delete as moderator",
+  },
+  "comments.likeError": {
+    uk: "Лайк не зберігся. Перевір sql-supabase/03-comment-likes.sql.",
+    en: "The like was not saved. Check sql-supabase/03-comment-likes.sql.",
+  },
 
   "reactions.needAuth": { uk: "Увійди, щоб реагувати", en: "Sign in to react" },
   "reactions.fire": { uk: "Вогонь", en: "Fire" },
@@ -226,8 +346,14 @@ export const DICT = {
   "reactions.wow": { uk: "Оце так", en: "Wow" },
   "reactions.angry": { uk: "Обурливо", en: "Outrageous" },
 
-  "standings.kicker": { uk: "Сезон {season} · {done} з {total} етапів", en: "Season {season} · {done} of {total} rounds" },
-  "standings.title": { uk: "Положення в чемпіонаті", en: "Championship standings" },
+  "standings.kicker": {
+    uk: "Сезон {season} · {done} з {total} етапів",
+    en: "Season {season} · {done} of {total} rounds",
+  },
+  "standings.title": {
+    uk: "Положення в чемпіонаті",
+    en: "Championship standings",
+  },
   "standings.lead": {
     uk: "Дані після Гран-прі Нідерландів ({date}). В особистому заліку показано топ-10 пілотів, у Кубку конструкторів — усі команди.",
     en: "Data after the Dutch Grand Prix ({date}). The drivers' table shows the top 10; the constructors' table shows every team.",
@@ -237,7 +363,10 @@ export const DICT = {
   "standings.filterTeam": { uk: "Фільтр за командою", en: "Filter by team" },
   "standings.allTeams": { uk: "Усі команди", en: "All teams" },
 
-  "calendar.kicker": { uk: "{count} етапів · {sprints} спринти", en: "{count} rounds · {sprints} sprints" },
+  "calendar.kicker": {
+    uk: "{count} етапів · {sprints} спринти",
+    en: "{count} rounds · {sprints} sprints",
+  },
   "calendar.title": { uk: "Календар {season}", en: "{season} calendar" },
   "calendar.lead": {
     uk: "Натисни на етап — відкриється картка з трасою, датами та відліком до першої сесії вікенду.",
@@ -257,7 +386,10 @@ export const DICT = {
   },
 
   "calendar.tabInfo": { uk: "Про етап", en: "About the round" },
-  "calendar.tabResults": { uk: "Результати Гран-прі", en: "Grand Prix results" },
+  "calendar.tabResults": {
+    uk: "Результати Гран-прі",
+    en: "Grand Prix results",
+  },
   "calendar.tabHighlights": { uk: "Цікаві моменти", en: "Highlights" },
   "calendar.podium": { uk: "Подіум", en: "Podium" },
   "calendar.pole": { uk: "Поул", en: "Pole" },
@@ -268,7 +400,10 @@ export const DICT = {
     en: "This round has not run yet — results appear right after the chequered flag.",
   },
   "calendar.highlightRace": { uk: "Огляд гонки", en: "Race highlights" },
-  "calendar.highlightExtra": { uk: "Ще з вікенду", en: "More from the weekend" },
+  "calendar.highlightExtra": {
+    uk: "Ще з вікенду",
+    en: "More from the weekend",
+  },
   "calendar.backToList": { uk: "До списку роликів", en: "Back to the clips" },
   "calendar.openYoutube": { uk: "Відкрити на YouTube", en: "Open on YouTube" },
   "calendar.watch": { uk: "Дивитися", en: "Watch" },
@@ -277,7 +412,10 @@ export const DICT = {
     en: "Clips play right here and follow the interface language — independent race reviews rather than the official channel, where half the videos are blocked from embedding. Rounds that have not run yet show English material about the circuit. Every link is editable in the Lab.",
   },
 
-  "race.backToCalendar": { uk: "Назад до календаря", en: "Back to the calendar" },
+  "race.backToCalendar": {
+    uk: "Назад до календаря",
+    en: "Back to the calendar",
+  },
   "race.finished": { uk: "Завершено", en: "Finished" },
   "race.upcoming": { uk: "Попереду", en: "Upcoming" },
   "race.length": { uk: "Довжина кола", en: "Lap length" },
@@ -295,7 +433,10 @@ export const DICT = {
   },
   "race.winner": { uk: "Переможець", en: "Winner" },
   "race.result": { uk: "Час / відставання", en: "Time / gap" },
-  "race.classification": { uk: "Підсумкова класифікація", en: "Final classification" },
+  "race.classification": {
+    uk: "Підсумкова класифікація",
+    en: "Final classification",
+  },
   "race.pos": { uk: "Місце", en: "Pos" },
   "race.driver": { uk: "Пілот", en: "Driver" },
   "race.grid": { uk: "Старт", en: "Grid" },
@@ -306,30 +447,48 @@ export const DICT = {
   "race.sourceSnapshot": { uk: "Збережений знімок", en: "Saved snapshot" },
   "race.open": { uk: "Сторінка етапу", en: "Race page" },
 
-  "teams.kicker": { uk: "{count} команд на стартовій решітці", en: "{count} teams on the grid" },
+  "teams.kicker": {
+    uk: "{count} команд на стартовій решітці",
+    en: "{count} teams on the grid",
+  },
   "teams.title": { uk: "Команди", en: "Teams" },
   "teams.lead": {
     uk: "Клікни по картці — відкриється поп-ап зі складом, базою та очками в Кубку конструкторів.",
     en: "Click a card for a pop-up with the line-up, base and constructors' points.",
   },
-  "teams.constructorPoints": { uk: "Очки конструкторів", en: "Constructors' points" },
-  "teams.position": { uk: "Позиція {pos} в Кубку конструкторів", en: "P{pos} in the Constructors' Championship" },
+  "teams.constructorPoints": {
+    uk: "Очки конструкторів",
+    en: "Constructors' points",
+  },
+  "teams.position": {
+    uk: "Позиція {pos} в Кубку конструкторів",
+    en: "P{pos} in the Constructors' Championship",
+  },
   "teams.base": { uk: "База", en: "Base" },
   "teams.principal": { uk: "Керівник", en: "Team principal" },
   "teams.roster": { uk: "Склад команди", en: "Line-up" },
-  "teams.noRoster": { uk: "Склад команди на цей етап уточнюється.", en: "The line-up for this round is still to be confirmed." },
+  "teams.noRoster": {
+    uk: "Склад команди на цей етап уточнюється.",
+    en: "The line-up for this round is still to be confirmed.",
+  },
 
   "driver.position": { uk: "Позиція", en: "Position" },
   "driver.born": { uk: "Рік народження", en: "Born" },
   "driver.debut": { uk: "Дебют у Ф1", en: "F1 debut" },
   "driver.facts": { uk: "Цікаві факти", en: "Fun facts" },
   "driver.teammate": { uk: "Напарник", en: "Team-mate" },
-  "driver.openHint": { uk: "Клікни по пілоту — відкриється досьє", en: "Click a driver for the full profile" },
+  "driver.openHint": {
+    uk: "Клікни по пілоту — відкриється досьє",
+    en: "Click a driver for the full profile",
+  },
 
   "teams.founded": { uk: "Заснована", en: "Founded" },
   "teams.firstEntry": { uk: "Перший сезон", en: "First season" },
   "teams.driverTitles": { uk: "Титули пілотів", en: "Drivers' titles" },
-  "teams.constructorTitles": { uk: "Кубки конструкторів", en: "Constructors' titles" },
+  "teams.constructorTitles": {
+    uk: "Кубки конструкторів",
+    en: "Constructors' titles",
+  },
   "teams.powerUnit": { uk: "Силовий агрегат", en: "Power unit" },
   "teams.history": { uk: "Історія", en: "History" },
   "teams.facts": { uk: "Цікаві факти", en: "Fun facts" },
@@ -347,11 +506,26 @@ export const DICT = {
   "community.tabQuiz": { uk: "Вікторина", en: "Quiz" },
   "community.tabPulse": { uk: "Пульс спільноти", en: "Community pulse" },
   "community.tabAchievements": { uk: "Досягнення", en: "Achievements" },
-  "community.tabChatDesc": { uk: "Теми й живий ефір", en: "Topics and live talk" },
-  "community.tabPollDesc": { uk: "Голосування перед етапом", en: "Vote before the round" },
-  "community.tabQuizDesc": { uk: "18 питань трьох рівнів", en: "18 questions, three levels" },
-  "community.tabAchievementsDesc": { uk: "Твій прогрес і рівень", en: "Your progress and level" },
-  "community.tabPulseDesc": { uk: "Хто за кого вболіває", en: "Who supports whom" },
+  "community.tabChatDesc": {
+    uk: "Теми й живий ефір",
+    en: "Topics and live talk",
+  },
+  "community.tabPollDesc": {
+    uk: "Голосування перед етапом",
+    en: "Vote before the round",
+  },
+  "community.tabQuizDesc": {
+    uk: "18 питань трьох рівнів",
+    en: "18 questions, three levels",
+  },
+  "community.tabAchievementsDesc": {
+    uk: "Твій прогрес і рівень",
+    en: "Your progress and level",
+  },
+  "community.tabPulseDesc": {
+    uk: "Хто за кого вболіває",
+    en: "Who supports whom",
+  },
   "community.groupTalk": { uk: "Спілкування", en: "Talk" },
   "community.groupPlay": { uk: "Активності", en: "Play" },
   "community.groupPeople": { uk: "Люди", en: "People" },
@@ -379,25 +553,61 @@ export const DICT = {
     en: "How many of us there are, who we support and who just joined. Tap a team to open its official store.",
   },
 
-  "poll.kicker": { uk: "Хто виграє наступний Гран-прі", en: "Who wins the next Grand Prix" },
+  "poll.kicker": {
+    uk: "Хто виграє наступний Гран-прі",
+    en: "Who wins the next Grand Prix",
+  },
   "poll.total": { uk: "голосів: {count}", en: "votes: {count}" },
-  "poll.needAuth": { uk: "щоб віддати голос і бачити свій вибір.", en: "to cast a vote and see your pick." },
-  "poll.voteHint": { uk: "Обери пілота — голос зарахується одразу.", en: "Pick a driver — the vote counts instantly." },
-  "poll.changeHint": { uk: "Твій голос зараховано. Натисни іншого пілота, щоб змінити вибір.", en: "Your vote is in. Tap another driver to change it." },
-  "poll.loadError": { uk: "Не вдалося завантажити голоси. Виконай sql-supabase/08-poll-votes.sql.", en: "Could not load the votes. Run sql-supabase/08-poll-votes.sql." },
-  "poll.saveError": { uk: "Голос не зарахувався. Перевір політики RLS.", en: "The vote was not saved. Check the RLS policies." },
+  "poll.needAuth": {
+    uk: "щоб віддати голос і бачити свій вибір.",
+    en: "to cast a vote and see your pick.",
+  },
+  "poll.voteHint": {
+    uk: "Обери пілота — голос зарахується одразу.",
+    en: "Pick a driver — the vote counts instantly.",
+  },
+  "poll.changeHint": {
+    uk: "Твій голос зараховано. Натисни іншого пілота, щоб змінити вибір.",
+    en: "Your vote is in. Tap another driver to change it.",
+  },
+  "poll.loadError": {
+    uk: "Не вдалося завантажити голоси. Виконай sql-supabase/08-poll-votes.sql.",
+    en: "Could not load the votes. Run sql-supabase/08-poll-votes.sql.",
+  },
+  "poll.saveError": {
+    uk: "Голос не зарахувався. Перевір політики RLS.",
+    en: "The vote was not saved. Check the RLS policies.",
+  },
 
   "poll.championKicker": { uk: "Довгий прогноз", en: "The long call" },
-  "poll.championTitle": { uk: "Чемпіон сезону {season}", en: "{season} champion" },
-  "poll.championMeta": { uk: "Шість перших у заліку після дванадцяти етапів.", en: "The top six in the standings after twelve rounds." },
+  "poll.championTitle": {
+    uk: "Чемпіон сезону {season}",
+    en: "{season} champion",
+  },
+  "poll.championMeta": {
+    uk: "Шість перших у заліку після дванадцяти етапів.",
+    en: "The top six in the standings after twelve rounds.",
+  },
   "poll.circuitKicker": { uk: "Смак сезону", en: "Taste of the season" },
-  "poll.circuitTitle": { uk: "Найкраща траса календаря", en: "Best circuit on the calendar" },
-  "poll.circuitMeta": { uk: "Шість трас, навколо яких найбільше суперечок.", en: "The six circuits people argue about most." },
+  "poll.circuitTitle": {
+    uk: "Найкраща траса календаря",
+    en: "Best circuit on the calendar",
+  },
+  "poll.circuitMeta": {
+    uk: "Шість трас, навколо яких найбільше суперечок.",
+    en: "The six circuits people argue about most.",
+  },
 
   "quiz.kicker": { uk: "Перевір себе", en: "Test yourself" },
   "quiz.title": { uk: "Вікторина про сезон", en: "Season quiz" },
-  "quiz.progress": { uk: "Відповідей: {done} з {total}", en: "Answered: {done} of {total}" },
-  "quiz.result": { uk: "Готово: {score} правильних із {total}", en: "Done: {score} correct out of {total}" },
+  "quiz.progress": {
+    uk: "Відповідей: {done} з {total}",
+    en: "Answered: {done} of {total}",
+  },
+  "quiz.result": {
+    uk: "Готово: {score} правильних із {total}",
+    en: "Done: {score} correct out of {total}",
+  },
   "quiz.restart": { uk: "Пройти ще раз", en: "Play again" },
   "quiz.levelEasy": { uk: "Легко", en: "Easy" },
   "quiz.levelMedium": { uk: "Складніше", en: "Tricky" },
@@ -406,7 +616,10 @@ export const DICT = {
     uk: "Питання йдуть від легких до найскладніших. Варіантів чотири, підказка з поясненням зʼявиться після відповіді.",
     en: "Questions run from easy to hardcore. Four options each, and the explanation appears once you answer.",
   },
-  "quiz.streak": { uk: "Поспіль правильних: {value}", en: "Best streak: {value}" },
+  "quiz.streak": {
+    uk: "Поспіль правильних: {value}",
+    en: "Best streak: {value}",
+  },
 
   "pulse.members": { uk: "Уболівальників", en: "Fans" },
   "pulse.picked": { uk: "Обрали команду", en: "Picked a team" },
@@ -418,15 +631,33 @@ export const DICT = {
   },
   "pulse.newest": { uk: "Нещодавно приєднались", en: "Recently joined" },
   "pulse.noTeam": { uk: "команду не обрано", en: "no team picked" },
-  "pulse.empty": { uk: "Поки що жодного профілю. Зареєструйся першим.", en: "No profiles yet. Be the first to sign up." },
-  "pulse.loadError": { uk: "Не вдалося завантажити профілі. Перевір SQL із sql-supabase.", en: "Could not load the profiles. Check the SQL from sql-supabase." },
+  "pulse.empty": {
+    uk: "Поки що жодного профілю. Зареєструйся першим.",
+    en: "No profiles yet. Be the first to sign up.",
+  },
+  "pulse.loadError": {
+    uk: "Не вдалося завантажити профілі. Перевір SQL із sql-supabase.",
+    en: "Could not load the profiles. Check the SQL from sql-supabase.",
+  },
 
   "chat.title": { uk: "Падок · спільний чат", en: "Paddock · shared chat" },
   "chat.messages": { uk: "повідомлень", en: "messages" },
-  "chat.connecting": { uk: "Підключаємось до каналу...", en: "Connecting to the channel..." },
-  "chat.empty": { uk: "Поки ніхто не написав. Почни розмову про останній етап.", en: "Nobody has written yet. Start a conversation about the last race." },
-  "chat.placeholder": { uk: "Написати в падок...", en: "Write to the paddock..." },
-  "chat.needAuth": { uk: "Увійди в акаунт, щоб писати в чат.", en: "Sign in to post in the chat." },
+  "chat.connecting": {
+    uk: "Підключаємось до каналу...",
+    en: "Connecting to the channel...",
+  },
+  "chat.empty": {
+    uk: "Поки ніхто не написав. Почни розмову про останній етап.",
+    en: "Nobody has written yet. Start a conversation about the last race.",
+  },
+  "chat.placeholder": {
+    uk: "Написати в падок...",
+    en: "Write to the paddock...",
+  },
+  "chat.needAuth": {
+    uk: "Увійди в акаунт, щоб писати в чат.",
+    en: "Sign in to post in the chat.",
+  },
 
   "topics.title": { uk: "Теми чату", en: "Chat topics" },
   "topics.lead": {
@@ -435,15 +666,30 @@ export const DICT = {
   },
   "topics.create": { uk: "Нова тема", en: "New topic" },
   "topics.name": { uk: "Назва теми", en: "Topic name" },
-  "topics.namePlaceholder": { uk: "Наприклад: Хто виграє Монцу", en: "For example: Who wins Monza" },
+  "topics.namePlaceholder": {
+    uk: "Наприклад: Хто виграє Монцу",
+    en: "For example: Who wins Monza",
+  },
   "topics.desc": { uk: "Про що тема", en: "What it is about" },
-  "topics.descPlaceholder": { uk: "Один рядок, щоб інші зрозуміли, про що говоримо", en: "One line so people know what the talk is about" },
+  "topics.descPlaceholder": {
+    uk: "Один рядок, щоб інші зрозуміли, про що говоримо",
+    en: "One line so people know what the talk is about",
+  },
   "topics.emoji": { uk: "Значок", en: "Icon" },
   "topics.submit": { uk: "Створити тему", en: "Create topic" },
   "topics.cancel": { uk: "Скасувати", en: "Cancel" },
-  "topics.needAuth": { uk: "Теми створюють користувачі з акаунтом.", en: "Only signed-in fans can create topics." },
-  "topics.error": { uk: "Не вдалося створити тему", en: "Could not create the topic" },
-  "topics.loadError": { uk: "Не вдалося завантажити теми", en: "Could not load the topics" },
+  "topics.needAuth": {
+    uk: "Теми створюють користувачі з акаунтом.",
+    en: "Only signed-in fans can create topics.",
+  },
+  "topics.error": {
+    uk: "Не вдалося створити тему",
+    en: "Could not create the topic",
+  },
+  "topics.loadError": {
+    uk: "Не вдалося завантажити теми",
+    en: "Could not load the topics",
+  },
   "topics.setup": {
     uk: "Теми зберігаються в базі. Виконай sql-supabase/12-chat-topics.sql у SQL Editor.",
     en: "Topics live in the database. Run sql-supabase/12-chat-topics.sql in the SQL Editor.",
@@ -451,7 +697,10 @@ export const DICT = {
   "topics.mine": { uk: "Твоя тема", en: "Yours" },
   "topics.base": { uk: "Базова", en: "Built-in" },
   "topics.author": { uk: "Автор теми", en: "Started by" },
-  "topics.deleteConfirm": { uk: "Видалити тему разом із повідомленнями?", en: "Delete the topic and its messages?" },
+  "topics.deleteConfirm": {
+    uk: "Видалити тему разом із повідомленнями?",
+    en: "Delete the topic and its messages?",
+  },
   "topics.count": { uk: "{count} тем", en: "{count} topics" },
 
   "notif.title": { uk: "Сповіщення", en: "Notifications" },
@@ -459,15 +708,33 @@ export const DICT = {
     uk: "Поки тихо. Тут зʼявляться лайки твоїх коментарів, відповіді в обговореннях і нові теми.",
     en: "Quiet for now. Likes on your comments, replies and new topics will show up here.",
   },
-  "notif.needAuth": { uk: "Увійди, щоб бачити сповіщення.", en: "Sign in to see your notifications." },
+  "notif.needAuth": {
+    uk: "Увійди, щоб бачити сповіщення.",
+    en: "Sign in to see your notifications.",
+  },
   "notif.markAll": { uk: "Прочитати всі", en: "Mark all read" },
   "notif.clear": { uk: "Прибрати прочитані", en: "Clear read" },
   "notif.unread": { uk: "{count} нових", en: "{count} new" },
-  "notif.commentLike": { uk: "{actor} вподобав твій коментар", en: "{actor} liked your comment" },
-  "notif.commentReply": { uk: "{actor} написав у обговоренні, де ти коментував", en: "{actor} posted in a discussion you commented on" },
-  "notif.topicMessage": { uk: "{actor} написав у твоїй темі", en: "{actor} posted in your topic" },
-  "notif.topicNew": { uk: "{actor} створив нову тему", en: "{actor} started a new topic" },
-  "notif.system": { uk: "Повідомлення від команди сайту", en: "A message from the site team" },
+  "notif.commentLike": {
+    uk: "{actor} вподобав твій коментар",
+    en: "{actor} liked your comment",
+  },
+  "notif.commentReply": {
+    uk: "{actor} написав у обговоренні, де ти коментував",
+    en: "{actor} posted in a discussion you commented on",
+  },
+  "notif.topicMessage": {
+    uk: "{actor} написав у твоїй темі",
+    en: "{actor} posted in your topic",
+  },
+  "notif.topicNew": {
+    uk: "{actor} створив нову тему",
+    en: "{actor} started a new topic",
+  },
+  "notif.system": {
+    uk: "Повідомлення від команди сайту",
+    en: "A message from the site team",
+  },
   "notif.about": { uk: "«{subject}»", en: "“{subject}”" },
   "notif.someone": { uk: "Хтось", en: "Someone" },
   "notif.setup": {
@@ -481,11 +748,20 @@ export const DICT = {
     uk: "Рахуються з реальної активності: коментарі, чат, лайки й голосування. Окремої таблиці з нагородами немає — накрутити не вийде.",
     en: "Counted from real activity: comments, chat, likes and votes. There is no separate awards table to game.",
   },
-  "ach.needAuth": { uk: "Увійди в акаунт, щоб бачити свій прогрес.", en: "Sign in to see your progress." },
+  "ach.needAuth": {
+    uk: "Увійди в акаунт, щоб бачити свій прогрес.",
+    en: "Sign in to see your progress.",
+  },
   "ach.score": { uk: "Очки уболівальника", en: "Fan points" },
   "ach.level": { uk: "Рівень", en: "Level" },
-  "ach.done": { uk: "Отримано {done} з {total}", en: "{done} of {total} unlocked" },
-  "ach.next": { uk: "До рівня «{title}» — ще {points} очок", en: "{points} points to reach {title}" },
+  "ach.done": {
+    uk: "Отримано {done} з {total}",
+    en: "{done} of {total} unlocked",
+  },
+  "ach.next": {
+    uk: "До рівня «{title}» — ще {points} очок",
+    en: "{points} points to reach {title}",
+  },
   "ach.maxLevel": { uk: "Максимальний рівень узято", en: "Top level reached" },
   "ach.tierBronze": { uk: "Бронза", en: "Bronze" },
   "ach.tierSilver": { uk: "Срібло", en: "Silver" },
@@ -496,52 +772,97 @@ export const DICT = {
   "ach.statLikesReceived": { uk: "Лайків отримано", en: "Likes received" },
   "ach.statVotes": { uk: "Голосувань", en: "Votes" },
   "ach.statDays": { uk: "Днів із нами", en: "Days here" },
-  "chat.loadError": { uk: "Чат не завантажився. Виконай sql-supabase/04-chat-messages.sql.", en: "Chat failed to load. Run sql-supabase/04-chat-messages.sql." },
-  "chat.sendError": { uk: "Повідомлення не надіслано. Перевір політики RLS.", en: "Message was not sent. Check the RLS policies." },
+  "chat.loadError": {
+    uk: "Чат не завантажився. Виконай sql-supabase/04-chat-messages.sql.",
+    en: "Chat failed to load. Run sql-supabase/04-chat-messages.sql.",
+  },
+  "chat.sendError": {
+    uk: "Повідомлення не надіслано. Перевір політики RLS.",
+    en: "Message was not sent. Check the RLS policies.",
+  },
   "chat.you": { uk: "Ти", en: "You" },
   "chat.missing": {
     uk: "Чат запрацює після підключення Supabase: ключі в .env.local і SQL із sql-supabase.",
     en: "The chat starts working once Supabase is connected: keys in .env.local and the SQL from sql-supabase.",
   },
-  "community.rule1Title": { uk: "Повага до суперників", en: "Respect your rivals" },
-  "community.rule1Text": { uk: "Сперечатися про стратегії можна, переходити на особистості — ні.", en: "Argue about strategy all you like; personal attacks are out." },
-  "community.rule2Title": { uk: "Свої повідомлення — свої", en: "Your posts are yours" },
-  "community.rule2Text": { uk: "Правила RLS дозволяють редагувати й видаляти лише власні записи; чужі прибирає лише модератор.", en: "RLS lets you edit and delete only your own records; moderators handle the rest." },
+  "community.rule1Title": {
+    uk: "Повага до суперників",
+    en: "Respect your rivals",
+  },
+  "community.rule1Text": {
+    uk: "Сперечатися про стратегії можна, переходити на особистості — ні.",
+    en: "Argue about strategy all you like; personal attacks are out.",
+  },
+  "community.rule2Title": {
+    uk: "Свої повідомлення — свої",
+    en: "Your posts are yours",
+  },
+  "community.rule2Text": {
+    uk: "Правила RLS дозволяють редагувати й видаляти лише власні записи; чужі прибирає лише модератор.",
+    en: "RLS lets you edit and delete only your own records; moderators handle the rest.",
+  },
   "community.rule3Title": { uk: "Живий ефір", en: "Live broadcast" },
-  "community.rule3Text": { uk: "Нові повідомлення прилітають через Realtime без перезавантаження сторінки.", en: "New messages arrive over Realtime without a page reload." },
+  "community.rule3Text": {
+    uk: "Нові повідомлення прилітають через Realtime без перезавантаження сторінки.",
+    en: "New messages arrive over Realtime without a page reload.",
+  },
   "community.whoSupports": { uk: "Хто тут уболіває", en: "Who supports whom" },
 
   "auth.loginTitle": { uk: "Вхід у падок", en: "Sign in to the paddock" },
   "auth.registerTitle": { uk: "Реєстрація", en: "Create an account" },
-  "auth.loginLead": { uk: "Введи дані акаунта, щоб коментувати новини та писати в чат.", en: "Enter your credentials to comment on news and post in the chat." },
-  "auth.registerLead": { uk: "Створи акаунт: коментарі, реакції та спільний чат уболівальників.", en: "Create an account for comments, reactions and the fan chat." },
+  "auth.loginLead": {
+    uk: "Введи дані акаунта, щоб коментувати новини та писати в чат.",
+    en: "Enter your credentials to comment on news and post in the chat.",
+  },
+  "auth.registerLead": {
+    uk: "Створи акаунт: коментарі, реакції та спільний чат уболівальників.",
+    en: "Create an account for comments, reactions and the fan chat.",
+  },
   "auth.name": { uk: "Ім'я у спільноті", en: "Community name" },
   "auth.namePlaceholder": { uk: "Пілот Іваненко", en: "Racer Smith" },
   "auth.email": { uk: "Пошта", en: "Email" },
   "auth.password": { uk: "Пароль", en: "Password" },
-  "auth.passwordHint": { uk: "мінімум 6 символів", en: "at least 6 characters" },
+  "auth.passwordHint": {
+    uk: "мінімум 6 символів",
+    en: "at least 6 characters",
+  },
   "auth.team": { uk: "За кого вболіваєш", en: "Who do you support" },
   "auth.submitLogin": { uk: "Увійти", en: "Sign in" },
   "auth.submitRegister": { uk: "Створити акаунт", en: "Create account" },
   "auth.noAccount": { uk: "Немає акаунта?", en: "No account yet?" },
   "auth.hasAccount": { uk: "Вже з нами?", en: "Already with us?" },
-  "auth.confirmEmail": { uk: "Акаунт створено. Підтверди пошту за посиланням із листа й повертайся на трасу.", en: "Account created. Confirm your email via the link we sent and come back to the track." },
-  "auth.loginFailed": { uk: "Не вдалося увійти: перевір пошту та пароль.", en: "Sign-in failed: check your email and password." },
+  "auth.confirmEmail": {
+    uk: "Акаунт створено. Підтверди пошту за посиланням із листа й повертайся на трасу.",
+    en: "Account created. Confirm your email via the link we sent and come back to the track.",
+  },
+  "auth.loginFailed": {
+    uk: "Не вдалося увійти: перевір пошту та пароль.",
+    en: "Sign-in failed: check your email and password.",
+  },
   "auth.notConfigured": {
     uk: "Supabase не підключено: заповни NEXT_PUBLIC_SUPABASE_URL і NEXT_PUBLIC_SUPABASE_ANON_KEY у .env.local.",
     en: "Supabase is not connected: fill NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY in .env.local.",
   },
-  "auth.signUpFailed": { uk: "Не вдалося створити акаунт.", en: "The account could not be created." },
+  "auth.signUpFailed": {
+    uk: "Не вдалося створити акаунт.",
+    en: "The account could not be created.",
+  },
   "auth.notConfirmed": {
     uk: "Пошту ще не підтверджено — перевір лист від Supabase (і теку «Спам»).",
     en: "This email is not confirmed yet — check the message from Supabase (and the spam folder).",
   },
-  "auth.resend": { uk: "Надіслати лист ще раз", en: "Send the confirmation email again" },
+  "auth.resend": {
+    uk: "Надіслати лист ще раз",
+    en: "Send the confirmation email again",
+  },
   "auth.resendDone": {
     uk: "Лист надіслано. Перейди за посиланням із нього і повертайся до входу.",
     en: "The email is on its way. Follow the link in it and come back to sign in.",
   },
-  "auth.resendFailed": { uk: "Лист не надіслано.", en: "The email was not sent." },
+  "auth.resendFailed": {
+    uk: "Лист не надіслано.",
+    en: "The email was not sent.",
+  },
   "auth.remember": { uk: "Запам'ятати мене", en: "Remember me" },
   "auth.rememberHint": {
     uk: "Вимкни на чужому комп'ютері: тоді вхід зникне разом із закритою вкладкою.",
@@ -557,11 +878,23 @@ export const DICT = {
   "profile.title": { uk: "Профіль", en: "Profile" },
   "profile.favoriteTeam": { uk: "Улюблена команда", en: "Favourite team" },
   "profile.about": { uk: "Про себе", en: "About you" },
-  "profile.aboutPlaceholder": { uk: "З якого року дивишся Формулу 1?", en: "Since when have you followed Formula 1?" },
+  "profile.aboutPlaceholder": {
+    uk: "З якого року дивишся Формулу 1?",
+    en: "Since when have you followed Formula 1?",
+  },
   "profile.myComments": { uk: "Мої коментарі", en: "My comments" },
-  "profile.noComments": { uk: "Поки жодного коментаря. Відкрий будь-яку новину й напиши першу думку.", en: "No comments yet. Open any story and share your first thought." },
-  "profile.needAuth": { uk: "Профіль доступний після входу.", en: "The profile is available after signing in." },
-  "profile.saveError": { uk: "Профіль не збережено.", en: "The profile was not saved." },
+  "profile.noComments": {
+    uk: "Поки жодного коментаря. Відкрий будь-яку новину й напиши першу думку.",
+    en: "No comments yet. Open any story and share your first thought.",
+  },
+  "profile.needAuth": {
+    uk: "Профіль доступний після входу.",
+    en: "The profile is available after signing in.",
+  },
+  "profile.saveError": {
+    uk: "Профіль не збережено.",
+    en: "The profile was not saved.",
+  },
   "profile.role": { uk: "Роль", en: "Role" },
 
   "role.guest": { uk: "Гість", en: "Guest" },
@@ -574,7 +907,10 @@ export const DICT = {
     uk: "Останні коментарі та повідомлення чату. Видалення доступне завдяки ролі admin у політиках RLS.",
     en: "Latest comments and chat messages. Deletion is allowed by the admin role in the RLS policies.",
   },
-  "admin.denied": { uk: "Розділ доступний лише акаунтам з роллю admin.", en: "This section is available only to accounts with the admin role." },
+  "admin.denied": {
+    uk: "Розділ доступний лише акаунтам з роллю admin.",
+    en: "This section is available only to accounts with the admin role.",
+  },
   "admin.comments": { uk: "Коментарі", en: "Comments" },
   "admin.chat": { uk: "Чат", en: "Chat" },
   "admin.users": { uk: "Користувачі", en: "Users" },
@@ -587,12 +923,27 @@ export const DICT = {
   },
   "results.round": { uk: "Етап", en: "Round" },
   "results.status": { uk: "Статус", en: "Status" },
-  "results.fillPoints": { uk: "Проставити очки за місцями", en: "Fill points from positions" },
-  "results.saved": { uk: "Збережено — сайт уже показує ці дані.", en: "Saved — the site is already showing this." },
+  "results.fillPoints": {
+    uk: "Проставити очки за місцями",
+    en: "Fill points from positions",
+  },
+  "results.saved": {
+    uk: "Збережено — сайт уже показує ці дані.",
+    en: "Saved — the site is already showing this.",
+  },
   "results.saveError": { uk: "Не вдалося зберегти.", en: "Could not save." },
-  "results.drop": { uk: "Прибрати ручну правку", en: "Remove the manual entry" },
-  "results.dropped": { uk: "Правку прибрано, повернулись дані джерела.", en: "The manual entry is gone; source data is back." },
-  "results.dropError": { uk: "Не вдалося прибрати правку.", en: "Could not remove the entry." },
+  "results.drop": {
+    uk: "Прибрати ручну правку",
+    en: "Remove the manual entry",
+  },
+  "results.dropped": {
+    uk: "Правку прибрано, повернулись дані джерела.",
+    en: "The manual entry is gone; source data is back.",
+  },
+  "results.dropError": {
+    uk: "Не вдалося прибрати правку.",
+    en: "Could not remove the entry.",
+  },
   "results.conflict": {
     uk: "Джерело віддає інший результат — звір і виріши, що лишити",
     en: "The source reports a different result — compare and decide",
@@ -655,8 +1006,14 @@ export const DICT = {
     uk: "Роликів: {total} · змінено: {changed}",
     en: "Clips: {total} · overridden: {changed}",
   },
-  "lab.videoFilter": { uk: "Фільтр: етап, країна, назва", en: "Filter: round, country, title" },
-  "lab.videoReset": { uk: "Повернути типове посилання", en: "Restore the default link" },
+  "lab.videoFilter": {
+    uk: "Фільтр: етап, країна, назва",
+    en: "Filter: round, country, title",
+  },
+  "lab.videoReset": {
+    uk: "Повернути типове посилання",
+    en: "Restore the default link",
+  },
   "lab.videoNote": {
     uk: "Список показує ролики ПОТОЧНОЇ мови інтерфейсу — перемкни мову, щоб правити другу добірку. Порожнє поле = типове посилання (сіре під полем). Приймається будь-який YouTube-URL, id витягується сам.",
     en: "The list shows the clips for the CURRENT interface language — switch the language to edit the other set. An empty field means the default link (grey text under the field). Any YouTube URL works; the id is extracted automatically.",
@@ -685,9 +1042,18 @@ export const DICT = {
     uk: "Слотів: {total} · змінено: {changed}",
     en: "Slots: {total} · overridden: {changed}",
   },
-  "lab.photoFilter": { uk: "Фільтр: команда або пілот", en: "Filter: team or driver" },
-  "lab.photoReset": { uk: "Повернути типове фото", en: "Restore the default photo" },
-  "lab.photoNone": { uk: "фото немає — показується плашка", en: "no photo — a plate is shown" },
+  "lab.photoFilter": {
+    uk: "Фільтр: команда або пілот",
+    en: "Filter: team or driver",
+  },
+  "lab.photoReset": {
+    uk: "Повернути типове фото",
+    en: "Restore the default photo",
+  },
+  "lab.photoNone": {
+    uk: "фото немає — показується плашка",
+    en: "no photo — a plate is shown",
+  },
   "lab.photoNote": {
     uk: "Порожнє поле = штатне фото з public/f1. Де фото немає (Cadillac і пілоти без знімка), показується плашка з кольором команди — випадкові чужі знімки більше не підставляються.",
     en: "An empty field means the bundled photo from public/f1. Where there is none (Cadillac and drivers without a shot) a team-coloured plate is shown — random unrelated photos are no longer substituted.",
@@ -700,10 +1066,22 @@ export const DICT = {
   },
   "footer.sections": { uk: "Розділи", en: "Sections" },
   "footer.sources": { uk: "Джерела", en: "Sources" },
-  "footer.sourceNews": { uk: "Стрічка новин: Sky Sports, Formula1.com, Motorsport.com, Autosport, RaceFans", en: "News feed: Sky Sports, Formula1.com, Motorsport.com, Autosport, RaceFans" },
-  "footer.sourcePhotos": { uk: "Фото пілотів і болідів: Wikimedia Commons (CC BY / CC BY-SA)", en: "Driver and car photos: Wikimedia Commons (CC BY / CC BY-SA)" },
-  "footer.sourceAuth": { uk: "Акаунти й обговорення: Supabase", en: "Accounts and discussions: Supabase" },
-  "footer.rights": { uk: "© {season} Апекс. Фан-проєкт для любителів перегонів.", en: "© {season} Apex. A fan project for racing lovers." },
+  "footer.sourceNews": {
+    uk: "Стрічка новин: Sky Sports, Formula1.com, Motorsport.com, Autosport, RaceFans",
+    en: "News feed: Sky Sports, Formula1.com, Motorsport.com, Autosport, RaceFans",
+  },
+  "footer.sourcePhotos": {
+    uk: "Фото пілотів і болідів: Wikimedia Commons (CC BY / CC BY-SA)",
+    en: "Driver and car photos: Wikimedia Commons (CC BY / CC BY-SA)",
+  },
+  "footer.sourceAuth": {
+    uk: "Акаунти й обговорення: Supabase",
+    en: "Accounts and discussions: Supabase",
+  },
+  "footer.rights": {
+    uk: "© {season} Апекс. Фан-проєкт для любителів перегонів.",
+    en: "© {season} Apex. A fan project for racing lovers.",
+  },
 } as const satisfies Record<string, Entry>;
 
 export type DictKey = keyof typeof DICT;
