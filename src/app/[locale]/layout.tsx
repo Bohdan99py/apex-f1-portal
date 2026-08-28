@@ -1,8 +1,11 @@
 import type { ReactNode } from "react";
+import { LabLauncher } from "@/components/lab/LabLauncher";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { LangProvider } from "@/contexts/lang-context";
 import { LANGS, normalizeLang } from "@/lib/i18n-site/dict";
+import { LabProvider } from "@/lib/lab/client";
+import { readLabConfig } from "@/lib/lab/store";
 
 export function generateStaticParams() {
   return LANGS.map((locale) => ({ locale }));
@@ -17,12 +20,16 @@ export default async function LocaleLayout({
 }) {
   const { locale } = await params;
   const lang = normalizeLang(locale);
+  const labConfig = readLabConfig();
 
   return (
     <LangProvider lang={lang}>
-      <SiteHeader />
-      <main className="min-h-screen">{children}</main>
-      <SiteFooter lang={lang} />
+      <LabProvider initialConfig={labConfig}>
+        <SiteHeader />
+        <main className="min-h-screen">{children}</main>
+        <SiteFooter lang={lang} />
+        <LabLauncher />
+      </LabProvider>
     </LangProvider>
   );
 }

@@ -1,0 +1,177 @@
+"use client";
+
+import {
+  createContext,
+  type ReactNode,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import {
+  DEFAULT_LAB_CONFIG,
+  type LabConfig,
+  type LabMotion,
+  type LabPreset,
+  type LabTheme,
+  labCssVars,
+} from "./config";
+
+interface LabContextValue {
+  config: LabConfig;
+  dirty: boolean;
+  saving: boolean;
+  justSaved: boolean;
+  open: boolean;
+  setOpen: (value: boolean) => void;
+  patchTheme: (patch: Partial<LabTheme>) => void;
+  patchMotion: (patch: Partial<LabMotion>) => void;
+  applyPreset: (preset: LabPreset) => void;
+  save: () => Promise<void>;
+  reset: () => Promise<void>;
+}
+
+const LabContext = createContext<LabContextValue | null>(null);
+
+export function LabProvider({
+  initialConfig,
+  children,
+}: {
+  initialConfig: LabConfig;
+  children: ReactNode;
+}) {
+  const [config, setConfig] = useState<LabConfig>(initialConfig);
+  const [saved, setSaved] = useState(() => JSON.stringify(initialConfig));
+  const [saving, setSaving] = useState(false);
+  const [justSaved, setJustSaved] = useState(false);
+  const [open, setOpen] = useState(false);
+  const savedTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const serialized = useMemo(() => JSON.stringify(config), [config]);
+  const dirty = serialized !== saved;
+
+  useEffect(() => {
+    const root = document.documentElement;
+    for (const [name, value] of Object.entries(labCssVars(config))) {
+      root.style.setProperty(name, value);
+    }
+    root.dataset.motion = config.motion.enabled ? "on" : "off";
+  }, [config]);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/lab")
+      .then((response) => response.json())
+      .then((data: { ok: boolean; config?: LabConfig }) => {
+        if (!active || !data.ok || !data.config) return;
+        const next = JSON.stringify(data.config);
+        if (next === JSON.stringify(initialConfig)) return;
+        setConfig(data.config);
+        setSaved(next);
+      })
+      .catch(() => undefined);
+    return () => {
+      active = false;
+    };
+  }, [initialConfig]);
+
+  useEffect(() => {
+    return () => {
+      if (savedTimer.current) clearTimeout(savedTimer.current);
+    };
+  }, []);
+
+  const patchTheme = useCallback((patch: Partial<LabTheme>) => {
+    setConfig((prev) => ({ ...prev, theme: { ...prev.theme, ...patch } }));
+  }, []);
+
+  const patchMotion = useCallback((patch: Partial<LabMotion>) => {
+    setConfig((prev) => ({ ...prev, motion: { ...prev.motion, ...patch } }));
+  }, []);
+
+  const applyPreset = useCallback((preset: LabPreset) => {
+    setConfig((prev) => ({
+      ...prev,
+      theme: { ...prev.theme, ...preset.theme },
+      motion: { ...prev.motion, ...(preset.motion ?? {}) },
+    }));
+  }, []);
+
+  const markSaved = useCallback((next: LabConfig) => {
+    setConfig(next);
+    setSaved(JSON.stringify(next));
+    setJustSaved(true);
+    if (savedTimer.current) clearTimeout(savedTimer.current);
+    savedTimer.current = setTimeout(() => setJustSaved(false), 2200);
+  }, []);
+
+  const save = useCallback(async () => {
+    setSaving(true);
+    try {
+      const response = await fetch("/api/lab", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ config }),
+      });
+      const data = (await response.json()) as {
+        ok: boolean;
+        config?: LabConfig;
+      };
+      if (data.ok && data.config) markSaved(data.config);
+    } finally {
+      setSaving(false);
+    }
+  }, [config, markSaved]);
+
+  const reset = useCallback(async () => {
+    setSaving(true);
+    try {
+      const response = await fetch("/api/lab", { method: "DELETE" });
+      const data = (await response.json()) as {
+        ok: boolean;
+        config?: LabConfig;
+      };
+      markSaved(data.ok && data.config ? data.config : DEFAULT_LAB_CONFIG);
+    } finally {
+      setSaving(false);
+    }
+  }, [markSaved]);
+
+  const value = useMemo<LabContextValue>(
+    () => ({
+      config,
+      dirty,
+      saving,
+      justSaved,
+      open,
+      setOpen,
+      patchTheme,
+      patchMotion,
+      applyPreset,
+      save,
+      reset,
+    }),
+    [
+      config,
+      dirty,
+      saving,
+      justSaved,
+      open,
+      patchTheme,
+      patchMotion,
+      applyPreset,
+      save,
+      reset,
+    ],
+  );
+
+  return <LabContext.Provider value={value}>{children}</LabContext.Provider>;
+}
+
+export function useLab(): LabContextValue {
+  const ctx = useContext(LabContext);
+  if (!ctx) throw new Error("useLab must be used inside <LabProvider>");
+  return ctx;
+}
