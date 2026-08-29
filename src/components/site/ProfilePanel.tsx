@@ -8,8 +8,9 @@ import { FanSummary } from "@/components/f1/FanSummary";
 import { CustomSelect, type SelectOption } from "@/components/ui/CustomSelect";
 import { displayNameOf, useAuth } from "@/contexts/auth-context";
 import { useLang } from "@/contexts/lang-context";
-import { normalizeTeamId, TEAMS } from "@/lib/f1/data";
+import { DRIVERS, normalizeTeamId, TEAMS, teamById } from "@/lib/f1/data";
 import { timeAgo } from "@/lib/f1/format";
+import { loc } from "@/lib/f1/types";
 import type { DictKey } from "@/lib/i18n-site/dict";
 import { localePath } from "@/lib/i18n-site/path";
 import { getBrowserSupabase } from "@/lib/supabase/client";
@@ -30,6 +31,7 @@ export function ProfilePanel() {
     useAuth();
   const [name, setName] = useState("");
   const [team, setTeam] = useState(TEAMS[0].id);
+  const [driver, setDriver] = useState("");
   const [bio, setBio] = useState("");
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -47,10 +49,26 @@ export function ProfilePanel() {
     [],
   );
 
+  const driverSupported = Boolean(profile && "favorite_driver" in profile);
+
+  const driverOptions: SelectOption[] = useMemo(
+    () => [
+      { value: "", label: t("profile.noDriver") },
+      ...DRIVERS.filter((item) => !item.reserve).map((item) => ({
+        value: item.id,
+        label: `${item.flag} ${loc(item.name, lang)}`,
+        hint: teamById(item.teamId)?.name,
+        color: teamById(item.teamId)?.color,
+      })),
+    ],
+    [lang, t],
+  );
+
   useEffect(() => {
     if (!profile) return;
     setName(profile.display_name ?? "");
     setTeam(normalizeTeamId(profile.favorite_team));
+    setDriver(profile.favorite_driver ?? "");
     setBio(profile.bio ?? "");
   }, [profile]);
 
@@ -104,6 +122,7 @@ export function ProfilePanel() {
       .update({
         display_name: name.trim() || displayNameOf(profile, user),
         favorite_team: team,
+        ...(driverSupported ? { favorite_driver: driver || null } : {}),
         bio: bio.trim() || null,
       })
       .eq("id", user.id);
@@ -168,6 +187,19 @@ export function ProfilePanel() {
               value={team}
               onChange={setTeam}
             />
+
+            {driverSupported ? (
+              <CustomSelect
+                label={t("profile.favoriteDriver")}
+                options={driverOptions}
+                value={driver}
+                onChange={setDriver}
+              />
+            ) : role === "admin" ? (
+              <p className="rounded-xl border border-amber-400/20 bg-amber-400/[0.05] p-3 text-[11px] leading-relaxed text-amber-200/70">
+                {t("profile.driverSetup")}
+              </p>
+            ) : null}
 
             <label className="block">
               <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.18em] text-white/40">

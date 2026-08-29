@@ -652,6 +652,11 @@ export const DICT = {
   "pulse.picked": { uk: "Обрали команду", en: "Picked a team" },
   "pulse.leader": { uk: "Найпопулярніша", en: "Most supported" },
   "pulse.byTeam": { uk: "За кого вболівають", en: "Who supports whom" },
+  "pulse.byDriver": { uk: "Улюблені пілоти", en: "Favourite drivers" },
+  "pulse.byDriverHint": {
+    uk: "Кого обрали в профілі. Пілот без жодного голосу в список не потрапляє.",
+    en: "Who people picked in their profile. A driver with no votes stays off the list.",
+  },
   "pulse.storeHint": {
     uk: "Натисни на команду — відкриється її фірмовий магазин",
     en: "Tap a team to open its official store",
@@ -720,6 +725,12 @@ export const DICT = {
   "topics.setup": {
     uk: "Теми зберігаються в базі. Виконай sql-supabase/12-chat-topics.sql у SQL Editor.",
     en: "Topics live in the database. Run sql-supabase/12-chat-topics.sql in the SQL Editor.",
+  },
+  "topics.messages": { uk: "{count} повідомл.", en: "{count} msgs" },
+  "topics.today": { uk: "{count} сьогодні", en: "{count} today" },
+  "topics.activitySetup": {
+    uk: "Лічильники активності беруться з вʼюхи. Виконай sql-supabase/15-chat-activity.sql у SQL Editor. Видно лише модераторам.",
+    en: "Activity counters come from a view. Run sql-supabase/15-chat-activity.sql in the SQL Editor. Moderators only see this notice.",
   },
   "topics.mine": { uk: "Твоя тема", en: "Yours" },
   "topics.base": { uk: "Базова", en: "Built-in" },
@@ -904,6 +915,12 @@ export const DICT = {
   "profile.kicker": { uk: "Особистий бокс", en: "Your garage" },
   "profile.title": { uk: "Профіль", en: "Profile" },
   "profile.favoriteTeam": { uk: "Улюблена команда", en: "Favourite team" },
+  "profile.favoriteDriver": { uk: "Улюблений пілот", en: "Favourite driver" },
+  "profile.noDriver": { uk: "Не обрано", en: "Not picked" },
+  "profile.driverSetup": {
+    uk: "Колонки favorite_driver ще немає. Виконай sql-supabase/14-favorite-driver.sql у SQL Editor. Видно лише модераторам.",
+    en: "The favorite_driver column is missing. Run sql-supabase/14-favorite-driver.sql in the SQL Editor. Moderators only see this notice.",
+  },
   "profile.about": { uk: "Про себе", en: "About you" },
   "profile.aboutPlaceholder": {
     uk: "З якого року дивишся Формулу 1?",

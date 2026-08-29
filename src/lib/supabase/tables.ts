@@ -6,6 +6,7 @@ export const TABLES = {
   commentLikes: `${TABLE_PREFIX}comment_likes`,
   chatMessages: `${TABLE_PREFIX}chat_messages`,
   chatTopics: `${TABLE_PREFIX}chat_topics`,
+  chatActivity: `${TABLE_PREFIX}chat_activity`,
   notifications: `${TABLE_PREFIX}notifications`,
   newsReactions: `${TABLE_PREFIX}news_reactions`,
   pollVotes: `${TABLE_PREFIX}poll_votes`,

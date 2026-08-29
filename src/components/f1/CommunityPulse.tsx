@@ -1,11 +1,12 @@
 "use client";
 
-import { Loader2, ShoppingBag, Users } from "lucide-react";
+import { Loader2, ShoppingBag, Star, Users } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { useLang } from "@/contexts/lang-context";
-import { TEAMS, teamById } from "@/lib/f1/data";
+import { DRIVERS, TEAMS, teamById } from "@/lib/f1/data";
 import { timeAgo } from "@/lib/f1/format";
 import { teamLinks } from "@/lib/f1/team-links";
+import { loc } from "@/lib/f1/types";
 import { getBrowserSupabase } from "@/lib/supabase/client";
 import { TABLES } from "@/lib/supabase/tables";
 
@@ -13,8 +14,13 @@ type Row = {
   username: string;
   display_name: string;
   favorite_team: string | null;
+  favorite_driver?: string | null;
   created_at: string;
 };
+
+const COLUMNS =
+  "username, display_name, favorite_team, favorite_driver, created_at";
+const COLUMNS_LEGACY = "username, display_name, favorite_team, created_at";
 
 export function CommunityPulse() {
   const supabase = getBrowserSupabase();
@@ -28,18 +34,24 @@ export function CommunityPulse() {
       setLoading(false);
       return;
     }
-    const { data, error: loadError } = await supabase
-      .from(TABLES.profiles)
-      .select("username, display_name, favorite_team, created_at")
-      .order("created_at", { ascending: false })
-      .limit(300);
+    const read = (columns: string) =>
+      supabase
+        .from(TABLES.profiles)
+        .select(columns)
+        .order("created_at", { ascending: false })
+        .limit(300);
+
+    let { data, error: loadError } = await read(COLUMNS);
+    if (loadError) {
+      ({ data, error: loadError } = await read(COLUMNS_LEGACY));
+    }
 
     if (loadError) {
       setError(`${t("pulse.loadError")} (${loadError.message})`);
       setLoading(false);
       return;
     }
-    setRows((data as Row[]) ?? []);
+    setRows((data as unknown as Row[]) ?? []);
     setError(null);
     setLoading(false);
   }, [supabase, t]);
@@ -55,6 +67,15 @@ export function CommunityPulse() {
 
   const withTeam = counted.reduce((sum, row) => sum + row.count, 0);
   const max = counted[0]?.count ?? 0;
+
+  const byDriver = DRIVERS.filter((item) => !item.reserve)
+    .map((driver) => ({
+      driver,
+      count: rows.filter((row) => row.favorite_driver === driver.id).length,
+    }))
+    .filter((row) => row.count > 0)
+    .sort((a, b) => b.count - a.count);
+  const driverMax = byDriver[0]?.count ?? 0;
 
   return (
     <div className="space-y-6">
@@ -135,6 +156,54 @@ export function CommunityPulse() {
         )}
         {error ? <p className="mt-3 text-xs text-red-400/90">{error}</p> : null}
       </section>
+
+      {byDriver.length ? (
+        <section className="rounded-2xl border border-white/10 bg-white/[0.02] p-5">
+          <h2 className="flex items-center gap-2 text-sm font-bold uppercase tracking-[0.18em] text-white/70">
+            <Star className="h-4 w-4 text-[var(--f1-red)]" />
+            {t("pulse.byDriver")}
+          </h2>
+          <p className="mt-1.5 text-[11px] normal-case tracking-normal text-white/35">
+            {t("pulse.byDriverHint")}
+          </p>
+          <ul className="mt-4 space-y-2">
+            {byDriver.slice(0, 10).map(({ driver, count }) => {
+              const team = teamById(driver.teamId);
+              const color = team?.color ?? "var(--f1-red)";
+              const share = driverMax
+                ? Math.round((count / driverMax) * 100)
+                : 0;
+              return (
+                <li
+                  key={driver.id}
+                  className="relative overflow-hidden rounded-xl border border-white/10 bg-white/[0.02] p-2.5"
+                >
+                  <span
+                    className="absolute inset-y-0 left-0 transition-all duration-700"
+                    style={{
+                      width: `${share}%`,
+                      background: `linear-gradient(90deg, ${color}26, transparent)`,
+                    }}
+                  />
+                  <span className="relative flex items-center gap-3">
+                    <span
+                      className="h-3 w-3 shrink-0 rounded-full"
+                      style={{ background: color }}
+                    />
+                    <span className="min-w-0 flex-1 truncate text-sm font-semibold">
+                      {driver.flag} {loc(driver.name, lang)}
+                    </span>
+                    <span className="hidden shrink-0 text-[11px] text-white/35 sm:inline">
+                      {team?.name}
+                    </span>
+                    <span className="font-mono text-sm font-bold">{count}</span>
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ) : null}
 
       <section className="rounded-2xl border border-white/10 bg-white/[0.02] p-5">
         <h2 className="text-sm font-bold uppercase tracking-[0.18em] text-white/70">

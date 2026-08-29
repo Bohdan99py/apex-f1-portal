@@ -5,6 +5,8 @@ import { useCallback, useEffect, useState } from "react";
 import { ChatRoom } from "@/components/f1/ChatRoom";
 import { useAuth } from "@/contexts/auth-context";
 import { useLang } from "@/contexts/lang-context";
+import { type RoomActivity, useChatActivity } from "@/lib/f1/chat-activity";
+import { timeAgo } from "@/lib/f1/format";
 import { type Localized, loc } from "@/lib/f1/types";
 import type { Lang } from "@/lib/i18n-site/dict";
 import { getBrowserSupabase } from "@/lib/supabase/client";
@@ -173,10 +175,40 @@ function slugify(value: string): string {
     .slice(0, 40);
 }
 
+function TopicActivity({
+  activity,
+  lang,
+}: {
+  activity: RoomActivity | undefined;
+  lang: Lang;
+}) {
+  const { t } = useLang();
+  if (!activity) return null;
+
+  return (
+    <span className="mt-1 flex items-center gap-1.5 text-[10px] text-white/30">
+      <span className="font-mono">
+        {t("topics.messages", { count: activity.messages })}
+      </span>
+      {activity.today > 0 ? (
+        <span className="rounded-full bg-[var(--f1-red)]/15 px-1.5 font-mono text-[var(--f1-accent)]">
+          {t("topics.today", { count: activity.today })}
+        </span>
+      ) : null}
+      {activity.lastAt ? (
+        <span className="hidden min-w-0 truncate lg:inline">
+          · {activity.lastAuthor ?? "—"} · {timeAgo(activity.lastAt, lang)}
+        </span>
+      ) : null}
+    </span>
+  );
+}
+
 export function ChatSection() {
   const supabase = getBrowserSupabase();
   const { lang, t } = useLang();
   const { user, canWrite, isAdmin } = useAuth();
+  const activity = useChatActivity();
   const [topics, setTopics] = useState<Topic[]>(FALLBACK_TOPICS);
   const [active, setActive] = useState("paddock");
   const [loading, setLoading] = useState(true);
@@ -355,6 +387,10 @@ export function ChatSection() {
                         {topicDescription(topic, lang)}
                       </span>
                     ) : null}
+                    <TopicActivity
+                      activity={activity.byRoom[topic.slug]}
+                      lang={lang}
+                    />
                   </span>
                 </button>
                 {(own || isAdmin) && !topic.pinned ? (
@@ -375,6 +411,12 @@ export function ChatSection() {
         {setupNeeded ? (
           <p className="mt-3 rounded-xl border border-amber-400/25 bg-amber-400/[0.07] p-3 text-[11px] leading-relaxed text-amber-200/80">
             {t("topics.setup")}
+          </p>
+        ) : null}
+
+        {isAdmin && !setupNeeded && !activity.loading && !activity.available ? (
+          <p className="mt-3 rounded-xl border border-amber-400/20 bg-amber-400/[0.05] p-3 text-[11px] leading-relaxed text-amber-200/70">
+            {t("topics.activitySetup")}
           </p>
         ) : null}
 

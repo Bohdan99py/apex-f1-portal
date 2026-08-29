@@ -100,6 +100,10 @@ export function FanSummary() {
   const team = profile?.favorite_team
     ? teamById(normalizeTeamId(profile.favorite_team))
     : undefined;
+  const favourite = profile?.favorite_driver
+    ? driverById(profile.favorite_driver)
+    : undefined;
+  const favouriteTeam = favourite ? teamById(favourite.teamId) : undefined;
 
   if (!user) return null;
 
@@ -128,18 +132,32 @@ export function FanSummary() {
         <h2 className="text-sm font-bold uppercase tracking-[0.2em] text-white/70">
           {t("summary.title")}
         </h2>
-        {team ? (
-          <span
-            className="rounded-full border px-3 py-1 text-xs font-semibold"
-            style={{
-              borderColor: `${team.color}55`,
-              color: team.color,
-              background: `${team.color}12`,
-            }}
-          >
-            {team.name}
-          </span>
-        ) : null}
+        <div className="flex flex-wrap items-center gap-2">
+          {team ? (
+            <span
+              className="rounded-full border px-3 py-1 text-xs font-semibold"
+              style={{
+                borderColor: `${team.color}55`,
+                color: team.color,
+                background: `${team.color}12`,
+              }}
+            >
+              {team.name}
+            </span>
+          ) : null}
+          {favourite ? (
+            <span
+              className="rounded-full border px-3 py-1 text-xs font-semibold"
+              style={{
+                borderColor: `${favouriteTeam?.color ?? "var(--f1-red)"}55`,
+                color: favouriteTeam?.color ?? "var(--f1-accent)",
+                background: `${favouriteTeam?.color ?? "var(--f1-red)"}12`,
+              }}
+            >
+              {favourite.flag} {loc(favourite.name, lang)}
+            </span>
+          ) : null}
+        </div>
       </div>
 
       <dl className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">

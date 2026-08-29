@@ -20,6 +20,7 @@ export type Profile = {
   display_name: string;
   avatar_url: string | null;
   favorite_team: string | null;
+  favorite_driver?: string | null;
   bio: string | null;
   role: UserRole;
 };
@@ -50,8 +51,7 @@ const AuthContext = createContext<AuthState>({
 
 type SupabaseClient = NonNullable<ReturnType<typeof getBrowserSupabase>>;
 
-const PROFILE_COLUMNS =
-  "id, username, display_name, avatar_url, favorite_team, bio, role";
+const PROFILE_COLUMNS = "*";
 
 function usernameFrom(user: User): string {
   const raw =
@@ -72,7 +72,10 @@ async function ensureProfile(
   const favoriteTeam =
     (user.user_metadata?.favorite_team as string | undefined) ?? null;
 
-  for (const username of [base, `${base}${user.id.replace(/-/g, "").slice(0, 6)}`]) {
+  for (const username of [
+    base,
+    `${base}${user.id.replace(/-/g, "").slice(0, 6)}`,
+  ]) {
     const { data, error } = await supabase
       .from(TABLES.profiles)
       .insert({
@@ -108,7 +111,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
       const { data } = await supabase
         .from(TABLES.profiles)
-        .select("id, username, display_name, avatar_url, favorite_team, bio, role")
+        .select(PROFILE_COLUMNS)
         .eq("id", nextUser.id)
         .maybeSingle();
       if (data) {
