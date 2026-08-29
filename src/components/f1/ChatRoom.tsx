@@ -3,6 +3,7 @@
 import { Loader2, Radio, Send, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { EmojiPicker } from "@/components/ui/EmojiPicker";
 import { displayNameOf, useAuth } from "@/contexts/auth-context";
 import { useLang } from "@/contexts/lang-context";
 import { timeAgo } from "@/lib/f1/format";
@@ -53,6 +54,7 @@ export function ChatRoom({
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   const load = useCallback(async () => {
     if (!supabase) {
@@ -134,6 +136,23 @@ export function ChatRoom({
     setText("");
     await load();
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const insertEmoji = (emoji: string) => {
+    const input = inputRef.current;
+    const start = input?.selectionStart ?? text.length;
+    const end = input?.selectionEnd ?? start;
+    const next = `${text.slice(0, start)}${emoji}${text.slice(end)}`.slice(
+      0,
+      1000,
+    );
+    setText(next);
+    if (!input) return;
+    const caret = Math.min(start + emoji.length, next.length);
+    window.requestAnimationFrame(() => {
+      input.focus();
+      input.setSelectionRange(caret, caret);
+    });
   };
 
   const remove = async (id: string, ownMessage: boolean) => {
@@ -244,7 +263,9 @@ export function ChatRoom({
             <span className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[var(--f1-red)] to-[var(--f1-red-deep)] text-sm font-bold sm:flex">
               {displayNameOf(profile, user).slice(0, 1).toUpperCase()}
             </span>
+            <EmojiPicker onPick={insertEmoji} disabled={sending} />
             <input
+              ref={inputRef}
               value={text}
               onChange={(event) => setText(event.target.value)}
               maxLength={1000}

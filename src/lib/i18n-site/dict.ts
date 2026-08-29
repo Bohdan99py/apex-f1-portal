@@ -686,6 +686,11 @@ export const DICT = {
     uk: "Поки ніхто не написав. Почни розмову про останній етап.",
     en: "Nobody has written yet. Start a conversation about the last race.",
   },
+  "emoji.open": { uk: "Смайлики", en: "Emoji" },
+  "emoji.groupRace": { uk: "Перегони", en: "Racing" },
+  "emoji.groupFace": { uk: "Емоції", en: "Faces" },
+  "emoji.groupHands": { uk: "Жести", en: "Gestures" },
+  "emoji.groupOther": { uk: "Решта", en: "Other" },
   "chat.placeholder": {
     uk: "Написати в падок...",
     en: "Write to the paddock...",
