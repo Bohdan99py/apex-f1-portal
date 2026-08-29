@@ -4,6 +4,7 @@ import { Loader2, LogOut, Save, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { AchievementsBoard } from "@/components/f1/AchievementsBoard";
+import { FanSummary } from "@/components/f1/FanSummary";
 import { CustomSelect, type SelectOption } from "@/components/ui/CustomSelect";
 import { displayNameOf, useAuth } from "@/contexts/auth-context";
 import { useLang } from "@/contexts/lang-context";
@@ -121,136 +122,142 @@ export function ProfilePanel() {
   const roleKey = `role.${role}` as DictKey;
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
-      <form
-        onSubmit={save}
-        className="rounded-2xl border border-white/10 bg-white/[0.03] p-6"
-      >
-        <div className="flex items-center gap-4">
-          <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[var(--f1-red)] to-[var(--f1-red-deep)] text-xl font-black">
-            {displayNameOf(profile, user).slice(0, 1).toUpperCase()}
-          </span>
-          <div className="min-w-0">
-            <p className="truncate text-lg font-black">
-              {displayNameOf(profile, user)}
-            </p>
-            <p className="truncate text-xs text-white/40">{user.email}</p>
+    <div className="space-y-8">
+      <FanSummary />
+
+      <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+        <form
+          onSubmit={save}
+          className="rounded-2xl border border-white/10 bg-white/[0.03] p-6"
+        >
+          <div className="flex items-center gap-4">
+            <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[var(--f1-red)] to-[var(--f1-red-deep)] text-xl font-black">
+              {displayNameOf(profile, user).slice(0, 1).toUpperCase()}
+            </span>
+            <div className="min-w-0">
+              <p className="truncate text-lg font-black">
+                {displayNameOf(profile, user)}
+              </p>
+              <p className="truncate text-xs text-white/40">{user.email}</p>
+            </div>
           </div>
-        </div>
 
-        <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/12 px-3 py-1 text-xs text-white/60">
-          {role === "admin" ? (
-            <ShieldCheck className="h-3.5 w-3.5 text-amber-300" />
-          ) : null}
-          {t("profile.role")}: {t(roleKey)}
-        </p>
-
-        <div className="mt-6 space-y-4">
-          <label className="block">
-            <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.18em] text-white/40">
-              {t("auth.name")}
-            </span>
-            <input
-              value={name}
-              onChange={(event) => setName(event.target.value)}
-              maxLength={40}
-              className="w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm outline-none transition-colors focus:border-[var(--f1-red)]/60"
-            />
-          </label>
-
-          <CustomSelect
-            label={t("profile.favoriteTeam")}
-            options={teamOptions}
-            value={team}
-            onChange={setTeam}
-          />
-
-          <label className="block">
-            <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.18em] text-white/40">
-              {t("profile.about")}
-            </span>
-            <textarea
-              value={bio}
-              onChange={(event) => setBio(event.target.value)}
-              rows={3}
-              maxLength={280}
-              placeholder={t("profile.aboutPlaceholder")}
-              className="w-full resize-none rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm outline-none transition-colors placeholder:text-white/25 focus:border-[var(--f1-red)]/60"
-            />
-          </label>
-        </div>
-
-        <div className="mt-6 flex items-center gap-3">
-          <button
-            type="submit"
-            disabled={saving}
-            className="inline-flex items-center gap-2 rounded-full bg-[var(--f1-red)] px-5 py-2.5 text-sm font-semibold transition-transform enabled:hover:scale-105 disabled:opacity-50"
-          >
-            {saving ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
-            ) : (
-              <Save className="h-4 w-4" />
-            )}
-            {t("common.save")}
-          </button>
-          <button
-            type="button"
-            onClick={() => signOut()}
-            className="inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-sm text-white/70 transition-colors hover:border-white/35 hover:text-white"
-          >
-            <LogOut className="h-4 w-4" />
-            {t("nav.logout")}
-          </button>
-          {saved ? (
-            <span className="text-sm text-emerald-400">
-              {t("common.saved")}
-            </span>
-          ) : null}
-        </div>
-        {error ? <p className="mt-3 text-sm text-red-400/90">{error}</p> : null}
-      </form>
-
-      <section>
-        <h2 className="text-sm font-bold uppercase tracking-[0.2em] text-white/70">
-          {t("profile.myComments")}
-        </h2>
-        {!comments.length ? (
-          <p className="mt-4 rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-sm text-white/45">
-            {t("profile.noComments")}
+          <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/12 px-3 py-1 text-xs text-white/60">
+            {role === "admin" ? (
+              <ShieldCheck className="h-3.5 w-3.5 text-amber-300" />
+            ) : null}
+            {t("profile.role")}: {t(roleKey)}
           </p>
-        ) : (
-          <ul className="mt-4 space-y-3">
-            {comments.map((comment, index) => (
-              <li
-                key={comment.id}
-                style={{ animationDelay: `${Math.min(index, 8) * 45}ms` }}
-                className="animate-rise-in rounded-2xl border border-white/10 bg-white/[0.03] p-4"
-              >
-                <p className="text-xs text-white/35">
-                  {timeAgo(comment.created_at, lang)}
-                </p>
-                {comment.news_title ? (
-                  <p className="mt-1 line-clamp-1 text-sm font-semibold text-white/80">
-                    {comment.news_title}
-                  </p>
-                ) : null}
-                <p className="mt-2 whitespace-pre-wrap text-sm text-white/60">
-                  {comment.body}
-                </p>
-              </li>
-            ))}
-          </ul>
-        )}
 
-        <div className="mt-8">
-          <h2 className="text-sm font-bold uppercase tracking-[0.18em] text-white/70">
-            {t("ach.title")}
-          </h2>
-          <div className="mt-4">
-            <AchievementsBoard compact />
+          <div className="mt-6 space-y-4">
+            <label className="block">
+              <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.18em] text-white/40">
+                {t("auth.name")}
+              </span>
+              <input
+                value={name}
+                onChange={(event) => setName(event.target.value)}
+                maxLength={40}
+                className="w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm outline-none transition-colors focus:border-[var(--f1-red)]/60"
+              />
+            </label>
+
+            <CustomSelect
+              label={t("profile.favoriteTeam")}
+              options={teamOptions}
+              value={team}
+              onChange={setTeam}
+            />
+
+            <label className="block">
+              <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.18em] text-white/40">
+                {t("profile.about")}
+              </span>
+              <textarea
+                value={bio}
+                onChange={(event) => setBio(event.target.value)}
+                rows={3}
+                maxLength={280}
+                placeholder={t("profile.aboutPlaceholder")}
+                className="w-full resize-none rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm outline-none transition-colors placeholder:text-white/25 focus:border-[var(--f1-red)]/60"
+              />
+            </label>
           </div>
-        </div>
-      </section>
+
+          <div className="mt-6 flex items-center gap-3">
+            <button
+              type="submit"
+              disabled={saving}
+              className="inline-flex items-center gap-2 rounded-full bg-[var(--f1-red)] px-5 py-2.5 text-sm font-semibold transition-transform enabled:hover:scale-105 disabled:opacity-50"
+            >
+              {saving ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                <Save className="h-4 w-4" />
+              )}
+              {t("common.save")}
+            </button>
+            <button
+              type="button"
+              onClick={() => signOut()}
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-sm text-white/70 transition-colors hover:border-white/35 hover:text-white"
+            >
+              <LogOut className="h-4 w-4" />
+              {t("nav.logout")}
+            </button>
+            {saved ? (
+              <span className="text-sm text-emerald-400">
+                {t("common.saved")}
+              </span>
+            ) : null}
+          </div>
+          {error ? (
+            <p className="mt-3 text-sm text-red-400/90">{error}</p>
+          ) : null}
+        </form>
+
+        <section>
+          <h2 className="text-sm font-bold uppercase tracking-[0.2em] text-white/70">
+            {t("profile.myComments")}
+          </h2>
+          {!comments.length ? (
+            <p className="mt-4 rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-sm text-white/45">
+              {t("profile.noComments")}
+            </p>
+          ) : (
+            <ul className="mt-4 space-y-3">
+              {comments.map((comment, index) => (
+                <li
+                  key={comment.id}
+                  style={{ animationDelay: `${Math.min(index, 8) * 45}ms` }}
+                  className="animate-rise-in rounded-2xl border border-white/10 bg-white/[0.03] p-4"
+                >
+                  <p className="text-xs text-white/35">
+                    {timeAgo(comment.created_at, lang)}
+                  </p>
+                  {comment.news_title ? (
+                    <p className="mt-1 line-clamp-1 text-sm font-semibold text-white/80">
+                      {comment.news_title}
+                    </p>
+                  ) : null}
+                  <p className="mt-2 whitespace-pre-wrap text-sm text-white/60">
+                    {comment.body}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          <div className="mt-8">
+            <h2 className="text-sm font-bold uppercase tracking-[0.18em] text-white/70">
+              {t("ach.title")}
+            </h2>
+            <div className="mt-4">
+              <AchievementsBoard compact />
+            </div>
+          </div>
+        </section>
+      </div>
     </div>
   );
 }

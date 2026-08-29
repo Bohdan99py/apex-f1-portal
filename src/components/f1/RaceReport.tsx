@@ -14,6 +14,11 @@ import Link from "next/link";
 import { useState } from "react";
 import { Countdown } from "@/components/f1/Countdown";
 import { PhotoSlot } from "@/components/f1/PhotoSlot";
+import { RaceCommunity } from "@/components/f1/RaceCommunity";
+import {
+  type RaceSection,
+  RaceSectionNav,
+} from "@/components/f1/RaceSectionNav";
 import { useLang } from "@/contexts/lang-context";
 import { calendarRace } from "@/lib/f1/calendar";
 import { circuitFacts } from "@/lib/f1/circuits";
@@ -62,6 +67,14 @@ export function RaceReport({ round }: { round: number }) {
   const winner = classification.find((row) => row.position === 1);
   const winnerDriver = winner ? driverById(winner.driverId) : undefined;
   const winnerTeam = winnerDriver ? teamById(winnerDriver.teamId) : undefined;
+
+  const sections: RaceSection[] = [
+    { id: "schedule", label: t("race.navSchedule") },
+    ...(isPast && result ? [{ id: "result", label: t("race.navResult") }] : []),
+    { id: "prediction", label: t("race.navPrediction") },
+    { id: "chat", label: t("race.navChat") },
+    { id: "highlights", label: t("race.navHighlights") },
+  ];
 
   return (
     <div className="mx-auto max-w-5xl px-4 pb-24 pt-[calc(var(--header-h)+2rem)] sm:px-6">
@@ -140,11 +153,25 @@ export function RaceReport({ round }: { round: number }) {
         </div>
       </header>
 
+      <RaceSectionNav items={sections} />
+
+      {!isPast ? (
+        <section className="mt-6">
+          <Countdown
+            target={`${race.start}T12:00:00Z`}
+            labelKey="countdown.firstSession"
+          />
+        </section>
+      ) : null}
+
       {facts ? (
         <section className="mt-6">
           <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
             {[
-              { label: t("race.length"), value: `${facts.lengthKm} ${t("race.km")}` },
+              {
+                label: t("race.length"),
+                value: `${facts.lengthKm} ${t("race.km")}`,
+              },
               { label: t("race.turns"), value: String(facts.turns) },
               {
                 label: t("race.laps"),
@@ -153,8 +180,7 @@ export function RaceReport({ round }: { round: number }) {
               { label: t("race.firstGp"), value: String(facts.firstGp) },
               {
                 label: t("race.direction"),
-                value:
-                  facts.direction === "cw" ? t("race.cw") : t("race.ccw"),
+                value: facts.direction === "cw" ? t("race.cw") : t("race.ccw"),
               },
             ].map((row) => (
               <div
@@ -164,7 +190,9 @@ export function RaceReport({ round }: { round: number }) {
                 <dt className="text-[10px] uppercase tracking-[0.18em] text-white/35">
                   {row.label}
                 </dt>
-                <dd className="mt-1.5 font-mono text-lg font-black">{row.value}</dd>
+                <dd className="mt-1.5 font-mono text-lg font-black">
+                  {row.value}
+                </dd>
               </div>
             ))}
           </dl>
@@ -174,7 +202,10 @@ export function RaceReport({ round }: { round: number }) {
         </section>
       ) : null}
 
-      <section className="mt-8">
+      <section
+        id="schedule"
+        className="mt-8 scroll-mt-[calc(var(--header-h)+4.5rem)]"
+      >
         <h2 className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-white/40">
           <Timer className="h-3.5 w-3.5 text-[var(--f1-red)]" />
           {t("race.schedule")}
@@ -190,7 +221,9 @@ export function RaceReport({ round }: { round: number }) {
                   : "border-white/10 bg-white/[0.02]",
               )}
             >
-              <span className="text-sm font-semibold">{loc(session.name, lang)}</span>
+              <span className="text-sm font-semibold">
+                {loc(session.name, lang)}
+              </span>
               <span className="font-mono text-xs text-white/45">
                 {session.date.slice(8, 10)}.{session.date.slice(5, 7)}
                 {session.time ? ` · ${session.time.slice(0, 5)} UTC` : ""}
@@ -203,6 +236,10 @@ export function RaceReport({ round }: { round: number }) {
 
       {isPast && result ? (
         <>
+          <div
+            id="result"
+            className="scroll-mt-[calc(var(--header-h)+4.5rem)]"
+          />
           {winnerDriver ? (
             <section className="mt-8 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02]">
               <div className="flex flex-wrap items-center gap-4 p-5">
@@ -282,10 +319,16 @@ export function RaceReport({ round }: { round: number }) {
                     <th className="p-3 font-medium">{t("race.pos")}</th>
                     <th className="p-3 font-medium">{t("race.driver")}</th>
                     <th className="p-3 font-medium">{t("standings.teams")}</th>
-                    <th className="p-3 text-center font-medium">{t("race.grid")}</th>
-                    <th className="p-3 text-center font-medium">{t("race.gained")}</th>
+                    <th className="p-3 text-center font-medium">
+                      {t("race.grid")}
+                    </th>
+                    <th className="p-3 text-center font-medium">
+                      {t("race.gained")}
+                    </th>
                     <th className="p-3 font-medium">{t("race.result")}</th>
-                    <th className="p-3 text-right font-medium">{t("common.points")}</th>
+                    <th className="p-3 text-right font-medium">
+                      {t("common.points")}
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
@@ -316,7 +359,9 @@ export function RaceReport({ round }: { round: number }) {
                           <span className="flex items-center gap-2">
                             <span
                               className="h-4 w-1 shrink-0 rounded-full"
-                              style={{ background: team?.color ?? "var(--f1-red)" }}
+                              style={{
+                                background: team?.color ?? "var(--f1-red)",
+                              }}
                             />
                             <span className="font-semibold">
                               {driver ? loc(driver.name, lang) : row.driverId}
@@ -327,7 +372,6 @@ export function RaceReport({ round }: { round: number }) {
                               </span>
                             ) : null}
                           </span>
-
                         </td>
                         <td className="p-3 text-white/50">{team?.name}</td>
                         <td className="p-3 text-center font-mono text-white/50">
@@ -393,18 +437,17 @@ export function RaceReport({ round }: { round: number }) {
           ) : null}
         </>
       ) : (
-        <section className="mt-8 space-y-4">
-          <Countdown
-            target={`${race.start}T12:00:00Z`}
-            labelKey="countdown.firstSession"
-          />
-          <p className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-sm text-white/50">
-            {t("calendar.resultsSoon")}
-          </p>
-        </section>
+        <p className="mt-8 rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-sm text-white/50">
+          {t("calendar.resultsSoon")}
+        </p>
       )}
 
-      <section className="mt-8">
+      <RaceCommunity round={round} />
+
+      <section
+        id="highlights"
+        className="mt-10 scroll-mt-[calc(var(--header-h)+4.5rem)]"
+      >
         <h2 className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-white/40">
           <PlayCircle className="h-3.5 w-3.5 text-[var(--f1-red)]" />
           {t("calendar.tabHighlights")}

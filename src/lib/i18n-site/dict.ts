@@ -446,6 +446,33 @@ export const DICT = {
   "race.sourceManual": { uk: "Введено вручну", en: "Entered manually" },
   "race.sourceSnapshot": { uk: "Збережений знімок", en: "Saved snapshot" },
   "race.open": { uk: "Сторінка етапу", en: "Race page" },
+  "race.navSchedule": { uk: "Розклад", en: "Schedule" },
+  "race.navResult": { uk: "Результат", en: "Result" },
+  "race.navPrediction": { uk: "Прогноз", en: "Prediction" },
+  "race.navChat": { uk: "Чат", en: "Chat" },
+  "race.navHighlights": { uk: "Відео", en: "Video" },
+  "race.predictionTitle": {
+    uk: "Прогноз спільноти",
+    en: "Community prediction",
+  },
+  "race.predictionLead": {
+    uk: "Хто виграє цей Гран-прі? Голос один, змінити його можна до самого старту — а після фінішу видно, чи вгадала спільнота.",
+    en: "Who wins this Grand Prix? One vote each, changeable until the lights go out — and once the race is done you can see whether the community called it right.",
+  },
+  "race.pollWon": { uk: "виграв {name}", en: "won by {name}" },
+  "race.chatTitle": { uk: "Чат етапу", en: "Race chat" },
+  "race.chatLead": {
+    uk: "Окрема кімната під цей вікенд: стратегії, погода, судді. Усе про інші етапи — у загальних темах спільноти.",
+    en: "A room of its own for this weekend: strategy, weather, stewards. Everything about other rounds lives in the community topics.",
+  },
+  "race.chatSubtitle": {
+    uk: "Кімната живе доти, доки є про що говорити.",
+    en: "The room stays as long as there is something to say.",
+  },
+  "race.chatAllTopics": {
+    uk: "Усі теми спільноти",
+    en: "All community topics",
+  },
 
   "teams.kicker": {
     uk: "{count} команд на стартовій решітці",
@@ -896,6 +923,26 @@ export const DICT = {
     en: "The profile was not saved.",
   },
   "profile.role": { uk: "Роль", en: "Role" },
+
+  "summary.title": { uk: "Твій сезон", en: "Your season" },
+  "summary.predictions": { uk: "Прогнозів", en: "Predictions" },
+  "summary.accuracy": { uk: "Влучність", en: "Accuracy" },
+  "summary.accuracyHint": {
+    uk: "{correct} із {resolved} зіграних",
+    en: "{correct} of {resolved} settled",
+  },
+  "summary.history": { uk: "Ставки по етапах", en: "Round by round" },
+  "summary.pending": { uk: "Ще попереду", en: "Not run yet" },
+  "summary.hit": { uk: "Влучив", en: "Called it" },
+  "summary.miss": { uk: "Мимо", en: "Missed" },
+  "summary.empty": {
+    uk: "Жодного прогнозу поки немає.",
+    en: "No predictions yet.",
+  },
+  "summary.emptyCta": {
+    uk: "Зробити перший",
+    en: "Make your first one",
+  },
 
   "role.guest": { uk: "Гість", en: "Guest" },
   "role.user": { uk: "Уболівальник", en: "Fan" },
