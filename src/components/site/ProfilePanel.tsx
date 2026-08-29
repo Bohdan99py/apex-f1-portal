@@ -1,6 +1,13 @@
 "use client";
 
-import { Loader2, LogOut, Save, ShieldCheck } from "lucide-react";
+import {
+  ArrowUpRight,
+  ExternalLink,
+  Loader2,
+  LogOut,
+  Save,
+  ShieldCheck,
+} from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { AchievementsBoard } from "@/components/f1/AchievementsBoard";
@@ -262,19 +269,54 @@ export function ProfilePanel() {
                 <li
                   key={comment.id}
                   style={{ animationDelay: `${Math.min(index, 8) * 45}ms` }}
-                  className="animate-rise-in rounded-2xl border border-white/10 bg-white/[0.03] p-4"
+                  className="animate-rise-in rounded-2xl border border-white/10 bg-white/[0.03] transition-colors hover:border-white/25"
                 >
-                  <p className="text-xs text-white/35">
-                    {timeAgo(comment.created_at, lang)}
-                  </p>
-                  {comment.news_title ? (
-                    <p className="mt-1 line-clamp-1 text-sm font-semibold text-white/80">
-                      {comment.news_title}
-                    </p>
+                  {comment.news_url ? (
+                    <Link
+                      href={`${localePath(lang, "/news")}?item=${encodeURIComponent(comment.news_url)}`}
+                      prefetch={false}
+                      className="group block p-4"
+                    >
+                      <span className="flex items-center gap-2 text-xs text-white/35">
+                        {timeAgo(comment.created_at, lang)}
+                        <span className="inline-flex items-center gap-1 text-[var(--f1-accent)] opacity-0 transition-opacity group-hover:opacity-100">
+                          {t("profile.openNews")}
+                          <ArrowUpRight className="h-3 w-3" />
+                        </span>
+                      </span>
+                      <span className="mt-1 line-clamp-1 block text-sm font-semibold text-white/80 transition-colors group-hover:text-[var(--f1-accent)]">
+                        {comment.news_title ?? t("profile.newsGone")}
+                      </span>
+                      <span className="mt-2 block whitespace-pre-wrap text-sm text-white/60">
+                        {comment.body}
+                      </span>
+                    </Link>
+                  ) : (
+                    <div className="p-4">
+                      <p className="text-xs text-white/35">
+                        {timeAgo(comment.created_at, lang)}
+                      </p>
+                      {comment.news_title ? (
+                        <p className="mt-1 line-clamp-1 text-sm font-semibold text-white/80">
+                          {comment.news_title}
+                        </p>
+                      ) : null}
+                      <p className="mt-2 whitespace-pre-wrap text-sm text-white/60">
+                        {comment.body}
+                      </p>
+                    </div>
+                  )}
+                  {comment.news_url ? (
+                    <a
+                      href={comment.news_url}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="mx-4 mb-3 inline-flex items-center gap-1.5 text-[11px] text-white/30 transition-colors hover:text-white/70"
+                    >
+                      <ExternalLink className="h-3 w-3" />
+                      {t("profile.openSource")}
+                    </a>
                   ) : null}
-                  <p className="mt-2 whitespace-pre-wrap text-sm text-white/60">
-                    {comment.body}
-                  </p>
                 </li>
               ))}
             </ul>

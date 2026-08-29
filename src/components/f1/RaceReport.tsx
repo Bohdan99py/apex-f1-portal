@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Countdown } from "@/components/f1/Countdown";
 import { PhotoSlot } from "@/components/f1/PhotoSlot";
 import { RaceCommunity } from "@/components/f1/RaceCommunity";
@@ -32,6 +32,7 @@ import {
 } from "@/lib/f1/results";
 import { useRound } from "@/lib/f1/season-client";
 import { type Highlight, loc } from "@/lib/f1/types";
+import { markRaceVisited } from "@/lib/f1/visited-races";
 import { weekendSessions } from "@/lib/f1/weekend";
 import { localePath } from "@/lib/i18n-site/path";
 import { useLabMedia } from "@/lib/lab/client";
@@ -43,6 +44,10 @@ export function RaceReport({ round }: { round: number }) {
   const { lang, t } = useLang();
   const media = useLabMedia();
   const [playingId, setPlayingId] = useState<string | null>(null);
+
+  useEffect(() => {
+    markRaceVisited(round);
+  }, [round]);
 
   const race = CALENDAR.find((item) => item.round === round);
   const entry = calendarRace(round);

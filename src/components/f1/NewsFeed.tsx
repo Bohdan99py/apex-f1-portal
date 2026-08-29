@@ -2,7 +2,7 @@
 
 import { LayoutGrid, List, Search } from "lucide-react";
 import Image from "next/image";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { NewsModal } from "@/components/f1/NewsModal";
 import { CustomSelect, type SelectOption } from "@/components/ui/CustomSelect";
 import { useLang } from "@/contexts/lang-context";
@@ -24,6 +24,18 @@ export function NewsFeed({ items, topics, compact = false }: Props) {
   const [sort, setSort] = useState("fresh");
   const [view, setView] = useState<"grid" | "list">("grid");
   const [openItem, setOpenItem] = useState<NewsItem | null>(null);
+  const [missing, setMissing] = useState(false);
+
+  useEffect(() => {
+    const wanted = new URLSearchParams(window.location.search).get("item");
+    if (!wanted) return;
+    const target = items.find((item) => item.url === wanted);
+    if (target) {
+      setOpenItem(target);
+      return;
+    }
+    setMissing(true);
+  }, [items]);
 
   const sources = useMemo(
     () => [...new Set(items.map((item) => item.source))],
@@ -46,7 +58,11 @@ export function NewsFeed({ items, topics, compact = false }: Props) {
   const sourceOptions: SelectOption[] = useMemo(
     () => [
       { value: "all", label: t("news.allSources") },
-      ...sources.map((name) => ({ value: name, label: name, color: "#3671c6" })),
+      ...sources.map((name) => ({
+        value: name,
+        label: name,
+        color: "#3671c6",
+      })),
     ],
     [sources, t],
   );
@@ -124,7 +140,9 @@ export function NewsFeed({ items, topics, compact = false }: Props) {
                 key={mode}
                 type="button"
                 onClick={() => setView(mode)}
-                aria-label={mode === "grid" ? t("news.viewGrid") : t("news.viewList")}
+                aria-label={
+                  mode === "grid" ? t("news.viewGrid") : t("news.viewList")
+                }
                 className={cn(
                   "rounded-lg p-2 transition-colors",
                   view === mode
@@ -147,6 +165,12 @@ export function NewsFeed({ items, topics, compact = false }: Props) {
           <span className="font-mono text-white/70">{filtered.length}</span>
         </p>
       </div>
+
+      {missing && !openItem ? (
+        <p className="mt-6 rounded-2xl border border-amber-400/25 bg-amber-400/[0.07] p-4 text-sm text-amber-200/80">
+          {t("news.gone")}
+        </p>
+      ) : null}
 
       {!filtered.length ? (
         <p className="mt-10 rounded-2xl border border-white/10 bg-white/[0.02] p-10 text-center text-sm text-white/45">

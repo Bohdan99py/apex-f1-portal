@@ -2,25 +2,16 @@
 
 import { Check, Loader2, X } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import { useAuth } from "@/contexts/auth-context";
 import { useLang } from "@/contexts/lang-context";
 import { achievementProgress } from "@/lib/f1/achievements";
 import { CALENDAR, driverById, normalizeTeamId, teamById } from "@/lib/f1/data";
 import { useFanStats } from "@/lib/f1/fan-stats";
-import {
-  type PredictionRow,
-  scorePredictions,
-  WINNER_POLL_PREFIX,
-} from "@/lib/f1/predictions";
-import { useSeason } from "@/lib/f1/season-client";
+import type { PredictionRow } from "@/lib/f1/predictions";
 import { loc } from "@/lib/f1/types";
 import type { Lang } from "@/lib/i18n-site/dict";
 import { localePath } from "@/lib/i18n-site/path";
-import { getBrowserSupabase } from "@/lib/supabase/client";
-import { TABLES } from "@/lib/supabase/tables";
-
-type Vote = { poll_key: string; option_id: string };
 
 function driverLabel(id: string, lang: Lang): string {
   const driver = driverById(id);
@@ -60,41 +51,20 @@ function PredictionLine({ row, lang }: { row: PredictionRow; lang: Lang }) {
 }
 
 export function FanSummary() {
-  const supabase = getBrowserSupabase();
   const { lang, t } = useLang();
   const { user, profile } = useAuth();
-  const { rounds } = useSeason();
-  const [votes, setVotes] = useState<Vote[]>([]);
-  const [loading, setLoading] = useState(true);
 
-  const { stats } = useFanStats(user?.id, {
+  const {
+    stats,
+    predictions: score,
+    loading,
+  } = useFanStats(user?.id, {
     hasTeam: Boolean(profile?.favorite_team),
     hasBio: Boolean(profile?.bio?.trim()),
+    hasDriver: Boolean(profile?.favorite_driver),
     joinedAt: user?.created_at,
   });
 
-  useEffect(() => {
-    if (!supabase || !user) {
-      setLoading(false);
-      return;
-    }
-    let active = true;
-    supabase
-      .from(TABLES.pollVotes)
-      .select("poll_key, option_id")
-      .eq("user_id", user.id)
-      .like("poll_key", `${WINNER_POLL_PREFIX}%`)
-      .then(({ data }) => {
-        if (!active) return;
-        setVotes((data ?? []) as Vote[]);
-        setLoading(false);
-      });
-    return () => {
-      active = false;
-    };
-  }, [supabase, user]);
-
-  const score = useMemo(() => scorePredictions(votes, rounds), [votes, rounds]);
   const achievements = useMemo(() => achievementProgress(stats), [stats]);
   const earned = achievements.filter((row) => row.done).length;
   const team = profile?.favorite_team
