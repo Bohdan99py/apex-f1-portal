@@ -38,7 +38,7 @@ export function DriverProfile({
   const color = team?.color ?? "var(--f1-red)";
 
   return (
-    <div className="mx-auto max-w-5xl px-4 pb-24 pt-[calc(var(--header-h)+2rem)] sm:px-6">
+    <div className="mx-auto max-w-5xl px-4 pb-16 pt-[calc(var(--header-h)+1.5rem)] sm:px-6 sm:pb-24 sm:pt-[calc(var(--header-h)+2rem)]">
       <Link
         href={localePath(lang, "/drivers")}
         className="inline-flex items-center gap-2 text-sm text-white/50 transition-colors hover:text-white"
@@ -59,7 +59,7 @@ export function DriverProfile({
             className="object-[50%_18%]"
           />
           <span
-            className="absolute bottom-3 right-4 font-mono text-5xl font-black opacity-70"
+            className="absolute bottom-3 right-4 font-mono text-4xl font-black opacity-70 sm:text-5xl"
             style={{ color }}
           >
             {driver.number}
@@ -70,7 +70,7 @@ export function DriverProfile({
           <p className="text-[11px] uppercase tracking-[0.24em] text-white/45">
             {team?.name} · {loc(driver.country, lang)}
           </p>
-          <h1 className="mt-2 text-4xl font-black sm:text-5xl">
+          <h1 className="mt-2 text-3xl font-black sm:text-5xl">
             {driver.flag} {loc(driver.name, lang)}
           </h1>
           <p className="mt-3 flex flex-wrap items-center gap-2 text-sm text-white/50">
@@ -123,7 +123,7 @@ export function DriverProfile({
       <section className="mt-6 grid gap-4 lg:grid-cols-2 lg:items-start">
         <ChampionshipTrack driverId={driver.id} color={color} lang={lang} />
 
-        <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-5">
+        <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-4 sm:p-5">
           <h3 className="text-[11px] font-semibold uppercase tracking-[0.24em] text-white/40">
             {t("driver.season")}
           </h3>
@@ -174,7 +174,7 @@ export function DriverProfile({
 
       {info ? (
         <section className="mt-6 grid gap-4 lg:grid-cols-2 lg:items-start">
-          <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-5">
+          <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-4 sm:p-5">
             <h3 className="text-[11px] font-semibold uppercase tracking-[0.24em] text-white/40">
               {t("teams.history")}
             </h3>
@@ -196,7 +196,7 @@ export function DriverProfile({
             ) : null}
           </div>
 
-          <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-5">
+          <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-4 sm:p-5">
             <h3 className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-white/40">
               <Sparkles className="h-3.5 w-3.5 text-[var(--f1-accent)]" />
               {t("driver.facts")}

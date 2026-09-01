@@ -100,7 +100,7 @@ export function ProfilePanel() {
 
   if (!configured) {
     return (
-      <p className="rounded-2xl border border-amber-400/25 bg-amber-400/[0.07] p-6 text-sm text-amber-200/80">
+      <p className="rounded-2xl border border-amber-400/25 bg-amber-400/[0.07] p-5 sm:p-6 text-sm text-amber-200/80">
         {t("supabase.missing")}
       </p>
     );
@@ -108,7 +108,7 @@ export function ProfilePanel() {
 
   if (!user) {
     return (
-      <p className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-sm text-white/60">
+      <p className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:p-6 text-sm text-white/60">
         {t("profile.needAuth")}{" "}
         <Link
           href={localePath(lang, "/login")}
@@ -154,7 +154,7 @@ export function ProfilePanel() {
       <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
         <form
           onSubmit={save}
-          className="rounded-2xl border border-white/10 bg-white/[0.03] p-6"
+          className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:p-6"
         >
           <div className="flex items-center gap-4">
             <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[var(--f1-red)] to-[var(--f1-red-deep)] text-xl font-black">
@@ -260,7 +260,7 @@ export function ProfilePanel() {
             {t("profile.myComments")}
           </h2>
           {!comments.length ? (
-            <p className="mt-4 rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-sm text-white/45">
+            <p className="mt-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:p-6 text-sm text-white/45">
               {t("profile.noComments")}
             </p>
           ) : (

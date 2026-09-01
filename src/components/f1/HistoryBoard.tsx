@@ -87,7 +87,7 @@ export function HistoryBoard() {
                   <span className="absolute inset-0 bg-gradient-to-t from-[var(--f1-surface)] via-transparent to-transparent sm:bg-gradient-to-r sm:from-transparent sm:to-[var(--f1-surface)]" />
                 </div>
 
-                <div className="p-5">
+                <div className="p-4 sm:p-5">
                   <p className="font-mono text-xs text-[var(--f1-accent)]">
                     {era.from}
                     {era.to !== era.from ? ` — ${era.to}` : ""}
@@ -166,7 +166,7 @@ export function HistoryBoard() {
 
       {tab === "records" ? (
         <div className="mt-8 grid gap-5 lg:grid-cols-2 lg:items-start">
-          <section className="rounded-2xl border border-white/10 bg-white/[0.02] p-5">
+          <section className="rounded-2xl border border-white/10 bg-white/[0.02] p-4 sm:p-5">
             <h2 className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-white/40">
               <Crown className="h-3.5 w-3.5 text-[var(--f1-accent)]" />
               {t("history.byDriver")}
@@ -194,7 +194,7 @@ export function HistoryBoard() {
             </ul>
           </section>
 
-          <section className="rounded-2xl border border-white/10 bg-white/[0.02] p-5">
+          <section className="rounded-2xl border border-white/10 bg-white/[0.02] p-4 sm:p-5">
             <h2 className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-white/40">
               <Flag className="h-3.5 w-3.5 text-[var(--f1-accent)]" />
               {t("history.byTeam")}
@@ -230,7 +230,7 @@ export function HistoryBoard() {
             <article
               key={race.id}
               style={{ animationDelay: `${index * 50}ms` }}
-              className="animate-rise-in rounded-2xl border border-white/10 bg-white/[0.02] p-5"
+              className="animate-rise-in rounded-2xl border border-white/10 bg-white/[0.02] p-4 sm:p-5"
             >
               <p className="flex items-center gap-2 font-mono text-xs text-[var(--f1-accent)]">
                 <Sparkles className="h-3.5 w-3.5" />

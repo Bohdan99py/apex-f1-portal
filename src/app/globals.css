@@ -435,3 +435,21 @@ html[data-ui="mature"] .animate-light-sweep {
 html[data-ui="mature"] .animate-pulse-red {
   animation: none;
 }
+
+@media (max-width: 640px) {
+  html input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  html select,
+  html textarea {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  html {
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    overflow-x: clip;
+  }
+}

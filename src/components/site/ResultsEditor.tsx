@@ -165,7 +165,7 @@ export function ResultsEditor() {
   if (!isAdmin) return null;
 
   return (
-    <section className="rounded-2xl border border-white/10 bg-white/[0.02] p-5">
+    <section className="rounded-2xl border border-white/10 bg-white/[0.02] p-4 sm:p-5">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h2 className="text-sm font-bold uppercase tracking-[0.2em] text-white/70">

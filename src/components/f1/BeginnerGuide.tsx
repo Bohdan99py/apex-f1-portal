@@ -116,7 +116,7 @@ export function BeginnerGuide() {
             total: GUIDE_CHAPTERS.length,
           })}
         </p>
-        <h2 className="mt-2 flex items-center gap-3 text-2xl font-black sm:text-3xl">
+        <h2 className="mt-2 flex items-center gap-2.5 text-xl font-black sm:gap-3 sm:text-3xl">
           <span>{chapter.emoji}</span>
           {loc(chapter.title, lang)}
         </h2>
@@ -151,7 +151,7 @@ export function BeginnerGuide() {
         </div>
 
         {terms.length ? (
-          <section className="mt-8 rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+          <section className="mt-8 rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
             <h3 className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/45">
               <BookOpen className="h-3.5 w-3.5 text-[var(--f1-accent)]" />
               {t("start.terms")}

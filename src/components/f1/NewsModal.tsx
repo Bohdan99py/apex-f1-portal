@@ -44,7 +44,7 @@ export function NewsModal({ item, onClose }: Props) {
               </div>
               <h2
                 id="news-modal-title"
-                className="text-balance mt-3 text-2xl font-black leading-tight sm:text-3xl"
+                className="text-balance mt-3 text-xl font-black leading-tight sm:text-3xl"
               >
                 {item.title}
               </h2>

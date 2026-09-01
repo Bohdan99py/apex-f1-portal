@@ -435,7 +435,7 @@ export function F1Quiz() {
 
   return (
     <div className="space-y-4">
-      <header className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+      <header className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--f1-accent)]">
             {t("quiz.kicker")}
@@ -470,7 +470,7 @@ export function F1Quiz() {
           return (
             <li
               key={question.id}
-              className="rounded-2xl border border-white/10 bg-white/[0.02] p-5"
+              className="rounded-2xl border border-white/10 bg-white/[0.02] p-4 sm:p-5"
             >
               <div className="flex items-start justify-between gap-3">
                 <p className="text-sm font-bold">

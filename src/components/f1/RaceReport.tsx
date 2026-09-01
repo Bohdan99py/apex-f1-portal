@@ -82,7 +82,7 @@ export function RaceReport({ round }: { round: number }) {
   ];
 
   return (
-    <div className="mx-auto max-w-5xl px-4 pb-24 pt-[calc(var(--header-h)+2rem)] sm:px-6">
+    <div className="mx-auto max-w-5xl px-4 pb-16 pt-[calc(var(--header-h)+1.5rem)] sm:px-6 sm:pb-24 sm:pt-[calc(var(--header-h)+2rem)]">
       <Link
         href={localePath(lang, "/calendar")}
         className="inline-flex items-center gap-2 text-sm text-white/50 transition-colors hover:text-white"
@@ -102,7 +102,7 @@ export function RaceReport({ round }: { round: number }) {
             className="object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[var(--f1-carbon)] via-[var(--f1-carbon)]/40 to-transparent" />
-          <div className="absolute bottom-0 left-0 p-6 sm:p-8">
+          <div className="absolute bottom-0 left-0 p-4 sm:p-8">
             <p className="flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.24em] text-white/55">
               <span>
                 {t("common.round")} {race.round} / {CALENDAR.length}
@@ -141,7 +141,7 @@ export function RaceReport({ round }: { round: number }) {
                 </span>
               ) : null}
             </p>
-            <h1 className="mt-2 text-3xl font-black sm:text-4xl">
+            <h1 className="mt-2 text-2xl font-black sm:text-4xl">
               {race.flag} {loc(race.gp, lang)}
             </h1>
             <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-white/55">
@@ -247,7 +247,7 @@ export function RaceReport({ round }: { round: number }) {
           />
           {winnerDriver ? (
             <section className="mt-8 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02]">
-              <div className="flex flex-wrap items-center gap-4 p-5">
+              <div className="flex flex-wrap items-center gap-4 p-4 sm:p-5">
                 <span className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl">
                   <PhotoSlot
                     imageKey={`driver:${winnerDriver.id}`}

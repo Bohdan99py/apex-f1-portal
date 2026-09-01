@@ -13,9 +13,9 @@ const LINKS: { path: string; key: DictKey }[] = [
 
 export function SiteFooter({ lang }: { lang: Lang }) {
   return (
-    <footer className="relative mt-24 overflow-hidden border-t border-white/10 bg-[#08080c]">
+    <footer className="relative mt-16 overflow-hidden sm:mt-24 border-t border-white/10 bg-[#08080c]">
       <div className="checkered absolute inset-x-0 top-0 h-2 opacity-20" />
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.4fr_1fr_1.1fr]">
+      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:gap-10 sm:px-6 sm:py-14 md:grid-cols-[1.4fr_1fr_1.1fr]">
         <div>
           <div className="flex items-center gap-2.5">
             <span className="relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-lg bg-[var(--f1-red)]">

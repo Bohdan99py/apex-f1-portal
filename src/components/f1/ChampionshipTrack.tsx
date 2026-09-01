@@ -43,7 +43,7 @@ export function ChampionshipTrack({
   const delta = first.position - last.position;
 
   return (
-    <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-5">
+    <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-4 sm:p-5">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h3 className="text-[11px] font-semibold uppercase tracking-[0.24em] text-white/40">
           {t("driver.track")}

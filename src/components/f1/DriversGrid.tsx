@@ -75,7 +75,7 @@ export function DriversGrid() {
                   }}
                 />
                 <span
-                  className="absolute right-4 top-4 font-mono text-4xl font-black opacity-60"
+                  className="absolute right-4 top-4 font-mono text-3xl font-black opacity-60 sm:text-4xl"
                   style={{ color }}
                 >
                   {driver.number}

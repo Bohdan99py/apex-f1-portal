@@ -69,14 +69,14 @@ export default async function HomePage({
         </div>
       </div>
 
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-20">
         <Reveal className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.28em] text-[var(--f1-accent)]">
               <Flame className="h-3.5 w-3.5" />
               {t(lang, "home.newsKicker")}
             </p>
-            <h2 className="mt-3 text-3xl font-black sm:text-4xl">
+            <h2 className="mt-3 text-2xl font-black sm:text-4xl">
               {t(lang, "home.newsTitle")}
             </h2>
             <p className="mt-2 max-w-xl text-sm text-white/45">
@@ -98,13 +98,13 @@ export default async function HomePage({
       </section>
 
       <section className="border-y border-white/10 bg-[#0e0e14]">
-        <div className="mx-auto grid max-w-7xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:gap-12 sm:px-6 sm:py-20 lg:grid-cols-2">
           <Reveal>
             <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.28em] text-[var(--f1-accent)]">
               <Trophy className="h-3.5 w-3.5" />
               {t(lang, "home.championship", { season: SEASON })}
             </p>
-            <h2 className="mt-3 text-3xl font-black sm:text-4xl">
+            <h2 className="mt-3 text-2xl font-black sm:text-4xl">
               {t(lang, "home.standingsTitle", { done: ROUNDS_DONE })}
             </h2>
             <p className="mt-2 text-sm text-white/45">
@@ -165,7 +165,7 @@ export default async function HomePage({
             <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-white/40">
               {t(lang, "home.upcoming")}
             </p>
-            <h2 className="mt-3 text-3xl font-black sm:text-4xl">
+            <h2 className="mt-3 text-2xl font-black sm:text-4xl">
               {t(lang, "home.calendarTitle")}
             </h2>
 
@@ -208,22 +208,22 @@ export default async function HomePage({
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
-        <Reveal className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#1a0405] via-[#0e0e14] to-[var(--f1-carbon)] p-8 sm:p-12">
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-20">
+        <Reveal className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#1a0405] via-[#0e0e14] to-[var(--f1-carbon)] p-5 sm:p-8 md:p-12">
           <span className="animate-light-sweep pointer-events-none absolute -inset-y-16 left-0 w-40 bg-gradient-to-r from-transparent via-white/8 to-transparent" />
-          <div className="relative grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+          <div className="relative grid gap-8 sm:gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
             <div>
               <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.28em] text-[var(--f1-accent)]">
                 <MessagesSquare className="h-3.5 w-3.5" />
                 {t(lang, "home.communityKicker")}
               </p>
-              <h2 className="text-balance mt-3 text-3xl font-black sm:text-4xl">
+              <h2 className="text-balance mt-3 text-2xl font-black sm:text-4xl">
                 {t(lang, "home.communityTitle")}
               </h2>
               <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/50">
                 {t(lang, "home.communityLead")}
               </p>
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="mt-6 flex flex-wrap gap-3 sm:mt-8">
                 <Link
                   href={href("/register")}
                   className="rounded-full bg-[var(--f1-red)] px-6 py-3 text-sm font-semibold shadow-lg shadow-[var(--f1-red)]/25 transition-transform hover:scale-105"

@@ -84,7 +84,7 @@ export function AdminPanel() {
 
   if (!isAdmin) {
     return (
-      <p className="rounded-2xl border border-amber-400/25 bg-amber-400/[0.07] p-6 text-sm text-amber-200/80">
+      <p className="rounded-2xl border border-amber-400/25 bg-amber-400/[0.07] p-5 sm:p-6 text-sm text-amber-200/80">
         {t("admin.denied")}
       </p>
     );
@@ -222,7 +222,7 @@ export function AdminPanel() {
           ))}
 
           {!loading && !(tab === "comments" ? comments : chat).length ? (
-            <p className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-sm text-white/45">
+            <p className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:p-6 text-sm text-white/45">
               {t("admin.empty")}
             </p>
           ) : null}

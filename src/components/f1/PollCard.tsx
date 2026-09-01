@@ -90,7 +90,7 @@ export function PollCard({
 
   return (
     <section className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02]">
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 p-5">
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 p-4 sm:p-5">
         <div>
           <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--f1-accent)]">
             {icon}
@@ -104,7 +104,7 @@ export function PollCard({
         </span>
       </header>
 
-      <div className="space-y-2 p-5">
+      <div className="space-y-2 p-4 sm:p-5">
         {loading ? (
           <p className="flex items-center gap-2 text-sm text-white/40">
             <Loader2 className="h-4 w-4 animate-spin" />

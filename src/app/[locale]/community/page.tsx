@@ -45,7 +45,7 @@ export default async function CommunityPage({
         <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[var(--f1-accent)]">
           {t(lang, "community.kicker")}
         </p>
-        <h1 className="mt-3 text-4xl font-black sm:text-5xl">
+        <h1 className="mt-3 text-3xl font-black sm:text-5xl">
           {t(lang, "community.title")}
         </h1>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/45">

@@ -61,7 +61,7 @@ export function AchievementsBoard({ compact = false }: { compact?: boolean }) {
 
   if (!user) {
     return (
-      <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 text-sm text-white/55">
+      <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-5 sm:p-6 text-sm text-white/55">
         {t("ach.needAuth")}{" "}
         <Link
           href={localePath(lang, "/login")}
@@ -75,7 +75,7 @@ export function AchievementsBoard({ compact = false }: { compact?: boolean }) {
 
   return (
     <div className="space-y-5">
-      <header className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+      <header className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
         <span
           className={cn(
             "pointer-events-none absolute -right-16 -top-16 h-52 w-52 rounded-full bg-gradient-to-br to-transparent blur-2xl",
@@ -107,7 +107,7 @@ export function AchievementsBoard({ compact = false }: { compact?: boolean }) {
             </p>
           </div>
           <div className="text-right">
-            <p className="font-mono text-4xl font-black text-[var(--f1-red)]">
+            <p className="font-mono text-3xl font-black text-[var(--f1-red)] sm:text-4xl">
               {score}
             </p>
             <p className="text-[10px] uppercase tracking-[0.18em] text-white/35">

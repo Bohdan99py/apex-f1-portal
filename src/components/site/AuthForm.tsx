@@ -112,12 +112,12 @@ export function AuthForm({ mode }: { mode: Mode }) {
   return (
     <div className="mx-auto grid max-w-5xl gap-10 lg:grid-cols-[1fr_0.95fr] lg:items-center">
       <div className="hidden lg:block">
-        <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-white/[0.07] to-transparent p-8">
+        <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-white/[0.07] to-transparent p-6 sm:p-8">
           <span className="animate-light-sweep pointer-events-none absolute -inset-y-10 left-0 w-28 bg-gradient-to-r from-transparent via-white/10 to-transparent" />
           <p className="text-[11px] uppercase tracking-[0.28em] text-white/40">
             {t("auth.sideKicker")}
           </p>
-          <h2 className="text-balance mt-3 text-3xl font-black leading-tight">
+          <h2 className="text-balance mt-3 text-2xl font-black leading-tight sm:text-3xl">
             {t("auth.sideTitle")}
           </h2>
           <div className="animate-car-drive-in mt-10">

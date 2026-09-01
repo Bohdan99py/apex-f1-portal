@@ -54,7 +54,7 @@ export function TeamsGrid() {
                   background: `linear-gradient(180deg, transparent 25%, ${team.accent}dd 100%)`,
                 }}
               />
-              <span className="absolute right-4 top-4 font-mono text-4xl font-black text-white/25 drop-shadow-lg">
+              <span className="absolute right-4 top-4 font-mono text-3xl font-black text-white/25 drop-shadow-lg sm:text-4xl">
                 {String(team.position).padStart(2, "0")}
               </span>
               <span className="absolute bottom-3 left-4 rounded-full bg-black/55 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/80 backdrop-blur">
@@ -62,7 +62,7 @@ export function TeamsGrid() {
               </span>
             </div>
 
-            <div className="p-5">
+            <div className="p-4 sm:p-5">
               <h3 className="text-lg font-black">{team.name}</h3>
               <p className="mt-1 text-xs text-white/40">{team.fullName}</p>
               <div className="mt-4 flex items-end justify-between">
@@ -103,7 +103,7 @@ export function TeamsGrid() {
                 <p className="text-[11px] uppercase tracking-[0.24em] text-white/55">
                   {t("teams.position", { pos: selected.position })}
                 </p>
-                <h2 className="mt-2 text-3xl font-black">
+                <h2 className="mt-2 text-2xl font-black sm:text-3xl">
                   {selected.name}{" "}
                   <span style={{ color: selected.color }}>
                     {selected.carModel}

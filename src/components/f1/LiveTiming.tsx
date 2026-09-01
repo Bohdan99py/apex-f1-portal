@@ -80,7 +80,7 @@ export function LiveTiming() {
 
   return (
     <div className="space-y-6">
-      <header className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+      <header className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
         <div>
           <p
             className={cn(
@@ -115,7 +115,7 @@ export function LiveTiming() {
       </header>
 
       {!data?.live && nextRace ? (
-        <section className="space-y-3 rounded-2xl border border-white/10 bg-white/[0.02] p-5">
+        <section className="space-y-3 rounded-2xl border border-white/10 bg-white/[0.02] p-4 sm:p-5">
           <p className="text-sm text-white/50">
             {t("live.nextUp")}{" "}
             <Link
@@ -193,7 +193,7 @@ export function LiveTiming() {
       ) : null}
 
       {data && data.messages.length > 0 ? (
-        <section className="rounded-2xl border border-white/10 bg-white/[0.02] p-5">
+        <section className="rounded-2xl border border-white/10 bg-white/[0.02] p-4 sm:p-5">
           <h3 className="text-[11px] font-semibold uppercase tracking-[0.24em] text-white/40">
             {t("live.control")}
           </h3>

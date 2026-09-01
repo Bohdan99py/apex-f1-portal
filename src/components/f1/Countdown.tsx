@@ -48,13 +48,13 @@ export function Countdown({ target, labelKey = "countdown.title" }: Props) {
         {UNITS.map((unit) => (
           <div
             key={unit.key}
-            className="relative overflow-hidden rounded-xl border border-white/10 bg-white/[0.04] px-2 py-3 text-center"
+            className="relative overflow-hidden rounded-xl border border-white/10 bg-white/[0.04] px-1.5 py-2.5 text-center sm:px-2 sm:py-3"
           >
             <span className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--f1-red)] to-transparent" />
-            <span className="block font-mono text-2xl font-bold tabular-nums text-white sm:text-3xl">
+            <span className="block font-mono text-xl font-bold tabular-nums text-white sm:text-3xl">
               {live ? String(value[unit.key]).padStart(2, "0") : "--"}
             </span>
-            <span className="mt-1 block text-[10px] uppercase tracking-[0.16em] text-white/40">
+            <span className="mt-1 block truncate text-[9px] uppercase tracking-[0.06em] text-white/40 sm:text-[10px] sm:tracking-[0.16em]">
               {t(unit.label)}
             </span>
           </div>

@@ -24,8 +24,8 @@ export default async function StandingsPage({
   const lang = normalizeLang(locale);
 
   return (
-    <div className="mx-auto max-w-5xl px-4 pb-24 pt-[calc(var(--header-h)+3rem)] sm:px-6">
-      <header className="mb-10">
+    <div className="mx-auto max-w-5xl px-4 pb-16 pt-[calc(var(--header-h)+1.75rem)] sm:px-6 sm:pb-24 sm:pt-[calc(var(--header-h)+3rem)]">
+      <header className="mb-7 sm:mb-10">
         <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[var(--f1-accent)]">
           {t(lang, "standings.kicker", {
             season: SEASON,
@@ -33,7 +33,7 @@ export default async function StandingsPage({
             total: ROUNDS_TOTAL,
           })}
         </p>
-        <h1 className="mt-3 text-4xl font-black sm:text-5xl">
+        <h1 className="mt-3 text-3xl font-black sm:text-5xl">
           {t(lang, "standings.title")}
         </h1>
         <p className="mt-3 max-w-2xl text-sm text-white/45">

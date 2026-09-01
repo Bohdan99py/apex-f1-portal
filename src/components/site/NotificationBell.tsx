@@ -92,7 +92,7 @@ export function NotificationBell() {
       </button>
 
       {open ? (
-        <div className="animate-rise-in absolute right-0 top-12 z-[140] w-[min(22rem,88vw)] overflow-hidden rounded-2xl border border-white/12 bg-[var(--f1-surface)] shadow-2xl">
+        <div className="animate-rise-in absolute right-0 top-8 sm:p-12 z-[140] w-[min(22rem,88vw)] overflow-hidden rounded-2xl border border-white/12 bg-[var(--f1-surface)] shadow-2xl">
           <header className="flex items-center justify-between gap-2 border-b border-white/10 px-4 py-3">
             <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/50">
               {t("notif.title")}

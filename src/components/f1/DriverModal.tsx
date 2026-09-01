@@ -50,7 +50,7 @@ export function DriverModal({
               }}
             />
             <span
-              className="absolute right-5 top-5 font-mono text-6xl font-black opacity-40"
+              className="absolute right-5 top-5 font-mono text-4xl font-black opacity-40 sm:text-6xl"
               style={{ color: team?.color ?? "var(--f1-red)" }}
             >
               {driver.number}
@@ -59,7 +59,7 @@ export function DriverModal({
               <p className="text-[11px] uppercase tracking-[0.24em] text-white/55">
                 {team?.name} · {loc(driver.country, lang)}
               </p>
-              <h2 className="mt-2 text-3xl font-black">
+              <h2 className="mt-2 text-2xl font-black sm:text-3xl">
                 {driver.flag} {loc(driver.name, lang)}
               </h2>
             </div>

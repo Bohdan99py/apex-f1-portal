@@ -100,7 +100,7 @@ export function CommunityPulse() {
         ))}
       </div>
 
-      <section className="rounded-2xl border border-white/10 bg-white/[0.02] p-5">
+      <section className="rounded-2xl border border-white/10 bg-white/[0.02] p-4 sm:p-5">
         <h2 className="flex items-center gap-2 text-sm font-bold uppercase tracking-[0.18em] text-white/70">
           <Users className="h-4 w-4 text-[var(--f1-red)]" />
           {t("pulse.byTeam")}
@@ -158,7 +158,7 @@ export function CommunityPulse() {
       </section>
 
       {byDriver.length ? (
-        <section className="rounded-2xl border border-white/10 bg-white/[0.02] p-5">
+        <section className="rounded-2xl border border-white/10 bg-white/[0.02] p-4 sm:p-5">
           <h2 className="flex items-center gap-2 text-sm font-bold uppercase tracking-[0.18em] text-white/70">
             <Star className="h-4 w-4 text-[var(--f1-red)]" />
             {t("pulse.byDriver")}
@@ -205,7 +205,7 @@ export function CommunityPulse() {
         </section>
       ) : null}
 
-      <section className="rounded-2xl border border-white/10 bg-white/[0.02] p-5">
+      <section className="rounded-2xl border border-white/10 bg-white/[0.02] p-4 sm:p-5">
         <h2 className="text-sm font-bold uppercase tracking-[0.18em] text-white/70">
           {t("pulse.newest")}
         </h2>
