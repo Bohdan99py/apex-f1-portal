@@ -330,7 +330,7 @@ export function ChatSection() {
 
   return (
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,17rem)_1fr] lg:items-start">
-      <aside className="rounded-2xl border border-white/10 bg-white/[0.02] p-4">
+      <aside className="rounded-2xl border border-white/10 bg-white/[0.02] p-3 lg:p-4">
         <div className="flex items-center justify-between gap-2">
           <h2 className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/45">
             <Hash className="h-3.5 w-3.5 text-[var(--f1-red)]" />
@@ -340,7 +340,7 @@ export function ChatSection() {
             {topics.length}
           </span>
         </div>
-        <p className="mt-2 text-[11px] leading-relaxed text-white/30">
+        <p className="mt-2 hidden text-[11px] leading-relaxed text-white/30 lg:block">
           {t("topics.lead")}
         </p>
 
@@ -351,7 +351,7 @@ export function ChatSection() {
           </p>
         ) : null}
 
-        <ul className="-mx-1 mt-3 flex gap-2 overflow-x-auto px-1 pb-1 lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0">
+        <ul className="no-scrollbar -mx-1 mt-2 flex snap-x gap-2 overflow-x-auto px-1 pb-1 lg:mx-0 lg:mt-3 lg:snap-none lg:flex-col lg:overflow-visible lg:px-0">
           {topics.map((topic) => {
             const selected = current?.slug === topic.slug;
             const own = Boolean(user && topic.createdBy === user.id);
@@ -359,7 +359,7 @@ export function ChatSection() {
               <li
                 key={topic.id}
                 className={cn(
-                  "flex shrink-0 items-start gap-1 rounded-xl border p-1 transition-colors lg:shrink",
+                  "flex max-w-[13rem] shrink-0 snap-start items-start gap-1 rounded-xl border p-1 transition-colors lg:max-w-none lg:shrink",
                   selected
                     ? "border-[var(--f1-red)]/60 bg-[var(--f1-red)]/10"
                     : "border-white/10 bg-white/[0.02] hover:border-white/25",
@@ -406,6 +406,19 @@ export function ChatSection() {
               </li>
             );
           })}
+          {user && canWrite && !setupNeeded && !formOpen ? (
+            <li className="shrink-0 snap-start lg:hidden">
+              <button
+                type="button"
+                onClick={() => setFormOpen(true)}
+                aria-label={t("topics.create")}
+                className="flex h-full items-center gap-1.5 rounded-xl border border-dashed border-white/20 px-3 py-2 text-sm font-semibold text-white/55 transition-colors hover:border-[var(--f1-red)]/60 hover:text-white"
+              >
+                <Plus className="h-4 w-4 shrink-0" />
+                {t("topics.create")}
+              </button>
+            </li>
+          ) : null}
         </ul>
 
         {setupNeeded ? (
@@ -483,7 +496,7 @@ export function ChatSection() {
             <button
               type="button"
               onClick={() => setFormOpen(true)}
-              className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-white/20 py-2.5 text-sm font-semibold text-white/60 transition-colors hover:border-[var(--f1-red)]/60 hover:text-white"
+              className="mt-3 hidden w-full items-center justify-center gap-2 rounded-xl border border-dashed border-white/20 py-2.5 text-sm font-semibold text-white/60 transition-colors hover:border-[var(--f1-red)]/60 hover:text-white lg:inline-flex"
             >
               <Plus className="h-4 w-4" />
               {t("topics.create")}

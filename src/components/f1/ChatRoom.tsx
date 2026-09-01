@@ -185,7 +185,7 @@ export function ChatRoom({
         </span>
       </div>
 
-      <div className="h-[34vh] min-h-[220px] max-h-[420px] space-y-3 overflow-y-auto px-4 py-4 sm:px-5">
+      <div className="h-[44svh] max-h-[26rem] min-h-[15rem] space-y-3 overflow-y-auto px-4 py-4 sm:px-5 lg:h-[34vh] lg:max-h-[420px] lg:min-h-[220px]">
         {loading ? (
           <div className="flex items-center gap-2 text-sm text-white/40">
             <Loader2 className="h-4 w-4 animate-spin" /> {t("chat.connecting")}
@@ -251,7 +251,7 @@ export function ChatRoom({
         <div ref={bottomRef} />
       </div>
 
-      <div className="border-t border-white/10 p-4">
+      <div className="border-t border-white/10 p-3 sm:p-4">
         {error ? <p className="mb-3 text-sm text-red-400/90">{error}</p> : null}
 
         {!configured ? (
