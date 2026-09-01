@@ -151,7 +151,7 @@ export function ProfilePanel() {
     <div className="space-y-8">
       <FanSummary />
 
-      <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
         <form
           onSubmit={save}
           className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:p-6"

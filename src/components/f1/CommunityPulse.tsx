@@ -79,7 +79,7 @@ export function CommunityPulse() {
 
   return (
     <div className="space-y-6">
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         {[
           { label: t("pulse.members"), value: String(rows.length) },
           { label: t("pulse.picked"), value: String(withTeam) },

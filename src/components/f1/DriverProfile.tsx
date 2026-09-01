@@ -47,7 +47,7 @@ export function DriverProfile({
         {t("drivers.backToList")}
       </Link>
 
-      <header className="mt-5 grid gap-6 sm:grid-cols-[minmax(0,240px)_1fr] sm:items-end">
+      <header className="mt-5 grid grid-cols-1 gap-6 sm:grid-cols-[minmax(0,240px)_1fr] sm:items-end">
         <div className="relative mx-auto aspect-[3/4] w-full max-w-[16rem] overflow-hidden rounded-3xl border border-white/10 sm:mx-0 sm:max-w-none">
           <PhotoSlot
             imageKey={`driver:${driver.id}`}
@@ -120,7 +120,7 @@ export function DriverProfile({
         </dl>
       </section>
 
-      <section className="mt-6 grid gap-4 lg:grid-cols-2 lg:items-start">
+      <section className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-2 lg:items-start">
         <ChampionshipTrack driverId={driver.id} color={color} lang={lang} />
 
         <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-4 sm:p-5">
@@ -173,7 +173,7 @@ export function DriverProfile({
       </section>
 
       {info ? (
-        <section className="mt-6 grid gap-4 lg:grid-cols-2 lg:items-start">
+        <section className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-2 lg:items-start">
           <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-4 sm:p-5">
             <h3 className="text-[11px] font-semibold uppercase tracking-[0.24em] text-white/40">
               {t("teams.history")}

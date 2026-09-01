@@ -40,7 +40,7 @@ export function DriversGrid() {
         className="max-w-xs"
       />
 
-      <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {drivers.map((driver, index) => {
           const driverTeam = teamById(driver.teamId);
           const stats = driverStats(driver.id);

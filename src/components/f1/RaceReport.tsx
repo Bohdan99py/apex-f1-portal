@@ -215,7 +215,7 @@ export function RaceReport({ round }: { round: number }) {
           <Timer className="h-3.5 w-3.5 text-[var(--f1-red)]" />
           {t("race.schedule")}
         </h2>
-        <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+        <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
           {sessions.map((session) => (
             <li
               key={session.id}
@@ -273,7 +273,7 @@ export function RaceReport({ round }: { round: number }) {
           ) : null}
 
           <section className="mt-4">
-            <dl className="grid gap-3 sm:grid-cols-3">
+            <dl className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               {[
                 {
                   label: t("calendar.pole"),
@@ -412,7 +412,7 @@ export function RaceReport({ round }: { round: number }) {
               <h2 className="text-[11px] font-semibold uppercase tracking-[0.24em] text-white/40">
                 {t("race.sprintResult")}
               </h2>
-              <ol className="mt-3 grid gap-2 sm:grid-cols-2">
+              <ol className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
                 {result.sprint.slice(0, 8).map((row) => {
                   const driver = driverById(row.driverId);
                   const team = driver ? teamById(driver.teamId) : undefined;
@@ -479,7 +479,7 @@ export function RaceReport({ round }: { round: number }) {
             </button>
           </div>
         ) : (
-          <div className="mt-3 grid gap-4 sm:grid-cols-2">
+          <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2">
             {highlights.map((item) => (
               <button
                 key={item.id}

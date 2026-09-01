@@ -99,7 +99,7 @@ export function NewsFeed({ items, topics, compact = false }: Props) {
     <div>
       <div className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-white/[0.02] p-4 sm:p-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end">
-          <label className="relative flex-1">
+          <label className="relative min-w-0 flex-1">
             <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.18em] text-white/40">
               {t("common.search")}
             </span>

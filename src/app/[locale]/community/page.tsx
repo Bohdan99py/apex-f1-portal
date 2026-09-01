@@ -53,7 +53,7 @@ export default async function CommunityPage({
         </p>
       </header>
 
-      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {COMMUNITY_SECTIONS.map((section, index) => (
           <li
             key={section.id}
@@ -87,7 +87,7 @@ export default async function CommunityPage({
         <h2 className="text-[11px] font-semibold uppercase tracking-[0.24em] text-white/40">
           {t(lang, "community.rules")}
         </h2>
-        <div className="mt-4 grid gap-4 sm:grid-cols-3">
+        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
           {rules.map((rule) => (
             <div
               key={rule.title}

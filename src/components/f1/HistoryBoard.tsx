@@ -165,7 +165,7 @@ export function HistoryBoard() {
       ) : null}
 
       {tab === "records" ? (
-        <div className="mt-8 grid gap-5 lg:grid-cols-2 lg:items-start">
+        <div className="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-2 lg:items-start">
           <section className="rounded-2xl border border-white/10 bg-white/[0.02] p-4 sm:p-5">
             <h2 className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-white/40">
               <Crown className="h-3.5 w-3.5 text-[var(--f1-accent)]" />
@@ -225,7 +225,7 @@ export function HistoryBoard() {
       ) : null}
 
       {tab === "races" ? (
-        <div className="mt-8 grid gap-4 sm:grid-cols-2">
+        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
           {LEGENDARY_RACES.map((race, index) => (
             <article
               key={race.id}

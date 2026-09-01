@@ -55,7 +55,7 @@ export function BeginnerGuide() {
     .filter((term): term is (typeof GLOSSARY)[number] => Boolean(term));
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,16rem)_1fr] lg:items-start">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,16rem)_1fr] lg:items-start">
       <aside className="lg:sticky lg:top-[calc(var(--header-h)+1.5rem)]">
         <div className="mb-3 flex items-center justify-between gap-2">
           <p className="font-mono text-[0.62rem] uppercase tracking-[0.22em] text-white/25">

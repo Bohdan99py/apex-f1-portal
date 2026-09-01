@@ -28,7 +28,7 @@ export function PollBoard() {
   });
 
   return (
-    <div className="grid gap-5 lg:grid-cols-2 lg:items-start">
+    <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 lg:items-start">
       {race ? <RaceWinnerPoll round={race.round} /> : null}
 
       <PollCard

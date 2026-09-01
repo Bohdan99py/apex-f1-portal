@@ -164,7 +164,7 @@ export function ChatRoom({
 
   return (
     <div className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02]">
-      <div className="flex items-center justify-between gap-3 border-b border-white/10 px-5 py-4">
+      <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3.5 sm:px-5 sm:py-4">
         <div className="flex min-w-0 items-center gap-2.5">
           <span className="relative flex h-2.5 w-2.5 shrink-0">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--f1-red)] opacity-70" />
@@ -185,7 +185,7 @@ export function ChatRoom({
         </span>
       </div>
 
-      <div className="h-[34vh] min-h-[220px] max-h-[420px] space-y-3 overflow-y-auto px-5 py-4">
+      <div className="h-[34vh] min-h-[220px] max-h-[420px] space-y-3 overflow-y-auto px-4 py-4 sm:px-5">
         {loading ? (
           <div className="flex items-center gap-2 text-sm text-white/40">
             <Loader2 className="h-4 w-4 animate-spin" /> {t("chat.connecting")}
@@ -259,7 +259,7 @@ export function ChatRoom({
             {t("chat.missing")}
           </p>
         ) : user && canWrite ? (
-          <form onSubmit={submit} className="flex items-center gap-3">
+          <form onSubmit={submit} className="flex items-center gap-2 sm:gap-3">
             <span className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[var(--f1-red)] to-[var(--f1-red-deep)] text-sm font-bold sm:flex">
               {displayNameOf(profile, user).slice(0, 1).toUpperCase()}
             </span>
@@ -270,12 +270,13 @@ export function ChatRoom({
               onChange={(event) => setText(event.target.value)}
               maxLength={1000}
               placeholder={t("chat.placeholder")}
-              className="flex-1 rounded-full border border-white/10 bg-white/[0.04] px-5 py-2.5 text-sm outline-none transition-colors placeholder:text-white/30 focus:border-[var(--f1-red)]/60"
+              size={1}
+              className="w-full min-w-0 flex-1 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm outline-none transition-colors placeholder:text-white/30 focus:border-[var(--f1-red)]/60 sm:px-5"
             />
             <button
               type="submit"
               disabled={sending || !text.trim()}
-              className="inline-flex items-center gap-2 rounded-full bg-[var(--f1-red)] px-5 py-2.5 text-sm font-semibold transition-transform enabled:hover:scale-105 disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[var(--f1-red)] px-4 py-2.5 text-sm font-semibold transition-transform enabled:hover:scale-105 disabled:cursor-not-allowed disabled:opacity-40 sm:px-5"
             >
               {sending ? (
                 <Loader2 className="h-4 w-4 animate-spin" />

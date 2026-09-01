@@ -255,7 +255,7 @@ export function AchievementsBoard({ compact = false }: { compact?: boolean }) {
         </p>
       ) : null}
 
-      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {rows.map((row, index) => (
           <li
             key={row.achievement.id}

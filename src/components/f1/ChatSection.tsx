@@ -329,7 +329,7 @@ export function ChatSection() {
   };
 
   return (
-    <div className="grid gap-4 lg:grid-cols-[minmax(0,17rem)_1fr] lg:items-start">
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,17rem)_1fr] lg:items-start">
       <aside className="rounded-2xl border border-white/10 bg-white/[0.02] p-4">
         <div className="flex items-center justify-between gap-2">
           <h2 className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/45">

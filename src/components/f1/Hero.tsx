@@ -40,7 +40,7 @@ export function Hero({ race, lang }: Props) {
         ))}
       </div>
 
-      <div className="relative mx-auto grid max-w-7xl gap-8 px-4 pb-12 pt-6 sm:gap-12 sm:px-6 sm:pb-16 sm:pt-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:pt-16">
+      <div className="relative mx-auto grid grid-cols-1 max-w-7xl gap-8 px-4 pb-12 pt-6 sm:gap-12 sm:px-6 sm:pb-16 sm:pt-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:pt-16">
         <div>
           <span className="animate-rise-in inline-flex items-center gap-2 rounded-full border border-[var(--f1-red)]/40 bg-[var(--f1-red)]/10 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--f1-accent)] sm:px-3.5 sm:text-[11px] sm:tracking-[0.22em]">
             <Radio className="h-3.5 w-3.5 animate-pulse" />

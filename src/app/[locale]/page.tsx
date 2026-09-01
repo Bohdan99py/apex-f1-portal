@@ -98,7 +98,7 @@ export default async function HomePage({
       </section>
 
       <section className="border-y border-white/10 bg-[#0e0e14]">
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:gap-12 sm:px-6 sm:py-20 lg:grid-cols-2">
+        <div className="mx-auto grid grid-cols-1 max-w-7xl gap-10 px-4 py-12 sm:gap-12 sm:px-6 sm:py-20 lg:grid-cols-2">
           <Reveal>
             <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.28em] text-[var(--f1-accent)]">
               <Trophy className="h-3.5 w-3.5" />
@@ -211,7 +211,7 @@ export default async function HomePage({
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-20">
         <Reveal className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#1a0405] via-[#0e0e14] to-[var(--f1-carbon)] p-5 sm:p-8 md:p-12">
           <span className="animate-light-sweep pointer-events-none absolute -inset-y-16 left-0 w-40 bg-gradient-to-r from-transparent via-white/8 to-transparent" />
-          <div className="relative grid gap-8 sm:gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+          <div className="relative grid grid-cols-1 gap-8 sm:gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
             <div>
               <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.28em] text-[var(--f1-accent)]">
                 <MessagesSquare className="h-3.5 w-3.5" />

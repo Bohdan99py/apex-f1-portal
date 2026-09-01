@@ -25,7 +25,7 @@ export function TeamsGrid() {
 
   return (
     <div>
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {TEAMS.map((team, index) => (
           <button
             key={team.id}
@@ -143,7 +143,7 @@ export function TeamsGrid() {
                 </div>
               ) : null}
 
-              <dl className="grid gap-4 sm:grid-cols-3">
+              <dl className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                 {[
                   { label: t("teams.base"), value: loc(selected.base, lang) },
                   {

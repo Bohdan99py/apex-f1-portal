@@ -49,7 +49,7 @@ export default function PythonDemoPage() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Имя для приветствия"
-            className="flex-1 rounded-lg border border-white/15 bg-white/5 px-4 py-2.5 outline-none focus:border-violet-400"
+            className="min-w-0 flex-1 rounded-lg border border-white/15 bg-white/5 px-4 py-2.5 outline-none focus:border-violet-400"
           />
           <button
             type="button"
